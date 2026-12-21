@@ -78,11 +78,19 @@ function report(redact=false){
  download((redact?'summary-':'private-')+a+'_'+b+'.md',s,'text/markdown')
 }
 function backup(){download('lifefolio-private-'+now()+'.json',JSON.stringify({...db,projects:projects(),events:events()},null,2),'application/json')}
+function applyRestore(next){
+ if(demo||ghRunning||busy||dirty||blocked){announce('请先完成当前保存或同步');return false}
+ if(hosted&&vaultBytes(JSON.stringify(next)).length>16000000){announce('备份过大，请用通用版打开');return false}
+ if(!confirm('将用备份替换当前全部记录。'+(ghLink?'会断开此设备的 GitHub 连接，仓库文件保持不变。':'')+'建议先导出当前备份。继续吗？'))return false
+ if(ghLink){localStorage.removeItem(ghSlot);ghLink=null;ghLock()}
+ db=next;save();render();announce('已读取备份');return true
+}
 async function restore(file){
- if(!file)return;
- try{if(hosted&&file.size>16000000)throw Error();let next=check(JSON.parse(await file.text()));
- if(!confirm('将用备份替换当前全部记录。建议先导出当前备份。继续吗？'))return;
- db=next;save();render();announce('已读取备份')
+ if(!file||demo||ghRunning)return
+ try{
+  const next=JSON.parse(await file.text())
+  if(next?.format===vaultFormat)return ghRecover(next)
+  applyRestore(check(next))
  }catch{announce('无法读取，请检查备份文件和大小')}
 }
 function resetStart(){

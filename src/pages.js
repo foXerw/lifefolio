@@ -106,10 +106,11 @@ function resources(){
 }
 function settings(){
  return head('设置')+
- `${section('记录与备份','lock')}
- <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'记录只保存在当前浏览器，换设备或清理浏览器前请导出备份。'}</p>
+ `<section id="gitArea" aria-label="跨设备同步">${ghPanel()}</section>
+ ${section('记录与备份','lock')}
+ <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'本地记录可能因清理浏览器而丢失。即使已开启同步，也建议定期保存一份独立备份。'}</p>
  <div class="line"><button class="primary" onclick="backup()">${icon('backup',17)}完整备份</button>
- ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">导入 JSON</button>`}
+ ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">导入备份</button>`}
  <input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">
  <button class="link" onclick="exportAll()">导出全部总结</button><button class="link" onclick="retrySync()">${hosted?'重新同步':'重新读取'}</button></div>
  <p class="hint">备份包含所有项目、草稿和记录，未加密，请妥善保管。</p>

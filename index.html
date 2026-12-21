@@ -355,6 +355,56 @@ dialog::backdrop{background:#211d1670;backdrop-filter:blur(4px)}
 }
 @media(max-width:365px){.tryBar>.icon,.writeGroup .addProject .icon,.storyPic{display:none}.tryBar{gap:3px}.introBox .line{gap:6px}.introBox{padding:14px}.tryBar button:last-child{padding:5px}.writeGroup button{padding:5px 7px}#main h1{font-size:1.28rem}.front #main h1{font-size:clamp(1.9rem,9.8vw,2.2rem)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+.ghCard,.ghInfo,.ghPreview,.ghHint{border:1px solid var(--edge);border-radius:14px;background:var(--wash)}
+.ghCard{margin:0 0 28px;padding:22px 24px}
+.ghHeading,.ghHint,.ghGuide a,.ghChecks label,.ghWait,#gitFast,.ghStart{display:flex;align-items:center;gap:10px}
+.ghHeading>div{min-width:0}.ghHeading h2{font-size:1.08rem}
+.ghHeading small,.ghTip{font-size:.825rem;margin-top:3px}
+.ghMark{border:1px solid var(--edge);border-radius:12px;background:var(--bg);display:grid;width:45px;height:45px;place-items:center;flex:none}
+.ghBadge{padding:4px 10px;border-radius:24px;color:var(--sub);border:1px solid var(--edge);background:var(--bg);margin-left:auto;font-size:.775rem;flex:none}
+.ghBadge.ready{color:#216842;background:#e3f5e9;border-color:#cde7d6}
+.ghCard p{font-size:.92rem;line-height:1.7;margin:15px 0}
+.ghCard .ghTip{margin-top:13px}
+.ghCard .line{gap:10px 15px}
+.ghCard button[disabled],.gitSheet button[disabled]{opacity:.45;cursor:not-allowed}
+.gitSheet form{gap:13px}.gitSheet #dialogtitle{font-size:1.16rem}
+.gitSheet label{gap:5px;font-weight:500}
+.gitSheet small{font-size:.828rem;line-height:1.65}
+.ghPreview,.ghHint,.ghInfo{padding:12px 16px;border-radius:10px;font-size:.9rem}
+.ghPreview{display:grid;gap:4px}.ghPreview span{font-size:.8rem;color:var(--sub)}
+.ghHint{color:var(--sub)}.ghHint svg{color:var(--blue)}
+.ghInfo summary{font-weight:500;justify-content:space-between;color:var(--blue)}
+.ghInfo[open] summary{margin-bottom:14px}
+.ghGuide{display:grid;gap:16px;padding-left:20px;margin:6px 0 12px}
+.ghGuide li{padding-left:4px}.ghGuide li::marker{color:var(--blue);font-weight:620}
+.ghGuide b{display:block;font-size:.94rem;margin-bottom:4px}
+.ghGuide span{color:var(--sub);font-size:.88rem;line-height:1.75}
+.ghGuide a{display:inline;text-decoration:underline;text-underline-offset:3px;color:var(--blue);padding-inline:3px}
+.ghChecks{padding:12px 0;border-block:1px solid var(--rule);display:grid;gap:9px}
+.ghChecks label{flex-direction:row;cursor:pointer;gap:9px;font-size:.9rem}
+.ghChecks input[type=checkbox]{height:17px;width:17px;flex:none;accent-color:var(--accent);padding:0;margin:0}
+.ghWarning,.ghCard .ghWarning{color:var(--blue);background:var(--panel);padding:12px 14px;margin:0;border-radius:8px;font-size:.86rem;line-height:1.7}
+.ghCard .ghWarning{margin:0 0 14px}
+.ghWait{padding:28px 0 33px;color:var(--sub);font-size:.93rem}
+.ghWait i{height:17px;width:17px;border:2px solid var(--edge);border-top-color:var(--accent);border-radius:50%;animation:ghSpin .8s linear infinite}
+@keyframes ghSpin{to{transform:rotate(360deg)}}
+#gitFast[hidden],.front #gitFast,.trying #gitFast{display:none}
+#gitFast{margin:0 6px 12px;font-size:.84rem;padding:9px 8px;color:var(--sub);border-radius:7px}
+#gitFast:hover{background:var(--faint);color:var(--blue)}
+.ghStart{margin-top:14px;color:var(--blue);font-size:.89rem}
+.gitSheet .actions{flex-wrap:wrap}
+@media(max-width:600px){
+ .ghCard{padding:17px 15px}.ghHeading h2{font-size:1rem}.ghMark{width:36px;height:36px;border-radius:10px}
+ .ghHeading{gap:8px}.ghBadge{padding:3px 7px}.ghCard .line{gap:8px}
+ .gitSheet .actions{gap:6px}.gitSheet .actions button{padding-inline:8px}
+ .ghInfo,.ghPreview{padding:12px}.ghChecks label{font-size:.86rem}
+}
+.mobileActions{display:flex;align-items:center;gap:6px}
+header.mobile #gitMobile{font-size:.74rem;gap:4px;width:auto;color:var(--blue);padding-inline:4px}
+#gitMobile[hidden],.trying #gitMobile{display:none}
+.gitSheet input[readonly]{background:var(--wash)}
+.gitSheet .ghPreview span{overflow-wrap:anywhere}
+.gitSheet .ghWait{line-height:1.65}
 body.front{background:#fcfbf8;color:#222621}.front #rail,.front>.mobile,.front #veil,.front #tabs{display:none}
 .front #content{margin:0;padding:0}.front main{max-width:none;padding:0}.front #content{background:#fcfbf8}
 .welcome{--land:#232620;--soft:#646660;color:var(--land);--blue:#c44b1e;--rule:#e7e4dc;overflow:hidden;min-height:100vh;color-scheme:light}
@@ -465,12 +515,13 @@ body.front{background:#fcfbf8;color:#222621}.front #rail,.front>.mobile,.front #
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
-<header class="mobile"><button id="hamb" onclick="drawer(true)" aria-label="打开导航"></button><b>LifeFolio</b><button id="find" aria-label="搜索" onclick="searchAll()"></button></header>
+<header class="mobile"><button id="hamb" onclick="drawer(true)" aria-label="打开导航"></button><b>LifeFolio</b><span class="mobileActions"><button id="gitMobile" hidden onclick="navigate(6)" aria-label="GitHub 同步设置"></button><button id="find" aria-label="搜索" onclick="searchAll()"></button></span></header>
 <div id="veil" onclick="drawer(false)"></div>
 <aside id="rail">
  <div class="brand"><button onclick="brandAction()"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path fill="#e65a25" d="M3 4q0-2 2-1l12 7a35 35 0 0 1 10 0L39 3q2-1 2 1l-2 15 4 7c-5 2-10 5-15 11l-3 3q-3 2-6 0l-4-4Q9 29 1 26l4-7Z"/><path d="M3.6 4.6 7 17l5-5zM40.4 4.6 37 17l-5-5z" fill="#793323"/><path fill="#ff963c" d="M6 18q12-16 26-6l-5 9-5 16-5-16Z"/><path fill="#ffebcf" d="M1 26q9-8 16-1l5 10 5-10q7-7 16 1Q31 31 25 40h-6Q13 31 1 26Z"/><path fill="#452921" d="M10.5 21q4 0 6 4-5 .5-6-4m23 0q-4 0-6 4 5 .5 6-4M18 36q4-3 8 0-4 9-8 0"/></svg>
  LifeFolio</button><button id="hide" class="ib" onclick="drawer(false)" aria-label="收起导航"></button></div>
  <div id="links"></div>
+ <button hidden id="gitFast" onclick="navigate(6)"></button>
  <div id="foot"><button id="prefs" onclick="navigate(6)"></button><span id="sync" role="status">读取中…</span></div>
 </aside>
 <div id="content"><div id="context"></div><div id="alert" role="alert"></div><main id="main" tabindex="-1">正在读取计划…</main></div>
@@ -819,11 +870,19 @@ function report(redact=false){
  download((redact?'summary-':'private-')+a+'_'+b+'.md',s,'text/markdown')
 }
 function backup(){download('lifefolio-private-'+now()+'.json',JSON.stringify({...db,projects:projects(),events:events()},null,2),'application/json')}
+function applyRestore(next){
+ if(demo||ghRunning||busy||dirty||blocked){announce('请先完成当前保存或同步');return false}
+ if(hosted&&vaultBytes(JSON.stringify(next)).length>16000000){announce('备份过大，请用通用版打开');return false}
+ if(!confirm('将用备份替换当前全部记录。'+(ghLink?'会断开此设备的 GitHub 连接，仓库文件保持不变。':'')+'建议先导出当前备份。继续吗？'))return false
+ if(ghLink){localStorage.removeItem(ghSlot);ghLink=null;ghLock()}
+ db=next;save();render();announce('已读取备份');return true
+}
 async function restore(file){
- if(!file)return;
- try{if(hosted&&file.size>16000000)throw Error();let next=check(JSON.parse(await file.text()));
- if(!confirm('将用备份替换当前全部记录。建议先导出当前备份。继续吗？'))return;
- db=next;save();render();announce('已读取备份')
+ if(!file||demo||ghRunning)return
+ try{
+  const next=JSON.parse(await file.text())
+  if(next?.format===vaultFormat)return ghRecover(next)
+  applyRestore(check(next))
  }catch{announce('无法读取，请检查备份文件和大小')}
 }
 function resetStart(){
@@ -856,6 +915,7 @@ function snapshot(){
  return {meta,current,delta}
 }
 async function openDB(){
+ ghInit()
  try{
   let stored
   try{stored=await offlineDB()}catch{localDB=null}
@@ -863,6 +923,7 @@ async function openDB(){
   if(!stored)try{saved=localStorage.getItem(KEY)}catch{if(!localDB)throw Error()}
   localRevision=stored?.localRevision||0
   if(stored||saved){
+    ghStoreFound=stored?true:!localDB
     db=check(stored||JSON.parse(saved))
     if(!isPersonal&&!db.projects&&!db.papers?.length)db.projects=[]
     hasWorkspace=true
@@ -878,6 +939,7 @@ async function openDB(){
 }
 function save(){
  if(demo)return
+ ghChanged()
  hasWorkspace=true
  dirty=true;if(blocked)return
  msg('保存中…');clearTimeout(timer);timer=setTimeout(flush,hosted?420:80)
@@ -905,6 +967,21 @@ async function flush(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 window.addEventListener('beforeunload',ev=>{if(dirty||busy){flush();ev.preventDefault();ev.returnValue=''}})
+
+async function checkCurrentVersion(){
+ const mismatch=()=>{throw Error('其他窗口或设备已保存新记录，请刷新后再同步。')}
+ if(localDB){
+  const data=await new Promise((resolve,reject)=>{
+   const request=localDB.transaction('library').objectStore('library').get('data')
+   request.onsuccess=()=>resolve(request.result)
+   request.onerror=()=>reject(Error('本机记录暂时无法读取。'))
+  })
+  if((data?.localRevision||0)!==localRevision)mismatch()
+ }else{
+  const content=localStorage.getItem(KEY)
+  if(content&&!vaultEqual(check(JSON.parse(content)),db))mismatch()
+ }
+}
 
 const lineArt = {
   today:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4m-14 3h18M9 15l2 2 4-4"/>',
@@ -1374,10 +1451,11 @@ function resources(){
 }
 function settings(){
  return head('设置')+
- `${section('记录与备份','lock')}
- <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'记录只保存在当前浏览器，换设备或清理浏览器前请导出备份。'}</p>
+ `<section id="gitArea" aria-label="跨设备同步">${ghPanel()}</section>
+ ${section('记录与备份','lock')}
+ <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'本地记录可能因清理浏览器而丢失。即使已开启同步，也建议定期保存一份独立备份。'}</p>
  <div class="line"><button class="primary" onclick="backup()">${icon('backup',17)}完整备份</button>
- ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">导入 JSON</button>`}
+ ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">导入备份</button>`}
  <input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">
  <button class="link" onclick="exportAll()">导出全部总结</button><button class="link" onclick="retrySync()">${hosted?'重新同步':'重新读取'}</button></div>
  <p class="hint">备份包含所有项目、草稿和记录，未加密，请妥善保管。</p>
@@ -1437,7 +1515,7 @@ const templates=[
  ['职业成长','整理有代表性的经历、决策和反馈。','work','folder','把一次完整经历整理成自己能讲清的案例。','记录背景、约束和自己负责的范围。\n对比曾经考虑过的选择，写清取舍。\n用结果检验当时的判断，移除保密信息。',['项目背景','决策过程','成果回顾']]
 ]
 let demo=false,originalDB=null,showPortal=false,expandedTemplates=false,mode='grid',hasWorkspace=false
-const storageNote='记录保存在当前浏览器。清除数据或换设备前，请在设置中导出备份。'
+const storageNote='默认保存在当前浏览器。清理数据或换设备前，请确认同步完成或导出备份。'
 const previewDocs=[
  [0,0,'拍下小巷里的一束光','原本想拍几条热闹的街，最后留下的却是天刚亮时，小店门口那一束斜进来的光。','下次试试下雨天的倒影。',3],
  [1,1,'第一次连续骑完三十公里','出发时刻意放慢了速度。回程还有余力绕去河边，终于有时间看看沿途的景色。','给新路线标出补水的地方。',15],
@@ -1454,7 +1532,7 @@ function demoData(){
  return {start:move(now(),-220),projects:ps,days:{},reviews:{},events:[],papers:articles}
 }
 function showDemo(){
- if(isPersonal||demo||busy||dirty)return announce('请等待保存完成')
+ if(isPersonal||demo||busy||dirty||ghRunning)return announce('请等待保存完成')
  originalDB=db;db=demoData();demo=true;showPortal=false;msg('临时示例');navigate(8)
 }
 function leaveDemo(start=false){
@@ -1500,7 +1578,7 @@ LifeFolio</button>
  <p>为想做的事建个项目，写下每个阶段的收获。<br class="wideOnly">在时间线上，回看一路走来的变化。</p>
  <div class="heroActions"><button class="coralBtn" onclick="begin()">${icon(hasWorkspace?'library':'plus',19)}${hasWorkspace?'进入我的档案':'创建我的档案'}</button>
  <button class="sampleBtn" onclick="showDemo()">${icon('play',20)}体验示例</button></div>
- <div class="privacy">${icon('lock',15)}无需注册<span>·</span>记录仅保存在当前浏览器</div></div>
+ <div class="privacy">${icon('lock',15)}无需注册<span>·</span>默认本地保存，可选 GitHub 同步</div></div>
  <div class="collage" aria-hidden="true">
  <svg class="trailInk" viewBox="0 0 615 460" fill="none">
  <path d="M75 382C44 348-24 309 31 258s122 73 30 72c-75 0-11-133 135-149m247-67c41-66 157-65 147 22-7 63-63 50-48 6s92-31 50 97" stroke="#928c7f" stroke-width="1.8" stroke-dasharray="5 7" stroke-linecap="round"/>
@@ -1532,7 +1610,7 @@ LifeFolio</button>
  </div><button class="demoSheet" onclick="showDemo()"><span class="microTitle">${icon('history',21)}人生时间线 <em>示例</em></span>
  ${previewDocs.slice(0,3).map(([p,k,t,,,ago],i)=>`<span class="mini">${coverHTML(['japan','bike','guitars'][p])}<span><small>${md(move(now(),-ago))}　·　${['街头摄影手记','周末骑行计划','第一首指弹曲'][p]}</small><b>${t}</b></span></span>`).join('')}</button></section>
  <section id="questions"><h2>常见问题</h2><div>
- ${[['其他人能看到我的档案吗？','普通访问者看不到你的记录。通用版把档案存放在这个网站的浏览器存储里，不会把内容提交到 GitHub 或我们的服务器。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中导出完整 JSON 备份，再在新设备中打开 LifeFolio，选择导入备份。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，需要通过备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
+ ${[['其他人能看到我的档案吗？','普通访问者看不到你的记录。默认只在本机保存。选择 GitHub 同步后，浏览器会把加密档案写入你指定的私有仓库。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中连接个人 GitHub 私有仓库，另一台设备填写同一仓库与同步口令即可取回档案。也可导出完整 JSON 备份，换设备后导入。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，可以通过 GitHub 同步或导入备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
  </div></section>
  <footer><button class="wordmark" onclick="window.scrollTo(0,0)"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path fill="#e65a25" d="M3 4q0-2 2-1l12 7a35 35 0 0 1 10 0L39 3q2-1 2 1l-2 15 4 7c-5 2-10 5-15 11l-3 3q-3 2-6 0l-4-4Q9 29 1 26l4-7Z"/><path d="M3.6 4.6 7 17l5-5zM40.4 4.6 37 17l-5-5z" fill="#793323"/><path fill="#ff963c" d="M6 18q12-16 26-6l-5 9-5 16-5-16Z"/><path fill="#ffebcf" d="M1 26q9-8 16-1l5 10 5-10q7-7 16 1Q31 31 25 40h-6Q13 31 1 26Z"/><path fill="#452921" d="M10.5 21q4 0 6 4-5 .5-6-4m23 0q-4 0-6 4 5 .5 6-4M18 36q4-3 8 0-4 9-8 0"/></svg>
 LifeFolio</button><nav>
@@ -1780,7 +1858,7 @@ function templatePage(){
 function onboarding(){
  return `<div class="openBox"><div class="introBox">${sunMark()}<h1>想从哪件事开始？</h1><p>选一个模板，或者只写个项目名。等有了收获，再回来写第一篇总结。</p>
  <div class="line"><button class="primary" onclick="projectEdit()">${icon('plus',17)}从空白开始</button>
- ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">${icon('restoreBox',17)}导入备份</button><input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">`}</div></div>${coverHTML('cottage','introPic')}</div>
+ ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">${icon('restoreBox',17)}导入备份</button><input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">`}</div>${!demo?`<button class="ghStart" onclick="navigate(6);ghRun()">${icon('github',17)}从 GitHub 私有仓库同步 ${icon('next',15)}</button>`:''}</div>${coverHTML('cottage','introPic')}</div>
  <div class="sectionHead"><h2>从模板创建</h2><button class="light" onclick="navigate(12)">全部模板 ${icon('next',16)}</button></div>
  <div class="sampleGrid">${templateCards([0,1,2,3])}</div>
  <p class="minor localNote">${icon('lock',16)}${storageNote}</p>`
@@ -1837,6 +1915,505 @@ function stageList(pid){
  return list.map(s=>`<option value="${e(s)}"></option>`).join('')
 }
 
+// The encrypted file is portable. Neither the access token nor the passphrase is part of a workspace.
+const vaultFile='lifefolio.v1.json', vaultFormat='LifeFolio/v1', vaultMax=32*1024*1024
+const vaultBytes=s=>new TextEncoder().encode(s)
+const vaultText=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+function vaultBase64(bytes){
+ const chunks=[]
+ for(let i=0;i<bytes.length;i+=24576)chunks.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))))
+ return chunks.join('')
+}
+function vaultDecode(s){
+ if(typeof s!=='string'||s.length>vaultMax*2)throw Error('文件编码无效或过大')
+ const raw=atob(s),bytes=new Uint8Array(raw.length)
+ for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)
+ return bytes
+}
+const vaultRandom=n=>crypto.getRandomValues(new Uint8Array(n))
+async function vaultKey(password,salt){
+ if(!crypto.subtle)throw Error('请通过 HTTPS 或在支持 Web Crypto 的浏览器中打开离线版。')
+ const material=await crypto.subtle.importKey('raw',vaultBytes(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function vaultZip(bytes,decompress=false){
+ const transform=decompress?new DecompressionStream('gzip'):new CompressionStream('gzip')
+ const reader=new Blob([bytes]).stream().pipeThrough(transform).getReader()
+ const chunks=[]
+ let size=0
+ for(;;){
+  const {value,done}=await reader.read()
+  if(done)break
+  size+=value.length
+  if(size>vaultMax){await reader.cancel();throw Error('解压后的档案过大')}
+  chunks.push(value)
+ }
+ return new Uint8Array(await new Blob(chunks).arrayBuffer())
+}
+async function vaultSeal(key,salt,bytes,kind='archive'){
+ if(bytes.length>vaultMax)throw Error('档案超过 32 MiB，请先导出本地备份。')
+ const iv=vaultRandom(12)
+ const codec=kind==='archive'&&typeof CompressionStream!=='undefined'&&typeof DecompressionStream!=='undefined'&&bytes.length>1024?'gzip':'raw'
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:vaultBytes(vaultFormat+'/'+kind+'/'+codec)},key,codec==='gzip'?await vaultZip(bytes):bytes)
+ return {format:vaultFormat,codec,salt:vaultBase64(salt),iv:vaultBase64(iv),ciphertext:vaultBase64(new Uint8Array(cipher))}
+}
+function vaultSalt(box){
+ if(!box||box.format!==vaultFormat||!['gzip','raw'].includes(box.codec)||vaultDecode(box.salt).length!==16||vaultDecode(box.iv).length!==12)throw Error('档案格式不匹配，已停止同步。')
+ return vaultDecode(box.salt)
+}
+async function vaultOpen(key,box,kind='archive'){
+ vaultSalt(box)
+ let data
+ try{
+  data=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:vaultDecode(box.iv),additionalData:vaultBytes(vaultFormat+'/'+kind+'/'+box.codec)},key,vaultDecode(box.ciphertext)))
+ }catch{throw Error('同步口令不正确或文件已损坏。没有替换记录。')}
+ if(box.codec==='gzip'&&typeof DecompressionStream==='undefined')throw Error('当前浏览器无法解压，请升级或使用新版浏览器。')
+ if(data.length>vaultMax+65536)throw Error('文件过大')
+ return vaultText(box.codec==='gzip'?await vaultZip(data,true):data)
+}
+function vaultData(){
+ const data={...db,projects:projects(),events:events(),papers:papers()}
+ delete data.localRevision
+ return JSON.parse(JSON.stringify(data))
+}
+function vaultCheck(value){
+ const data=check(value)
+ if(!Array.isArray(data.papers)||!Array.isArray(data.projects)||!Array.isArray(data.events))throw Error('档案不完整')
+ return data
+}
+async function vaultRestore(box,password){
+ const key=await vaultKey(password,vaultSalt(box))
+ return vaultCheck(JSON.parse(await vaultOpen(key,box)))
+}
+// Ignore object property order and D1's article ordering when comparing devices.
+function vaultCanonical(value){
+ if(Array.isArray(value))return value.map(vaultCanonical)
+ if(!value||typeof value!=='object')return value
+ return Object.fromEntries(Object.keys(value).sort().map(k=>[k,vaultCanonical(value[k])]))
+}
+const vaultEqual=(a,b)=>JSON.stringify(vaultCanonical(a))===JSON.stringify(vaultCanonical(b))
+const vaultOrder=data=>({...data,papers:[...data.papers].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)})
+async function vaultDigest(data){
+ return vaultBase64(new Uint8Array(await crypto.subtle.digest('SHA-256',vaultBytes(JSON.stringify(vaultCanonical(vaultOrder(data)))))))
+}
+// An article is atomic. Positional project IDs make a concurrent change to both project lists ambiguous.
+function vaultMerge(base,local,remote){
+ const byId=rows=>Object.fromEntries(rows.map(p=>[p.id,p]))
+ const normal=data=>({...data,papers:byId(data.papers)})
+ function merge(a,b,c,path){
+  if(vaultEqual(b,c)||vaultEqual(a,c))return b
+  if(vaultEqual(a,b))return c
+  if(['','papers','days','reviews'].includes(path)&&[a,b,c].every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
+   const pairs=[]
+   for(const key of new Set([...Object.keys(a),...Object.keys(b),...Object.keys(c)])){
+    const [x,y,z]=[a,b,c].map(v=>Object.hasOwn(v,key)?v[key]:undefined)
+    const value=merge(x,y,z,path?path+'.'+key:key)
+    if(value!==undefined)pairs.push([key,value])
+   }
+   return Object.fromEntries(pairs)
+  }
+  throw Error('双方修改了相同的记录')
+ }
+ try{
+  const out=merge(normal(base),normal(local),normal(remote),'')
+  out.papers=Object.values(out.papers)
+  return vaultCheck(out)
+ }catch{return null}
+}
+function vaultSummary(data){
+ const draft=data.papers.filter(p=>p.draft).length
+ return data.projects.length+' 个项目 · '+(data.papers.length-draft)+' 篇总结 · '+draft+' 篇草稿 · '+(data.events.length+Object.keys(data.days).length+Object.keys(data.reviews).length)+' 条其他记录'
+}
+
+// This client talks only to the public GitHub REST API. No redirects, ambient cookies or token in URLs.
+const ghSha=s=>typeof s==='string'&&/^[a-f0-9]{40}$/.test(s)
+const ghToken=t=>typeof t==='string'&&/^github_pat_[a-zA-Z0-9_]{20,255}$/.test(t)
+function ghName(text){
+ const name=text.trim().replace(/^https:\/\/github\.com\//i,'').replace(/\/$/,'')
+ if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9_.-]{1,100}$/.test(name)||['.','..'].includes(name.split('/')[1]))throw Error('仓库请填写 用户名/仓库名，例如 alex/lifefolio-data。')
+ return name.toLowerCase()
+}
+async function ghRequest(ctx,path,body=null,missing=false){
+ if(!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000)
+ try{
+  const options={method:body?'PUT':'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
+  if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
+  const response=await fetch('https://api.github.com'+path,options)
+  if(missing&&response.status===404)return null
+  if(!response.ok){
+   const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
+   throw Error(messages[response.status]||'GitHub 暂时不可用（'+response.status+'）。请稍后重试。')
+  }
+  return await response.json()
+ }catch(err){
+  if(err.name==='AbortError'||err instanceof TypeError)throw Error('无法连接 GitHub 或请求超时。本机数据仍在，请联网后重新同步。')
+  throw err
+ }finally{clearTimeout(timeout)}
+}
+async function ghVerify(ctx){
+ ctx.repo=ghName(ctx.repo)
+ const user=await ghRequest(ctx,'/user')
+ const repo=await ghRequest(ctx,'/repos/'+ctx.repo)
+ if(repo.private!==true||repo.visibility!=='private'||repo.fork||repo.archived||repo.disabled)throw Error('只支持独立、可写的私有仓库。请先在 GitHub 确认仓库为 Private。')
+ if(!Number.isSafeInteger(user.id)||user.id!==repo.owner?.id||repo.owner.type!=='User'||!Number.isSafeInteger(repo.id)||repo.full_name?.toLowerCase()!==ctx.repo)throw Error('仅可使用令牌所属用户本人的私有仓库。')
+ if(ctx.id&&ctx.id!==repo.id)throw Error('同名仓库已更换，已停止同步。请核实后重新连接。')
+ if(!repo.default_branch||ctx.branch&&ctx.branch!==repo.default_branch)throw Error('默认分支缺失或已变更。请核对仓库并重新连接。')
+ ctx.id=repo.id;ctx.branch=repo.default_branch
+}
+const ghPath=ctx=>'/repos/'+ctx.repo+'/contents/'+vaultFile
+async function ghBlob(ctx,sha){
+ if(!ghSha(sha))throw Error('文件版本无效')
+ const blob=await ghRequest(ctx,'/repos/'+ctx.repo+'/git/blobs/'+sha)
+ if(blob.sha!==sha||blob.encoding!=='base64')throw Error('GitHub 文件读取失败')
+ return blob.content
+}
+async function ghRead(ctx,previous=''){
+ const file=previous?{sha:previous}:await ghRequest(ctx,ghPath(ctx)+'?ref='+encodeURIComponent(ctx.branch),null,true)
+ if(!file)return null
+ if(!ghSha(file.sha)||(!previous&&(file.type!=='file'||file.path!==vaultFile||file.submodule_git_url)))throw Error('同步路径已被占用，不会改写。')
+ try{
+  const content=file.encoding==='base64'&&file.content?file.content:await ghBlob(ctx,file.sha)
+  const box=JSON.parse(vaultText(vaultDecode(content)))
+  vaultSalt(box)
+  return {box,sha:file.sha}
+ }catch{throw Error('无法读取该版本的加密档案。请检查文件格式和仓库历史，没有改写文件。')}
+}
+async function ghDecode(ctx,remote){
+ if(remote.box.salt!==vaultBase64(ctx.salt))throw Error('远程加密密钥已变更。请先备份，核实仓库后重新连接。')
+ return vaultCheck(JSON.parse(await vaultOpen(ctx.key,remote.box)))
+}
+async function ghWrite(ctx,data,sha,guard){
+ const box=await vaultSeal(ctx.key,ctx.salt,vaultBytes(JSON.stringify(data)))
+ const content=vaultBase64(vaultBytes(JSON.stringify(box)))
+ await ghVerify(ctx)
+ await guard()
+ const result=await ghRequest(ctx,ghPath(ctx),{message:'Sync encrypted LifeFolio archive',branch:ctx.branch,content,...(sha?{sha}:{})})
+ if(!ghSha(result.content?.sha))throw Error('未能确认写入状态，请重新同步。')
+ return result.content.sha
+}
+
+// Sync preferences stay outside the archive, the Sites database and exported backups.
+const ghSlot='LifeFolio.github.v1.'+KEY+(hosted?'.hosted':'')
+let ghStoreFound=false,ghLink=null,ghSession=null,ghPlan=null,ghRunning=false,ghTimer,ghChange=0,ghNotice='',ghPending=false
+function ghSaved(){
+ try{return JSON.parse(localStorage.getItem(ghSlot))||null}catch{return null}
+}
+function ghInit(){
+ ghLink=ghSaved()
+ ghPending=!!ghLink
+}
+function ghChanged(){
+ ghChange++
+ if(!ghLink)return
+ ghPending=true
+ ghRefresh()
+ ghSchedule(15000)
+}
+function ghSchedule(delay=1000){
+ clearTimeout(ghTimer)
+ if(!ghSession?.auto||hosted||demo||ghNotice)return
+ ghTimer=setTimeout(()=>{
+  if(!ghSession?.auto||demo||showPortal||document.hidden||ghNotice||blocked)return
+  if(ghRunning||busy||dirty||$('#edit').open||document.activeElement?.matches('input,select,textarea'))return ghSchedule(5000)
+  ghRun(ghSession,true)
+ },delay)
+}
+window.addEventListener('online',()=>ghSchedule())
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ghSchedule()})
+function ghIdle(){
+ return !dirty&&!busy&&!blocked&&!demo&&!showPortal&&ready
+}
+async function ghGuard(plan){
+ if(!ghIdle()||ghChange!==plan.generation||!vaultEqual(ghLink,ghSaved()))throw Error('档案或连接已变更，请等待保存完成后刷新并重新同步。')
+ await checkCurrentVersion()
+ if(!ghIdle()||ghChange!==plan.generation||!vaultEqual(ghLink,ghSaved()))throw Error('本机有新修改，请重新同步。')
+}
+async function ghConnect({repo,token,password,remember,auto}){
+ if(!crypto.subtle)throw Error('同步需要 HTTPS 或支持 Web Crypto 的离线浏览器。')
+ if(password.length<12)throw Error('请设置至少 12 个字符的同步口令。')
+ if(!ghIdle())throw Error('请先等待当前记录保存完成。')
+ try{localStorage.setItem(ghSlot+'.probe','1');localStorage.removeItem(ghSlot+'.probe')}catch{throw Error('请在浏览器中允许此站点使用本地存储。')}
+ const old=ghLink||{}
+ const ctx={repo:ghName(repo),token:token.trim(),id:old.id,branch:old.branch,auto:!hosted&&!!auto}
+ if(!ctx.token&&old.box){
+  const key=await vaultKey(password,vaultSalt(old.box))
+  ctx.token=await vaultOpen(key,old.box,'token/'+ctx.repo)
+ }
+ if(!ghToken(ctx.token)||ctx.token===password)throw Error('请填写细粒度令牌，并使用独立的同步口令。')
+ await ghVerify(ctx)
+ const remote=await ghRead(ctx)
+ if(!remote&&ghLink)throw Error('原有远程文件未找到。请核对分支、权限或 Git 历史，应用不会自动重建。')
+ ctx.salt=remote?vaultSalt(remote.box):vaultRandom(16)
+ ctx.key=await vaultKey(password,ctx.salt)
+ if(remember){
+  const salt=vaultRandom(16)
+  ctx.box=await vaultSeal(await vaultKey(password,salt),salt,vaultBytes(ctx.token),'token/'+ctx.repo)
+ }
+ return {ctx,remote}
+}
+function ghLock(remove=false){
+ if(ghRunning)return
+ if(remove&&!confirm('断开此浏览器与 GitHub 的连接？仅清除连接设置和本机保存的加密令牌，仓库文件和已有档案都会保留。'))return
+ clearTimeout(ghTimer)
+ ghPlan=null;ghSession=null;ghNotice=''
+ if(remove){localStorage.removeItem(ghSlot);ghLink=null}
+ ghRefresh()
+ if(tab===6)render()
+}
+async function ghInspect(ctx,remote,plan){
+ const local=vaultData()
+ plan.ctx=ctx;plan.local=local;plan.remote=remote
+ const hash=await vaultDigest(local)
+ if(!remote){
+  if(ghLink)throw Error('仓库文件已移除。请先在 GitHub 确认原因，再重新连接。')
+  return 'create'
+ }
+ const other=await ghDecode(ctx,remote)
+ plan.other=other
+ if(vaultEqual(vaultOrder(local),vaultOrder(other)))return 'equal'
+ // Browser storage can be evicted independently of connection settings.
+ if(!ghLink||!ghStoreFound||ghEmpty(local)&&!ghEmpty(other))return 'first'
+ if(ghLink.sha===remote.sha)return 'push'
+ if(ghLink.hash===hash)return 'pull'
+ if(ghSha(ghLink.sha)){
+  try{
+   const base=await ghDecode(ctx,await ghRead(ctx,ghLink.sha))
+   if(await vaultDigest(base)===ghLink.hash)plan.merged=vaultMerge(base,local,other)
+  }catch{/* Missing history cannot justify replacing either copy. */}
+ }
+ return plan.merged?'merge':'conflict'
+}
+async function ghApply(plan,action){
+ const {ctx,local,other,remote}=plan
+ const data=action==='pull'?other:action==='merge'?plan.merged:local
+ const hash=await vaultDigest(data)
+ const guard=()=>ghGuard(plan)
+ await guard()
+ let sha=remote?.sha
+ if(['create','push','merge'].includes(action)){
+  if(hosted&&vaultBytes(JSON.stringify(data)).length>16000000)throw Error('此档案超过私人站点的同步上限，请导出后使用通用版。')
+  sha=await ghWrite(ctx,data,sha,guard)
+ }else if(action==='pull'){
+  await ghVerify(ctx)
+  const latest=await ghRead(ctx)
+  if(latest?.sha!==sha)throw Error('仓库已更新，请重新同步。')
+ }
+ await guard()
+ if(action==='pull'||action==='merge'){
+  if(hosted&&vaultBytes(JSON.stringify(data)).length>16000000)throw Error('此档案超过私人站点的同步上限，请使用通用版。')
+  if(plan.background&&($('#edit').open||document.activeElement?.matches('input,textarea,select')||document.hidden))throw Error('仓库有新记录。请保存编辑后同步。')
+  db=data
+  save();clearTimeout(timer)
+  await flush()
+  if(!ghIdle())throw Error('取回的档案尚未保存，请导出当前备份后检查存储或其他窗口。')
+  if(tab!==6){
+   if([2,4,8,9,12].includes(tab))navigate(tab)
+   else navigate(8)
+  }
+ }
+ const prefs={repo:ctx.repo,id:ctx.id,branch:ctx.branch,sha,hash,auto:ctx.auto,last:Date.now()}
+ if(ctx.box)prefs.box=ctx.box
+ if(!vaultEqual(ghLink,ghSaved()))throw Error('其他标签页更新了连接，请刷新后核对。')
+ localStorage.setItem(ghSlot,JSON.stringify(prefs))
+ ghStoreFound=true;ghLink=prefs;ghSession=ctx;ghPending=false;ghPlan=null;ghNotice=''
+ if(!plan.background)dismiss()
+ ghRefresh()
+ if(tab===6)render()
+ if(!plan.background||action!=='equal')announce(({equal:'两端档案一致',create:'已建立加密档案',pull:'已取回仓库中的更新',push:'已上传加密档案',merge:'已合并并同步两端记录'})[action])
+}
+async function ghTask(background,worker){
+ if(demo||ghRunning||showPortal||!ready)return
+ clearTimeout(ghTimer)
+ ghRunning=true;ghNotice=''
+ if(!background)ghWait()
+ ghRefresh()
+ try{await worker()}catch(err){
+  ghPlan=null
+  ghNotice=err.name==='Error'?err.message:'同步未完成。请检查口令、文件格式或可用空间后重试。'
+  if(!background)ghFailure()
+ }finally{
+  ghRunning=false
+  ghRefresh()
+ }
+}
+function ghRun(session=ghSession,background=false,fields=null){
+ if(!session&&!fields)return ghSetup()
+ const plan={generation:ghChange,background}
+ return ghTask(background,async()=>{
+  let ctx=session,remote
+  if(fields){
+   const link=await ghConnect(fields)
+   ctx=link.ctx;remote=link.remote
+  }else{
+   await ghVerify(ctx)
+   remote=await ghRead(ctx)
+  }
+  await ghGuard(plan)
+  const action=await ghInspect(ctx,remote,plan)
+  await ghGuard(plan)
+  if(['create','first','conflict'].includes(action)||action==='merge'&&!background){
+   if(background){ghNotice='两端都有修改，请手动核对。';return}
+   plan.action=action;ghPlan=plan;ghCompare(plan,fields?.password);return
+  }
+  await ghApply(plan,action)
+ })
+}
+function ghAccept(action){
+ const plan=ghPlan
+ if(!plan||ghRunning)return
+ if(plan.action==='create'&&(!$('#confirmSync').value||$('#confirmSync').value!==plan.confirm)){
+  $('#confirmSync').setCustomValidity('两次输入的同步口令不一致')
+  $('#confirmSync').reportValidity();return
+ }
+ if(plan.action==='first'||plan.action==='conflict'){
+  const empty=ghEmpty(plan.local)
+  if(action==='push'&&!plan.savedOther||action==='pull'&&!empty&&!plan.savedLocal)return
+  if((action==='push'||!empty)&&!confirm(action==='push'?'确认用本机内容替换远程加密档案？旧版仍保存在 Git 历史中。':'确认使用仓库版本替换当前全部档案？'))return
+ }
+ delete plan.confirm
+ return ghTask(false,()=>ghApply(plan,action))
+}
+function ghEmpty(data){
+ return !isPersonal&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
+}
+
+function ghLabel(){
+ if(ghRunning)return '同步中…'
+ if(ghNotice)return '需要检查'
+ if(!ghSession)return ghLink?'待解锁':'未连接'
+ return ghPending?'待同步':'已同步'
+}
+function ghPanel(){
+ if(demo)return ''
+ const paired=!!ghLink,active=!!ghSession
+ return `<div class="ghCard"><div class="ghHeading"><span class="ghMark">${icon('github',23)}</span><div><h2>GitHub 私有仓库</h2><small>${paired?e(ghLink.repo):'跨设备同步 · 可选'}</small></div>
+ <span class="ghBadge ${active&&!ghNotice&&!ghPending?'ready':''}">${ghLabel()}</span></div>
+ <p>${paired?'上次同步于 '+new Date(ghLink.last).toLocaleString('zh-CN',{hour12:false})+' · '+(ghLink.auto?'解锁后自动同步':'手动同步'):'把项目、总结、草稿和日常记录加密后存入自己的私有仓库。手机和电脑可以接着写，Git 历史保留旧版本。'}</p>
+ ${ghNotice?`<p class="ghWarning" role="alert">${e(ghNotice)}</p>`:''}
+ <div class="line"><button class="primary" ${ghRunning?'disabled':''} onclick="ghRun()">${icon(active?'cloud':'github',17)}${active?'立即同步':paired?'解锁并同步':'连接 GitHub'}</button>
+ ${active?'<button class="sub" onclick="ghLock()">锁定同步</button>':''}
+ ${paired?'<button class="link" onclick="ghSetup(true)">管理连接</button><button class="light" onclick="ghLock(true)">断开</button>':'<button class="link" onclick="ghHelp()">设置指南</button>'}</div>
+ ${paired?'<small class="ghTip">锁定或刷新后暂停同步。此设备仍可查看已保存的记录。</small>':''}</div>`
+}
+function ghRefresh(){
+ if(demo||!ready)return
+ const bar=$('#gitArea')
+ if(bar)bar.innerHTML=ghPanel()
+ const state=$('#gitStatus')
+ if(state)state.textContent=ghLink?'GitHub · '+ghLabel():hosted?'仅自己可见':'保存在当前浏览器'
+ const mobile=$('#gitMobile')
+ if(mobile){
+  mobile.hidden=!ghLink
+  mobile.innerHTML=icon('github',15)+ghLabel()
+ }
+ const fast=$('#gitFast')
+ if(fast){
+  fast.hidden=!ghLink
+  fast.innerHTML=icon('github',17)+'GitHub · '+ghLabel()
+ }
+}
+function ghSheet(title,body,submit,locked=false){
+ const d=$('#edit')
+ d.classList.add('gitSheet')
+ d.innerHTML=`<form id="modal" autocomplete="off"><div class="cross"><h2 id="dialogtitle">${icon('github',22)}${title}</h2>${locked?'':ib('close','关闭','dismiss()')}</div>${body}</form>`
+ $('#modal').onsubmit=ev=>{ev.preventDefault();if(submit)submit(ev.currentTarget)}
+ d.oncancel=event=>{if(locked)event.preventDefault()}
+ d.onclose=()=>{
+  if(d.open)return
+  d.classList.remove('gitSheet');d.innerHTML='';d.oncancel=null;d.onclose=null;ghPlan=null
+  if(ghPending)ghSchedule(15000)
+ }
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+}
+function ghGuide(){
+ return `<ol class="ghGuide">
+ <li><b>准备一个专用私有仓库</b><span>在自己的 GitHub 账号下<a href="https://github.com/new?name=lifefolio-data" target="_blank" rel="noopener noreferrer">新建仓库</a>，选择 Private 并勾选 Add README。两台设备使用同一仓库，不要选择公开源码仓库。</span></li>
+ <li><b>每台设备分别创建细粒度令牌</b><span><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌</a>时选 Only select repositories，只选这个仓库。将 Contents 设为 Read and write，其余保留默认值。设置到期时间，过期后在「管理连接」更换。</span></li>
+ <li><b>设置并妥善保存同步口令</b><span>两端输入同一口令。档案在浏览器内用 AES-GCM 加密。口令不上传，忘记后无法通过 GitHub 解密。建议另存完整 JSON 备份。</span></li>
+ </ol>`
+}
+function ghHelp(){
+ ghSheet('设置指南',ghGuide()+'<div class="actions"><span></span><button class="primary" type="button" onclick="ghSetup()">开始连接</button></div>')
+}
+function ghSetup(manage=false){
+ if(demo||ghRunning||!ready||showPortal)return
+ const old=ghLink||{},unlock=!!ghLink&&!manage
+ const remembered=!!old.box
+ const fields=`<label>私有仓库<input name="repo" autocomplete="off" autocapitalize="none" spellcheck="false" value="${e(old.repo)}" ${old.repo?'readonly':''} placeholder="用户名/lifefolio-data" maxlength="180" required></label>
+ <label>细粒度访问令牌<input type="password" name="token" autocomplete="off" spellcheck="false" placeholder="${remembered?'留空使用已加密的令牌':'github_pat_…'}" ${remembered?'':'required'} maxlength="300"></label>`
+ ghSheet(ghLink?manage?'管理连接':'解锁并同步':'连接私有仓库',`
+ ${!ghLink?`<details class="ghInfo"><summary>第一次使用？查看仓库与授权步骤 ${icon('down',15)}</summary>${ghGuide()}</details>`:''}
+ ${unlock&&remembered?`<div class="ghHint">${e(old.repo)} · 已加密保存令牌</div><details class="ghInfo"><summary>更换令牌 ${icon('down',15)}</summary>${fields}</details>`:fields}
+ <label>同步口令<input name="passphrase" type="password" autocomplete="off" minlength="12" maxlength="512" required placeholder="${ghLink?'输入原同步口令':'至少 12 个字符，两台设备保持一致'}"></label>
+ <small>${ghLink?'请使用首次建立档案时的口令。':'新档案请自设独立长口令并保管好。已有档案请填写原口令。'}切勿使用 GitHub 登录密码。</small>
+ <div class="ghChecks"><label><input type="checkbox" name="remember" ${remembered?'checked':''}>用同步口令加密令牌，保留在本机</label>
+ ${hosted?'':`<label><input type="checkbox" name="auto" ${old.auto?'checked':''}>本页解锁后自动同步</label><small>停止编辑约 15 秒或回到页面时同步。换设备前请确认状态。</small>`}</div>
+ <small>令牌仅发送至 api.github.com。${hosted?'取回的记录也会写入你的私人站点。':'本地档案仍保存在浏览器。'} 请只在可信页面输入。</small>
+ <div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">取消</button><button class="primary" type="submit">${ghLink?'解锁并同步':'检查仓库'}</button></div>`,form=>{
+  const f=form.elements
+  ghRun(null,false,{repo:f.repo.value,token:f.token.value,password:f.passphrase.value,auto:f.auto?.checked,remember:f.remember.checked})
+ })
+}
+function ghWait(){
+ ghSheet('GitHub 同步','<div role="status" class="ghWait"><i></i>正在核对档案与仓库版本…</div>',null,true)
+}
+function ghFailure(){
+ ghSheet('同步未完成',`<div class="ghWarning" role="alert">${e(ghNotice)}</div><small>不会自动重试。请先核对本机数据和仓库状态。</small>
+ <div class="actions"><span></span><button class="sub" type="button" onclick="dismiss()">关闭</button><button type="button" class="primary" onclick="ghSetup(true)">检查连接</button></div>`)
+}
+function ghPreview(title,data,other){
+ const previous=new Map((other?.papers||[]).map(p=>[p.id,p]))
+ const entries=data.papers.filter(p=>!other||!vaultEqual(p,previous.get(p.id))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3)
+ return `<div class="ghPreview"><b>${title}</b><small>${vaultSummary(data)}</small>${entries.map(v=>`<span>${v.date}　${e(v.name.slice(0,58)||'未命名草稿')}${other?' · '+e(v.body.slice(0,82)):''}</span>`).join('')}</div>`
+}
+function ghCompare(plan,password){
+ const {local,other,action,ctx}=plan
+ const repo=`<div class="ghHint">${icon('lock',16)}${e(ctx.repo)} · ${e(ctx.branch)}</div>`
+ const cancel='<button class="sub" type="button" onclick="dismiss()">取消</button>'
+ if(action==='create'){
+  plan.confirm=password
+  ghSheet('在私有仓库中建立档案',repo+ghPreview('即将上传本机档案',local)+`<small>将在默认分支创建 ${vaultFile}。所有项目、事件、日记和草稿都在加密范围内。请将口令另存到密码管理器，遗失后无法找回。</small>
+  <label>再次输入同步口令<input id="confirmSync" type="password" required autocomplete="off" oninput="this.setCustomValidity('')"></label>
+  <div class="actions"><span></span>${cancel}<button class="primary" type="submit">加密并上传</button></div>`,()=>ghAccept('create'))
+  return
+ }
+ if(action==='merge'){
+  ghSheet('两端都有新记录',repo+ghPreview('合并后',plan.merged)+`<small>两边修改了不同的记录，可以合并到同一份档案。确认后会同步更新本机和仓库。</small><div class="actions"><span></span>${cancel}<button class="primary" type="button" onclick="ghAccept('merge')">合并并同步</button></div>`)
+  return
+ }
+ const empty=ghEmpty(local)
+ ghSheet(empty?'从 GitHub 取回档案':action==='first'?'选择首次同步的版本':'需要手动核对修改',repo+
+ (empty?'':`<p class="ghWarning">${action==='first'?'本机与仓库已有不同的档案。':'两端的修改无法安全合并。'}请先下载将被替换的版本，再选择保留哪一份。下载的是未加密 JSON，请妥善保管。取消会保留两端原状。</p>
+ ${ghPreview('本机',local,other)}<button class="link" type="button" onclick="ghCopy('local',this)">${icon('backup',16)}下载本机副本</button>`)+
+ ghPreview('GitHub 私有仓库',other,local)+
+ (empty?'':`<button class="link" type="button" onclick="ghCopy('other',this)">${icon('backup',16)}下载仓库副本</button>`)+
+ `<div class="actions">${cancel}<span></span>${empty?'':'<button type="button" id="pickLocal" class="sub" disabled onclick="ghAccept(\'push\')">保留本机</button>'}<button id="pickRemote" class="primary" type="button" ${empty?'':'disabled'} onclick="ghAccept('pull')">${empty?'取回档案':'保留仓库'}</button></div>`)
+}
+function ghCopy(which,button){
+ const plan=ghPlan
+ if(!plan)return
+ download('lifefolio-'+which+'-'+now()+'.json',JSON.stringify(plan[which],null,2),'application/json')
+ if(which==='local'){plan.savedLocal=true;$('#pickRemote').disabled=false}
+ else{plan.savedOther=true;$('#pickLocal').disabled=false}
+ button.textContent='重新下载'+(which==='local'?'本机':'仓库')+'副本'
+}
+function ghRecover(box){
+ if(demo||ghRunning)return
+ ghSheet('恢复加密档案',`<small>在本机解密下载的 GitHub 文件。此操作不需要访问令牌。</small>
+ <label>同步口令<input name="passphrase" type="password" autocomplete="off" required></label>
+ <small class="ghWarning" id="vaultIssue" role="alert" hidden></small>
+ <div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">取消</button><button type="submit" class="primary">解密并检查</button></div>`,async form=>{
+  const issue=$('#vaultIssue')
+  try{
+   const data=await vaultRestore(box,form.elements.passphrase.value)
+   if(!form.isConnected||!$('#edit').open)return
+   if(applyRestore(data))dismiss()
+  }catch{issue.hidden=false;issue.textContent='解密失败。请核对同步口令、文件和浏览器版本。'}
+ })
+}
+
 title.push('项目模板')
 navKeys.push('grid')
 const withDaily=()=>isPersonal||(db.daily??(Object.keys(db.days).length>0||Object.keys(db.reviews).length>0||db.todos?.length))
@@ -1849,7 +2426,7 @@ function side(){
  $('#prefs').innerHTML=icon('settings',19)+'设置'
  $('#tabs').innerHTML=[8,4,2,9].map(link).join('')
  $('#context').innerHTML=demo?`<div class="tryBar">${icon('play',17)}<b>示例空间</b><span>试用更改不会保存</span><button onclick="leaveDemo()">退出示例</button><button onclick="leaveDemo(true)">${hasWorkspace?'回到我的档案':'创建我的档案'} ${icon('next',14)}</button></div>`:
- `<div class="topBar"><button onclick="navigate(8)">${icon('library',16)}${hosted?'私人档案':'我的档案'}</button> ${icon('next',13)} <span>${title[tab]}</span><button onclick="navigate(6)">${icon('lock',15)}${hosted?'仅自己可见':'保存在当前浏览器'}<i></i>设置与备份</button></div>`
+ `<div class="topBar"><button onclick="navigate(8)">${icon('library',16)}${hosted?'私人档案':'我的档案'}</button> ${icon('next',13)} <span>${title[tab]}</span><button onclick="navigate(6)">${icon('lock',15)}<span id="gitStatus">${hosted?'仅自己可见':'保存在当前浏览器'}</span><i></i>设置与备份</button></div>`
 }
 
 function head(text,meta='',action='',i=tab){
@@ -1925,6 +2502,7 @@ function render(){
  side()
  document.title='LifeFolio · '+title[tab]
  $('#main').innerHTML=[home,upcoming,projectRoadmap,life,timeline,review,settings,domain,library,draftPage,reader,projectView,templatePage][tab]()
+ ghRefresh()
 }
 const initialFile=(!isPersonal&&typeof document.documentElement?.outerHTML==='string')?'<!doctype html>\n'+document.documentElement.outerHTML:''
 function offlineFile(){if(initialFile)download('LifeFolio.html',initialFile,'text/html')}

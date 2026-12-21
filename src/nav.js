@@ -10,5 +10,5 @@ function side(){
  $('#prefs').innerHTML=icon('settings',19)+'设置'
  $('#tabs').innerHTML=[8,4,2,9].map(link).join('')
  $('#context').innerHTML=demo?`<div class="tryBar">${icon('play',17)}<b>示例空间</b><span>试用更改不会保存</span><button onclick="leaveDemo()">退出示例</button><button onclick="leaveDemo(true)">${hasWorkspace?'回到我的档案':'创建我的档案'} ${icon('next',14)}</button></div>`:
- `<div class="topBar"><button onclick="navigate(8)">${icon('library',16)}${hosted?'私人档案':'我的档案'}</button> ${icon('next',13)} <span>${title[tab]}</span><button onclick="navigate(6)">${icon('lock',15)}${hosted?'仅自己可见':'保存在当前浏览器'}<i></i>设置与备份</button></div>`
+ `<div class="topBar"><button onclick="navigate(8)">${icon('library',16)}${hosted?'私人档案':'我的档案'}</button> ${icon('next',13)} <span>${title[tab]}</span><button onclick="navigate(6)">${icon('lock',15)}<span id="gitStatus">${hosted?'仅自己可见':'保存在当前浏览器'}</span><i></i>设置与备份</button></div>`
 }

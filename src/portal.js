@@ -26,7 +26,7 @@ const templates=[
  ['职业成长','整理有代表性的经历、决策和反馈。','work','folder','把一次完整经历整理成自己能讲清的案例。','记录背景、约束和自己负责的范围。\n对比曾经考虑过的选择，写清取舍。\n用结果检验当时的判断，移除保密信息。',['项目背景','决策过程','成果回顾']]
 ]
 let demo=false,originalDB=null,showPortal=false,expandedTemplates=false,mode='grid',hasWorkspace=false
-const storageNote='记录保存在当前浏览器。清除数据或换设备前，请在设置中导出备份。'
+const storageNote='默认保存在当前浏览器。清理数据或换设备前，请确认同步完成或导出备份。'
 const previewDocs=[
  [0,0,'拍下小巷里的一束光','原本想拍几条热闹的街，最后留下的却是天刚亮时，小店门口那一束斜进来的光。','下次试试下雨天的倒影。',3],
  [1,1,'第一次连续骑完三十公里','出发时刻意放慢了速度。回程还有余力绕去河边，终于有时间看看沿途的景色。','给新路线标出补水的地方。',15],
@@ -43,7 +43,7 @@ function demoData(){
  return {start:move(now(),-220),projects:ps,days:{},reviews:{},events:[],papers:articles}
 }
 function showDemo(){
- if(isPersonal||demo||busy||dirty)return announce('请等待保存完成')
+ if(isPersonal||demo||busy||dirty||ghRunning)return announce('请等待保存完成')
  originalDB=db;db=demoData();demo=true;showPortal=false;msg('临时示例');navigate(8)
 }
 function leaveDemo(start=false){
@@ -88,7 +88,7 @@ function portal(){
  <p>为想做的事建个项目，写下每个阶段的收获。<br class="wideOnly">在时间线上，回看一路走来的变化。</p>
  <div class="heroActions"><button class="coralBtn" onclick="begin()">${icon(hasWorkspace?'library':'plus',19)}${hasWorkspace?'进入我的档案':'创建我的档案'}</button>
  <button class="sampleBtn" onclick="showDemo()">${icon('play',20)}体验示例</button></div>
- <div class="privacy">${icon('lock',15)}无需注册<span>·</span>记录仅保存在当前浏览器</div></div>
+ <div class="privacy">${icon('lock',15)}无需注册<span>·</span>默认本地保存，可选 GitHub 同步</div></div>
  %%COLLAGE%%</section>
  <section id="templates"><div class="cross"><h2>从一个项目开始</h2><button id="templateSwitch" aria-expanded="${expandedTemplates}" onclick="toggleTemplates()">${expandedTemplates?'收起模板':'全部 8 个模板'}${icon('down',16)}</button></div>
  <div class="sampleGrid">${templateCards([0,1,2,3])}</div><div class="sampleGrid" id="moreTemplates">${expandedTemplates?templateCards([4,5,6,7]):''}</div>
@@ -98,7 +98,7 @@ function portal(){
  </div><button class="demoSheet" onclick="showDemo()"><span class="microTitle">${icon('history',21)}人生时间线 <em>示例</em></span>
  ${previewDocs.slice(0,3).map(([p,k,t,,,ago],i)=>`<span class="mini">${coverHTML(['japan','bike','guitars'][p])}<span><small>${md(move(now(),-ago))}　·　${['街头摄影手记','周末骑行计划','第一首指弹曲'][p]}</small><b>${t}</b></span></span>`).join('')}</button></section>
  <section id="questions"><h2>常见问题</h2><div>
- ${[['其他人能看到我的档案吗？','普通访问者看不到你的记录。通用版把档案存放在这个网站的浏览器存储里，不会把内容提交到 GitHub 或我们的服务器。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中导出完整 JSON 备份，再在新设备中打开 LifeFolio，选择导入备份。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，需要通过备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
+ ${[['其他人能看到我的档案吗？','普通访问者看不到你的记录。默认只在本机保存。选择 GitHub 同步后，浏览器会把加密档案写入你指定的私有仓库。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中连接个人 GitHub 私有仓库，另一台设备填写同一仓库与同步口令即可取回档案。也可导出完整 JSON 备份，换设备后导入。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，可以通过 GitHub 同步或导入备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
  </div></section>
  <footer><button class="wordmark" onclick="window.scrollTo(0,0)">%%LOGO%%LifeFolio</button><nav>
  <a href="${git}" target="_blank" rel="noreferrer">GitHub</a><button id="standalone" onclick="offlineFile()">下载离线版</button><button onclick="credits()">素材许可</button></nav></footer>

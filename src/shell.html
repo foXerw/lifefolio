@@ -11,11 +11,12 @@
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
-<header class="mobile"><button id="hamb" onclick="drawer(true)" aria-label="打开导航"></button><b>LifeFolio</b><button id="find" aria-label="搜索" onclick="searchAll()"></button></header>
+<header class="mobile"><button id="hamb" onclick="drawer(true)" aria-label="打开导航"></button><b>LifeFolio</b><span class="mobileActions"><button id="gitMobile" hidden onclick="navigate(6)" aria-label="GitHub 同步设置"></button><button id="find" aria-label="搜索" onclick="searchAll()"></button></span></header>
 <div id="veil" onclick="drawer(false)"></div>
 <aside id="rail">
  <div class="brand"><button onclick="brandAction()">%%LOGO%% LifeFolio</button><button id="hide" class="ib" onclick="drawer(false)" aria-label="收起导航"></button></div>
  <div id="links"></div>
+ <button hidden id="gitFast" onclick="navigate(6)"></button>
  <div id="foot"><button id="prefs" onclick="navigate(6)"></button><span id="sync" role="status">读取中…</span></div>
 </aside>
 <div id="content"><div id="context"></div><div id="alert" role="alert"></div><main id="main" tabindex="-1">正在读取计划…</main></div>

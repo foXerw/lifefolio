@@ -20,6 +20,7 @@ function snapshot(){
  return {meta,current,delta}
 }
 async function openDB(){
+ ghInit()
  try{
   let stored
   try{stored=await offlineDB()}catch{localDB=null}
@@ -27,6 +28,7 @@ async function openDB(){
   if(!stored)try{saved=localStorage.getItem(KEY)}catch{if(!localDB)throw Error()}
   localRevision=stored?.localRevision||0
   if(stored||saved){
+    ghStoreFound=stored?true:!localDB
     db=check(stored||JSON.parse(saved))
     if(!isPersonal&&!db.projects&&!db.papers?.length)db.projects=[]
     hasWorkspace=true
@@ -42,6 +44,7 @@ async function openDB(){
 }
 function save(){
  if(demo)return
+ ghChanged()
  hasWorkspace=true
  dirty=true;if(blocked)return
  msg('保存中…');clearTimeout(timer);timer=setTimeout(flush,hosted?420:80)
@@ -69,3 +72,18 @@ async function flush(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 window.addEventListener('beforeunload',ev=>{if(dirty||busy){flush();ev.preventDefault();ev.returnValue=''}})
+
+async function checkCurrentVersion(){
+ const mismatch=()=>{throw Error('其他窗口或设备已保存新记录，请刷新后再同步。')}
+ if(localDB){
+  const data=await new Promise((resolve,reject)=>{
+   const request=localDB.transaction('library').objectStore('library').get('data')
+   request.onsuccess=()=>resolve(request.result)
+   request.onerror=()=>reject(Error('本机记录暂时无法读取。'))
+  })
+  if((data?.localRevision||0)!==localRevision)mismatch()
+ }else{
+  const content=localStorage.getItem(KEY)
+  if(content&&!vaultEqual(check(JSON.parse(content)),db))mismatch()
+ }
+}

@@ -23,7 +23,7 @@ function templatePage(){
 function onboarding(){
  return `<div class="openBox"><div class="introBox">${sunMark()}<h1>想从哪件事开始？</h1><p>选一个模板，或者只写个项目名。等有了收获，再回来写第一篇总结。</p>
  <div class="line"><button class="primary" onclick="projectEdit()">${icon('plus',17)}从空白开始</button>
- ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">${icon('restoreBox',17)}导入备份</button><input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">`}</div></div>${coverHTML('cottage','introPic')}</div>
+ ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">${icon('restoreBox',17)}导入备份</button><input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">`}</div>${!demo?`<button class="ghStart" onclick="navigate(6);ghRun()">${icon('github',17)}从 GitHub 私有仓库同步 ${icon('next',15)}</button>`:''}</div>${coverHTML('cottage','introPic')}</div>
  <div class="sectionHead"><h2>从模板创建</h2><button class="light" onclick="navigate(12)">全部模板 ${icon('next',16)}</button></div>
  <div class="sampleGrid">${templateCards([0,1,2,3])}</div>
  <p class="minor localNote">${icon('lock',16)}${storageNote}</p>`

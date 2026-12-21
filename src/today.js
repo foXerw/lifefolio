@@ -71,6 +71,7 @@ function render(){
  side()
  document.title='LifeFolio · '+title[tab]
  $('#main').innerHTML=[home,upcoming,projectRoadmap,life,timeline,review,settings,domain,library,draftPage,reader,projectView,templatePage][tab]()
+ ghRefresh()
 }
 const initialFile=(!isPersonal&&typeof document.documentElement?.outerHTML==='string')?'<!doctype html>\n'+document.documentElement.outerHTML:''
 function offlineFile(){if(initialFile)download('LifeFolio.html',initialFile,'text/html')}

@@ -1,0 +1,50 @@
+.ghCard,.ghInfo,.ghPreview,.ghHint{border:1px solid var(--edge);border-radius:14px;background:var(--wash)}
+.ghCard{margin:0 0 28px;padding:22px 24px}
+.ghHeading,.ghHint,.ghGuide a,.ghChecks label,.ghWait,#gitFast,.ghStart{display:flex;align-items:center;gap:10px}
+.ghHeading>div{min-width:0}.ghHeading h2{font-size:1.08rem}
+.ghHeading small,.ghTip{font-size:.825rem;margin-top:3px}
+.ghMark{border:1px solid var(--edge);border-radius:12px;background:var(--bg);display:grid;width:45px;height:45px;place-items:center;flex:none}
+.ghBadge{padding:4px 10px;border-radius:24px;color:var(--sub);border:1px solid var(--edge);background:var(--bg);margin-left:auto;font-size:.775rem;flex:none}
+.ghBadge.ready{color:#216842;background:#e3f5e9;border-color:#cde7d6}
+.ghCard p{font-size:.92rem;line-height:1.7;margin:15px 0}
+.ghCard .ghTip{margin-top:13px}
+.ghCard .line{gap:10px 15px}
+.ghCard button[disabled],.gitSheet button[disabled]{opacity:.45;cursor:not-allowed}
+.gitSheet form{gap:13px}.gitSheet #dialogtitle{font-size:1.16rem}
+.gitSheet label{gap:5px;font-weight:500}
+.gitSheet small{font-size:.828rem;line-height:1.65}
+.ghPreview,.ghHint,.ghInfo{padding:12px 16px;border-radius:10px;font-size:.9rem}
+.ghPreview{display:grid;gap:4px}.ghPreview span{font-size:.8rem;color:var(--sub)}
+.ghHint{color:var(--sub)}.ghHint svg{color:var(--blue)}
+.ghInfo summary{font-weight:500;justify-content:space-between;color:var(--blue)}
+.ghInfo[open] summary{margin-bottom:14px}
+.ghGuide{display:grid;gap:16px;padding-left:20px;margin:6px 0 12px}
+.ghGuide li{padding-left:4px}.ghGuide li::marker{color:var(--blue);font-weight:620}
+.ghGuide b{display:block;font-size:.94rem;margin-bottom:4px}
+.ghGuide span{color:var(--sub);font-size:.88rem;line-height:1.75}
+.ghGuide a{display:inline;text-decoration:underline;text-underline-offset:3px;color:var(--blue);padding-inline:3px}
+.ghChecks{padding:12px 0;border-block:1px solid var(--rule);display:grid;gap:9px}
+.ghChecks label{flex-direction:row;cursor:pointer;gap:9px;font-size:.9rem}
+.ghChecks input[type=checkbox]{height:17px;width:17px;flex:none;accent-color:var(--accent);padding:0;margin:0}
+.ghWarning,.ghCard .ghWarning{color:var(--blue);background:var(--panel);padding:12px 14px;margin:0;border-radius:8px;font-size:.86rem;line-height:1.7}
+.ghCard .ghWarning{margin:0 0 14px}
+.ghWait{padding:28px 0 33px;color:var(--sub);font-size:.93rem}
+.ghWait i{height:17px;width:17px;border:2px solid var(--edge);border-top-color:var(--accent);border-radius:50%;animation:ghSpin .8s linear infinite}
+@keyframes ghSpin{to{transform:rotate(360deg)}}
+#gitFast[hidden],.front #gitFast,.trying #gitFast{display:none}
+#gitFast{margin:0 6px 12px;font-size:.84rem;padding:9px 8px;color:var(--sub);border-radius:7px}
+#gitFast:hover{background:var(--faint);color:var(--blue)}
+.ghStart{margin-top:14px;color:var(--blue);font-size:.89rem}
+.gitSheet .actions{flex-wrap:wrap}
+@media(max-width:600px){
+ .ghCard{padding:17px 15px}.ghHeading h2{font-size:1rem}.ghMark{width:36px;height:36px;border-radius:10px}
+ .ghHeading{gap:8px}.ghBadge{padding:3px 7px}.ghCard .line{gap:8px}
+ .gitSheet .actions{gap:6px}.gitSheet .actions button{padding-inline:8px}
+ .ghInfo,.ghPreview{padding:12px}.ghChecks label{font-size:.86rem}
+}
+.mobileActions{display:flex;align-items:center;gap:6px}
+header.mobile #gitMobile{font-size:.74rem;gap:4px;width:auto;color:var(--blue);padding-inline:4px}
+#gitMobile[hidden],.trying #gitMobile{display:none}
+.gitSheet input[readonly]{background:var(--wash)}
+.gitSheet .ghPreview span{overflow-wrap:anywhere}
+.gitSheet .ghWait{line-height:1.65}
