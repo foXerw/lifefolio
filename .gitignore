@@ -1,0 +1,5 @@
+*private*
+*.json
+.DS_Store
+.env*
+notes/

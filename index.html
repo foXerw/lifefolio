@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193244"><title>Foxtrail · 人生改造计划</title>
+<style>
+:root{--ink:#182f40;--sub:#506577;--muted:#e3e9ed;--orange:#b04017;--pine:#126556;--mint:#e5f5ed;--paper:#f4f7fa;--shade:0 3px 14px #12334b05;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:1rem/1.65 Inter,"PingFang SC","Microsoft Yahei",system-ui,sans-serif;color:var(--ink)}
+button,a,input,textarea{font:inherit;color:inherit;touch-action:manipulation}
+a{color:var(--pine);text-underline-offset:3px}
+button,.button{border:1px solid #d6dfe6;border-radius:10px;background:white;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;min-height:42px;font-weight:570;font-size:.925rem;text-decoration:none}
+button:hover,.button:hover{border-color:var(--pine);color:var(--pine)}
+button:disabled,input:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #e88c41;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid var(--muted)}
+.wrap{max-width:1052px;padding:0 26px;margin:auto}
+header .wrap,.row,.split,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap{height:80px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:9px;font:750 1.38rem/1 var(--mono);letter-spacing:-1px}
+nav{gap:3px}nav button,.flat{background:none;border-color:transparent}
+nav button{padding:8px 18px;color:var(--sub);font-size:1rem}
+nav .chosen,.chosen{background:var(--ink);color:white;border-color:var(--ink)}
+.chosen:hover{color:white;background:var(--pine)}
+.split{justify-content:space-between}
+#sync{font-size:.875rem;color:var(--pine)}
+main{padding-top:24px}
+.hero{border-radius:22px;overflow:hidden;background:#173047;color:white;position:relative;isolation:isolate;min-height:214px;display:flex;flex-direction:column;justify-content:center;padding:30px 40% 30px 34px}
+.hero svg{position:absolute;inset:0 0 0 auto;width:67%;height:100%;z-index:-2}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#162e43 33%,#162e43d9 43%,transparent 69%)}
+.hero p{color:#dceaf2;margin:0;max-width:440px}
+.hero small{color:#ffcb94;letter-spacing:.06em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.65rem,3.3vw,2.25rem);line-height:1.38;margin:10px 0 8px;letter-spacing:-.025em}
+h2{font-size:1.25rem;line-height:1.45}
+h3{font-size:1.04rem}p{color:var(--sub);margin:7px 0 13px;overflow-wrap:anywhere}
+small,.small{font-size:.875rem;color:var(--sub)}
+.panel{padding:23px 25px;background:white;border:1px solid var(--muted);border-radius:18px;box-shadow:var(--shade);min-width:0}
+.stack{display:grid;gap:18px;margin-top:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px;align-items:start}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:14px 0 0}
+.day{position:relative;flex-direction:column;background:#f4f7f9;font-weight:550;border:1px solid transparent;gap:2px;padding:7px 2px}
+.day b{font:600 1.2rem/1.3 var(--mono)}
+.day span{font-size:.875rem}.day.today{border-color:var(--pine)}
+.day.active{background:var(--ink);color:white}
+.day i{display:block;width:6px;height:6px;border-radius:50%;background:transparent}
+.day i.done{background:#30b08f}
+.day.active i.done{background:#70e9bc}
+#date{padding:7px 10px;max-width:155px;font-size:.9rem}
+.tiny{padding:6px 10px;min-height:38px;font-size:.875rem}
+.primary{color:white;background:var(--pine);border-color:var(--pine)}
+.primary:hover{background:#0b4d42;color:white}
+input,textarea{background:#fff;max-width:100%;border:1px solid #cad6df;border-radius:9px;padding:10px 12px;min-width:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--pine)}input[type=text],textarea{width:100%;display:block}
+textarea{resize:vertical;min-height:95px}
+label{display:block}label>span{display:block;font-weight:600;margin:12px 0 6px}
+.task{display:flex;gap:13px;margin:16px 0 9px;padding:16px;border:1px solid #efddcf;background:#fff8f1;border-radius:14px;cursor:pointer}
+.task.extra{background:var(--paper);border-color:var(--muted)}
+.task.checked{background:#edfaf2;border-color:#cee8d9}
+.task input{width:22px;height:22px;accent-color:var(--pine);flex-shrink:0;cursor:pointer;margin:2px 0 0}
+.task strong{font-size:1.07rem;display:block;overflow-wrap:anywhere;line-height:1.5}
+.task small{display:block;color:var(--orange);margin-bottom:4px}
+.checked small{color:var(--pine)}
+.task p{margin:6px 0 0;line-height:1.65}
+.rule{border:0;border-top:1px solid var(--muted);margin:18px 0}
+details summary{cursor:pointer;font-weight:570;padding:10px 0}
+details[open] summary{color:var(--pine)}
+details p:last-child{margin-bottom:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid var(--muted);padding:16px;border-radius:12px;min-width:0}
+.card.active{background:#f0faf5;border-color:#8fcdb3}
+.card h3{margin-top:4px}.card p{margin-bottom:0}
+.card b{color:var(--ink)}
+.tag{color:var(--pine);font-weight:600}
+.stats{padding:14px 0;display:flex;gap:22px;flex-wrap:wrap}
+.stats strong{display:block;font:650 1.8rem var(--mono);color:var(--pine)}
+.meter{height:7px;background:#e8eef0;border-radius:7px;margin-bottom:8px}
+.meter div{background:#23866f;height:100%;border-radius:7px}
+.list{padding-left:18px;color:var(--sub);margin-bottom:0}.list li{margin:8px 0}
+.wraptext{white-space:pre-wrap;overflow-wrap:anywhere}
+.inline{flex:1}
+#alert{margin-top:12px;color:#8b3215}#alert:empty{display:none}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);color:white;background:var(--ink);padding:10px 22px;border-radius:12px;z-index:3;max-width:90%;width:max-content}
+#toast:empty{display:none}
+footer{padding:26px 0 44px;font-size:.875rem;color:var(--sub)}
+@media(max-width:740px){
+.wrap{padding:0 14px}header .wrap{height:auto;padding-top:15px;gap:9px}
+.brand{font-size:1.2rem}nav{order:3;width:100%;margin-bottom:10px}
+nav button{flex:1;padding:6px 4px;min-height:40px;font-size:.95rem}
+main{padding-top:14px}.hero{min-height:224px;justify-content:flex-start;padding:20px 18px 88px}
+.hero:before{background:linear-gradient(180deg,#162e43 0%,#162e43f2 28%,#162e4360 64%,transparent 78%)}
+.hero svg{width:100%;height:70%;top:auto;bottom:0}
+.hero p{font-size:.94rem;max-width:95%}.hero h1{margin:5px 0}
+.panel{padding:16px}.cols,.grid{grid-template-columns:1fr}
+.stack,.cols{gap:13px}.stack{margin-top:13px}.day b{font-size:1rem}
+.days{gap:4px}.row{gap:7px}.task{padding:13px;gap:10px}
+.tiny{font-size:.875rem;padding:6px 8px}.stats{gap:17px}.stats strong{font-size:1.55rem}
+#date{max-width:146px}.task strong{font-size:1rem}.pagebar{gap:6px}
+}
+</style>
+</head><body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 38" width="38" height="38" aria-hidden="true"><path fill="#d95425" d="M2 1l13 10h10L38 1l-2 18 4 4-19 14h-2L0 23l4-4Z"/><path fill="#ffa257" d="M2 1l6 16 7-6M38 1l-6 16-7-6"/><path fill="#ffead5" d="M0 23l11-2 9 10 9-10 11 2-20 14Z"/><path fill="#172e40" d="M11 19h4v4h-4zm14 0h4v4h-4zm-8 11h6v4h-6z"/></svg>Foxtrail</div>
+<nav aria-label="主导航" id="nav"></nav><span id="sync" role="status"></span></div></header>
+<div class="wrap"><div id="alert" role="alert"></div><main id="main"></main><footer class="split"><span>Foxtrail · 人生改造计划</span><span><a href="https://github.com/foXerw/foxtrail" rel="noreferrer" target="_blank">GitHub · 开源项目</a></span></footer></div>
+<div id="toast" role="status"></div>
+<template id="scene"><svg viewBox="0 0 560 204" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="暮色里的湖畔，一只小狐狸望向远山">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#192e51"/><stop offset=".48" stop-color="#616094"/><stop offset=".78" stop-color="#e28e86"/><stop offset="1" stop-color="#ffca8b"/></linearGradient>
+<linearGradient id="water" x2=".1" y2="1"><stop stop-color="#cd94a6"/><stop offset=".3" stop-color="#7f83ae"/><stop offset="1" stop-color="#264265"/></linearGradient>
+<path id="tree" d="M0 0l-6 15h4l-8 14h6l-10 13h12v7h4v-7h12L4 29h6L2 15h4Z"/>
+<path id="star" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h560v145H0Z"/><circle fill="#ffd9ad" cx="350" cy="76" r="27" opacity=".12"/><circle fill="#fff1cf" cx="350" cy="76" r="21"/>
+<g fill="#ffe9c3"><use href="#star" x="484" y="40"/><use href="#star" x="245" y="30"/><use href="#star" x="303" y="61"/><use href="#star" x="392" y="21"/>
+<path d="M311 24h2v2h-2zm83 41h2v2h-2zm127-40h2v2h-2zm-54 41h2v2h-2zm-22-50h2v2h-2zm-181 45h2v2h-2zm-74-47h2v2h-2zm209 27h2v2h-2zM509 58h2v2h-2z"/></g>
+<path fill="#716391" d="M0 130L160 88l28 15 43-46 36 45 39-21 34 28 26-12 13 6 45-49 51 44 12-12 26 19 47-44v94H0Z"/>
+<path fill="#f5c4ae" d="M400 80l24-26 27 23-18-9-7 2-3-8-9 13-3-4ZM211 79l20-22 18 22-16-11-6 7-1-6z"/>
+<path fill="#414a77" d="M0 100l193-15 49 26 29-5 68 26 35-19 21-4 17-19 30 14 36-31 42 27 40-34v78H0Z"/>
+<path fill="#223e60" d="M0 137L183 96l69 30 36-3 39 15h47l59-22 30 3 48-22 49 18v36H0Z"/>
+<path fill="url(#water)" d="M0 140h560v64H0Z"/>
+<path stroke="#ffcfa0" stroke-width="2" d="M338 142h26m-36 4h44m-33 4h18m-25 5h29m-13 5h32m-58 4h31m-17 8h30m-42 7h19"/>
+<path stroke="#d0b4ca" d="M285 149h20m66 4h43m-121 6h24m-26 14h22m-118-19h64m117-9h56"/>
+<g fill="#1f3853"><use href="#tree" transform="translate(505 83) scale(1.3)"/><use href="#tree" transform="translate(478 103) scale(.9)"/><use href="#tree" transform="translate(536 61) scale(1.7)"/><use href="#tree" transform="translate(267 116) scale(.6)"/></g>
+<path fill="#102c3d" d="M0 158l220-19 65 9-102 14 121 42H0ZM200 204l140-13 53-17 56-6 62-14 49-40v90Z"/>
+<g fill="#102c3d"><use href="#tree" transform="translate(552 35) scale(2.7)"/><use href="#tree" transform="translate(513 86) scale(1.7)"/><use href="#tree" transform="translate(493 118) scale(.9)"/></g>
+<g transform="translate(410 120) scale(1.1)" shape-rendering="crispEdges">
+<path fill="#a43d21" d="M18 35h13v5h12v-4h6v6h-4v5H20Z"/>
+<path fill="#fa762f" d="M19 37h12v5h10v-4h7v5h-4v3H19Z"/>
+<path fill="#fff2d6" d="M40 42v-6h5v-6h7v9h-4v4Z"/>
+<path fill="#f8792a" d="M5 0h4v4h4v5h7V5h4V1h4v19h-4v6h-2v4h5v7h4v9H9v-6h3V25H7v-4H1v-6h4Z"/>
+<path fill="#ffa54f" d="M6 1h3v6H6zm18 8V3h3v6zm-8 17h5v4h-5zm7 8h3v6h-3Z"/>
+<path fill="#fff2d6" d="M1 16h10v3h7v3h-4v4h2v12h-4V26H8v-5H1Z"/>
+<path fill="#182d3e" d="M0 15h4v4H0zm8-3h3v3H8zm1 31h6v3H9zm10 0h6v3h-6Z"/></g>
+</svg></template>
+<script>
+'use strict';
+const plan={
+ "first": [
+  [
+   "休息",
+   "给今天一个结束点",
+   "放好手机，定一个明天的提醒。今晚不再开新任务。",
+   "2"
+  ],
+  [
+   "照顾自己",
+   "安排一次拖了很久的事",
+   "把预约、休息或需要的支持放进日历。",
+   "10"
+  ],
+  [
+   "生活",
+   "找一段能自己支配的时间",
+   "从两次娱乐中腾出半小时和一小时，留足睡眠。",
+   "15"
+  ],
+  [
+   "工作",
+   "问清一件重要的事",
+   "今天最值得完成什么？做到哪一步就可以交付？",
+   "10"
+  ],
+  [
+   "关系",
+   "问候一个想再见的人",
+   "可以约一顿饭，或者说一句最近想起了你。",
+   "5"
+  ],
+  [
+   "动手",
+   "用自己的话讲清一个现象",
+   "选一个熟悉的小问题，先猜、再试、记录证据，然后出去走走。",
+   "60"
+  ],
+  [
+   "回顾",
+   "留下这周值得记住的一件事",
+   "到回顾页写一句。为下一周删掉一项负担。",
+   "10"
+  ]
+ ],
+ "weeks": [
+  [
+   "腾出一点空间",
+   "找一件让今天更轻松的事。",
+   "找一个小问题，先猜结果，再亲手试一下。",
+   "给老朋友发一句问候。"
+  ],
+  [
+   "画出过程",
+   "一个熟悉的东西从输入到输出经过哪几步？",
+   "画一张图，圈出自己说不清的一个环节。",
+   "找一个下周还能去的线下活动。"
+  ],
+  [
+   "做个预测",
+   "哪种观察会证明猜错了？",
+   "亲手改一个条件，再做一次对照。",
+   "参加一次活动，先听也可以。"
+  ],
+  [
+   "重做一遍",
+   "能从记忆里画出上周的图吗？",
+   "合上教程复现核心步骤，写清一个错误。",
+   "再去一次觉得自在的场所。"
+  ],
+  [
+   "找边界",
+   "哪些特殊条件会改变结果？",
+   "比较两种情况，写出别人也能照做的步骤。",
+   "邀请一个人吃饭或走走。"
+  ],
+  [
+   "减少重复",
+   "哪件事已经解释过三遍了？",
+   "整理半页说明，找人试读，修改最难懂的地方。",
+   "去一个没走过的街区。"
+  ],
+  [
+   "给生活让路",
+   "从英文说明里读懂一句话就好。",
+   "这周可以完全休息，想动手就只重跑旧例子。",
+   "给想念的人打个电话。"
+  ],
+  [
+   "让结果可重复",
+   "挑一个手动步骤，说出预期。",
+   "做个小工具或清单，核对两个输入。",
+   "重返上个月的活动。"
+  ],
+  [
+   "找真实证据",
+   "哪些结论只在理想条件成立？",
+   "换一种环境复查，标明没有验证的部分。",
+   "问问朋友最近在做什么。"
+  ],
+  [
+   "练习表达",
+   "试试两句话讲清原理。",
+   "对着录音讲两分钟，重讲最不清楚的一段。",
+   "体验一次音乐或绘画。"
+  ],
+  [
+   "请人试一次",
+   "希望对方检验哪一步？",
+   "请人按说明尝试，记录一个意外。",
+   "约一次不用谈工作的见面。"
+  ],
+  [
+   "做个收尾",
+   "哪句结论没有证据？",
+   "整理成简短演示，标明自己的取舍。",
+   "留半天没有目标的时间。"
+  ],
+  [
+   "选下一季",
+   "回看哪件事最有意思。",
+   "选继续、缩小或换题，下季只留一个重点。",
+   "选一件愿意和别人再做的事。"
+  ]
+ ],
+ "months": [
+  [
+   "睡够与观察",
+   "把一件熟悉的事画清楚，亲手试一次。",
+   "了解身体情况，联系一个老朋友。"
+  ],
+  [
+   "练习验证",
+   "做一组可重复的对照，写半页说明。",
+   "找一个愿意去第二次的场所。"
+  ],
+  [
+   "完成小作品",
+   "演示一次，按反馈决定下一题。",
+   "保留舒服的见面频率，体验一个爱好。"
+  ],
+  [
+   "学一点硬件",
+   "用手边低压设备做一次观察，或完成模拟实验。",
+   "体验画画或乐器，保留想继续的。"
+  ],
+  [
+   "看清时间",
+   "量出一次延迟，用证据解释差异。",
+   "安排一次半天的短途出行。"
+  ],
+  [
+   "连成一个作品",
+   "做一次完整演示，记录真实限制。",
+   "回看睡眠、活动和见人是否更容易。"
+  ],
+  [
+   "尝试新的约束",
+   "在另一个环境重复上次的实验。",
+   "约人一起做件有兴趣的事。"
+  ],
+  [
+   "把经验留下来",
+   "为实际用过的项目补一条测试或说明。",
+   "把喜欢的活动固定下来。"
+  ],
+  [
+   "换种语言表达",
+   "练一段英文讲解，答一个追问。",
+   "写一个短场景，或做一小段游戏。"
+  ],
+  [
+   "学会取舍",
+   "对比两种做法的成本和结果。",
+   "安排一次预算允许的出游。"
+  ],
+  [
+   "从头复现",
+   "请别人按说明从零复现，修正一处阻碍。",
+   "认真聊一次未来想住在哪里。"
+  ],
+  [
+   "年度回看",
+   "关掉辅助工具，亲手重做最重要的一步。",
+   "挑出今年最想再过一次的一天。"
+  ]
+ ],
+ "quarters": [
+  [
+   "选定责任范围",
+   "承担一个完整模块或一类问题，约定验收条件。",
+   "在日历上固定一个共处时段。"
+  ],
+  [
+   "练习协作",
+   "组织一次复盘或带一位新人解决问题，检验说明能否复用。",
+   "和家人或重要的人聊聊时间与分工。"
+  ],
+  [
+   "检验可迁移性",
+   "在另一个环境复现，或把经验教给一个新手。",
+   "安排一段不用处理工作的假期。"
+  ],
+  [
+   "决定走向",
+   "用两年证据选择专业深度、技术带人或小产品的下一轮试验。",
+   "比较两地的真实日常，更新家庭和储蓄安排。"
+  ]
+ ],
+ "years": [
+  [
+   "第一年 · 拿回一周",
+   "能演示一个亲手验证的成果，收到外部反馈。",
+   "留得出休息、见人和好奇的时间。"
+  ],
+  [
+   "第二年 · 负责一件完整的事",
+   "独立负责从发现到验证的全过程，验证能力能否迁移。",
+   "有相互支持的人，也有个人空间。"
+  ],
+  [
+   "第三年 · 试出专长",
+   "在一个方向负责复杂问题并写出取舍。",
+   "试住或走访想长期生活的地方。"
+  ],
+  [
+   "第四年 · 试试带人",
+   "用一个周期验证自己是否喜欢帮助团队成长。",
+   "与重要的人讨论时间和责任。"
+  ],
+  [
+   "第五年 · 重新选择",
+   "用实际体验比较做专家、带团队或做产品。",
+   "根据家庭和财务余量调整生活成本。"
+  ],
+  [
+   "第六年 · 保持迁移能力",
+   "把积累放到相邻领域试用一次。",
+   "重新看身体、关系和照护需要。"
+  ],
+  [
+   "第七年 · 建立第二种选择",
+   "评估转岗、学习或短期休整所需的条件。",
+   "盘点抗风险余量和支持网络。"
+  ],
+  [
+   "第八年 · 留下经验",
+   "做一件别人可以接着使用或维护的作品。",
+   "认真经营一项不必赚钱的爱好。"
+  ],
+  [
+   "第九年 · 更新边界",
+   "删去低价值的职责，确认仍然想学的东西。",
+   "给旅行、陪伴和恢复留整块时间。"
+  ],
+  [
+   "第十年 · 重写下一章",
+   "根据实际积累和市场重新选方向。",
+   "写下未来想重复的一周，与现在对照。"
+  ]
+ ]
+};
+const hosted=false, isPersonal=false;
+
+const $=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const two=v=>String(v).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()),now=()=>iso(new Date()),day=d=>new Date(d+'T12:00:00'),move=(d,n)=>{let t=day(d);t.setDate(t.getDate()+n);return iso(t)},diff=(a,b)=>Math.round((day(a)-day(b))/86400000);
+const names=['日','一','二','三','四','五','六'],fmt=d=>d.slice(5).replace('-','.'),dayName=d=>'周'+names[day(d).getDay()],valid=d=>typeof d==='string'&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(d)&&iso(day(d))===d;
+const KEY=isPersonal?'foxtrail.mine.1':'foxtrail.open.1';
+let db={start:move(now(),-((day(now()).getDay()+6)%7)),days:{},reviews:{}},selected=now(),tab=0,route=0,period=0,timer,rev=0,busy=false,dirty=false,blocked=false,mem=false,toastTimer;
+const title=['今天','路线','回顾','设置'],rnames=['前 13 周','第一年','第二年','十年'],sets=['weeks','months','quarters','years'],pnames=['本周','本月','本年','计划年'];
+function announce(s){$('#toast').textContent=s;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',2500)}
+function msg(s){$('#sync').textContent=s}
+function alertBox(s){$('#alert').textContent=s}
+function check(x){
+ const obj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ if(!obj(x)||!valid(x.start)||!obj(x.days)||!obj(x.reviews))throw Error('无效备份');
+ for(const [d,item] of Object.entries(x.days)){
+  if(!valid(d)||!obj(item))throw Error('日期不正确');
+  for(const k in item){if(!['custom','note','done','light','walk','eyes','sleep','hour','energy','contacts'].includes(k))throw Error('不支持的字段');
+   if(['custom','note','hour','energy'].includes(k)?typeof item[k]!=='string':typeof item[k]!=='boolean')throw Error('记录类型错误')}
+ }
+ for(const [k,v] of Object.entries(x.reviews))if(!/^[0-3]@\d{4}-\d\d-\d\d$/.test(k)||typeof v!=='string')throw Error('回顾无效');
+ return x
+}
+async function openDB(){
+ try{
+ if(hosted){
+   const r=await fetch('/api/journal',{cache:'no-store'});if(!r.ok)throw Error();
+   let result=await r.json();rev=result.rev;if(result.data)db=check(result.data);msg('私人空间 · 已同步')
+ }else{const saved=localStorage.getItem(KEY);if(saved)db=check(JSON.parse(saved));localStorage.setItem(KEY,JSON.stringify(db));msg('保存在此浏览器')}
+ }catch{
+ if(hosted){$('#main').innerHTML='<section class="panel"><h2>暂时读不到私人记录</h2><p>请检查连接或重新登录。为保护原记录，页面没有写入空数据。</p><button onclick="location.reload()">再试一次</button></section>';return}
+ mem=true;msg('临时模式');alertBox('本机存储不可用或旧数据异常。请先导出备份，关闭后本次修改可能丢失。')
+ }
+ render()
+}
+function save(){
+ if(!hosted){try{if(!mem)localStorage.setItem(KEY,JSON.stringify(db))}catch{mem=true;msg('未保存');alertBox('存储空间不足，请到设置导出备份。')}return}
+ dirty=true;if(blocked)return;msg('正在保存…');clearTimeout(timer);timer=setTimeout(flush,350)
+}
+async function flush(){
+ if(busy||!dirty||blocked)return;busy=true;dirty=false;
+ try{let r=await fetch('/api/journal',{method:'PUT',headers:{'Content-Type':'application/json','X-Foxtrail':'1'},body:JSON.stringify({rev,data:db})});
+ if(r.status===409){blocked=true;throw Error()}
+ if(!r.ok)throw Error();
+ rev=(await r.json()).rev;msg('私人空间 · 已同步');alertBox('')
+ }catch{dirty=true;msg('尚未同步');alertBox(blocked?'另一设备已经修改记录。请先导出当前备份，再刷新对照，避免覆盖。':'暂未写入，请检查网络，点设置中的重试或导出备份。')}
+ finally{busy=false;if(!$('#alert').textContent&&dirty)flush()}
+}
+window.addEventListener('beforeunload',ev=>{if(dirty||busy){ev.preventDefault();ev.returnValue=''}})
+function offset(n){const t=day(db.start),a=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);t.setDate(Math.min(a,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)}
+function month(d){let m=(+d.slice(0,4)- +db.start.slice(0,4))*12+ +d.slice(5,7)- +db.start.slice(5,7);return m-(offset(m)>d?1:0)}
+function where(d){
+ let n=diff(d,db.start),m=month(d),w=Math.floor(n/7),y=Math.floor(m/12);
+ if(n<0)return [-1,0,['出发之前','做一件让明天容易些的事。','休息。']];
+ if(w<13)return [0,w,plan.weeks[w]];
+ if(m<12)return [1,m,plan.months[m]];
+ if(m<24)return [2,Math.floor((m-12)/3),plan.quarters[Math.floor((m-12)/3)]];
+ return [3,y,plan.years[y]||['新的十年','回看上一段路，写下新的方向。','照顾好自己。']]
+}
+function task(d){
+ const n=diff(d,db.start);if(n>=0&&n<7)return plan.first[n];
+ const [r,i,z]=where(d),dow=day(d).getDay(),tech=r===0?z[2]:z[1],life=r===0?z[3]:z[2];
+ return [
+ ['回顾','留下一件值得记住的事','写一句话回看本周。有余力再安排下周的一小步。','10'],
+ ['活动','午饭后走一小段','以能正常说话的速度走，不舒服就停。','10'],
+ ['思考','给周末留一个问题',r===0?z[1]:'从「'+z[0]+'」中选一个可以亲手验证的问题。','5'],
+ ['关系','和一个人有点联系',life,'10'],
+ ['表达','把一句话说清楚','午休时用自己的话讲一次本周见闻。有余力再用简单英语讲一遍。','5'],
+ ['休息','今天不安排进修','给喜欢的事留点时间，到约好的时间就停。','0'],
+ ['动手',r===0?z[0]:'完成一个小步骤',tech,r===0&&i===6?'0':'60']
+ ][dow]
+}
+function todayTask(d){const t=task(d),x=db.days[d]||{};return x.custom?['自定',x.custom,'','']:t}
+function week(d){const a=move(d,-((day(d).getDay()+6)%7));return [a,move(a,6)]}
+function range(k){
+ let y=selected.slice(0,4),m=selected.slice(0,7),i=Math.floor(month(selected)/12);
+ if(k===0)return week(selected);
+ if(k===1)return [m+'-01',iso(new Date(+y,+m.slice(-2),0))];
+ if(k===2)return [y+'-01-01',y+'-12-31'];
+ return [offset(i*12),move(offset(i*12+12),-1)]
+}
+const habits={walk:'走动或锻炼了',eyes:'给眼睛留了远眺和眨眼的间隙',sleep:'给睡眠留了时间',contacts:'和人聊过或一起做了件事'};
+function entries(a,b){return Object.keys(db.days).sort().filter(d=>d>=a&&d<=b&&Object.entries(db.days[d]).some(([k,v])=>k!=='custom'&&v))}
+function summary(a,b){
+ let dates=entries(a,b),count=k=>dates.filter(d=>db.days[d][k]).length;
+ return `<div class="stats"><div><strong>${dates.length}</strong>有记录的天数</div><div><strong>${count('done')}</strong>做过的主任务</div><div><strong>${count('walk')}</strong>活动天数</div></div><div class="meter"><div style="width:${100*dates.length/(1+diff(b,a))}%"></div></div><small>有记录 ${dates.length} 天 · 空白只代表未记录</small>`
+}
+function navigate(n){tab=n;if(n===0)selected=now();render();window.scrollTo(0,0)}
+function choose(d){if(!valid(d))return;selected=d;render()}
+function buttons(arr,v,fn){return arr.map((x,i)=>`<button class="${v===i?'chosen':''}" aria-pressed="${i===v}" onclick="${fn}(${i})">${x}</button>`).join('')}
+function hero(label,main,sub){return `<section class="hero">${$('#scene').innerHTML}<small>${e(label)}</small><h1>${e(main)}</h1><p>${e(sub)}</p></section>`}
+function datebar(){return `<div class="row pagebar"><input type="date" id="date" aria-label="选择日期" value="${selected}" onchange="choose(this.value)"><button class="tiny" onclick="choose(now())">今天</button></div>`}
+function record(k,v){let x=db.days[selected]||={};if(v)x[k]=v;else delete x[k];if(!Object.keys(x).length)delete db.days[selected];save()}
+function mark(k,v){record(k,v);render()}
+function changeTask(){
+ let s=$('#custom').value.trim();let x=db.days[selected]||{};if(s===(x.custom||''))return;
+ if(x.done&&!confirm('改动后会取消这一天主任务的勾选，继续吗？'))return;
+ record('done',false);record('custom',s);render();announce('当天安排已调整')
+}
+function home(){
+ const d=selected,n=diff(d,db.start),[r,i,z]=where(d),[a,b]=week(d),x=db.days[d]||{},[cat,goal,desc,mins]=todayTask(d),future=d>now();
+ const row=Array.from({length:7},(_,j)=>move(a,j)).map(q=>`<button aria-pressed="${q===d}" class="day ${q===d?'active':''} ${q===now()?'today':''}" onclick="choose('${q}')"><span>${dayName(q)}</span><b>${+q.slice(8)}</b><i class="${entries(q,q).length?'done':''}"></i></button>`).join('');
+ const show=(k)=>`<input type="checkbox" ${x[k]?'checked':''} ${future?'disabled':''} onchange="mark('${k}',this.checked)">`;
+ const when='下班晚就先休息。空下来的格子不用补。';
+ return hero((n<0?'准备日':'第 '+(n+1)+' 天')+'  /  '+d.slice(0,4)+' 年 '+(+d.slice(5,7))+' 月 '+(+d.slice(8))+' 日 '+dayName(d),z[0],when)+
+ `<div class="stack"><section class="panel"><div class="split"><div class="row"><button class="tiny" onclick="choose(move(selected,-7))">上周</button><b>${fmt(a)} – ${fmt(b)}</b><button class="tiny" onclick="choose(move(selected,7))">下周</button></div>${datebar()}</div><div class="days">${row}</div></section>
+ <div class="cols"><section class="panel"><div class="split"><h2>${future?'那天的安排':d===now()?'今天的一件事':'这天的一件事'}</h2><small>${future?'可先安排，到当天再记录':x.done?'已完成':'按精力调整'}</small></div>
+ <label class="task ${x.done?'checked':''}">${show('done')}<div><small>${cat}${+mins>0?' · '+mins+' 分钟':''}</small><strong>${e(goal)}</strong>${desc?'<p>'+e(desc)+'</p>':''}</div></label>
+ <details><summary>换成更适合这天的事</summary><input id="custom" type="text" value="${e(x.custom)}" aria-label="自定任务" maxlength="180" placeholder="写一件小事，留空恢复原安排"><div class="row" style="margin-top:8px"><button class="tiny" onclick="changeTask()">更新安排</button><button class="tiny" onclick="$('#custom').value='今天只管休息';changeTask()">改为休息</button></div></details>
+ ${future?'':`<hr class="rule"><h3>顺手记一下 <small>· 都可以跳过</small></h3>
+ ${Object.entries(habits).map(([k,v])=>`<label class="row" style="margin:10px 0;cursor:pointer">${show(k)}${v}</label>`).join('')}
+ <label><span>今天想记住什么</span><textarea maxlength="1400" placeholder="一件开心的事、一个发现，或留空。" oninput="record('note',this.value);refreshStats()">${e(x.note)}</textarea></label>
+ <details><summary>可选 · 昨夜睡眠与白天精力</summary><div class="grid"><label>大约睡了几小时<input type="number" min="0" max="24" step="0.25" value="${e(x.hour)}" oninput="if(this.validity.valid){record('hour',this.value);refreshStats()}"></label><label>今天的感觉<input type="text" maxlength="40" value="${e(x.energy)}" placeholder="比如午后清醒" oninput="record('energy',this.value);refreshStats()"></label></div></details>`}
+ </section><aside class="panel"><h2>这一周</h2><div id="weekStats">${summary(a,b)}</div><hr class="rule"><h3>${e(z[0])}</h3><p>${e(z[1])}</p><div class="row"><button class="primary" onclick="period=0;navigate(2)">写周回顾</button><button onclick="route=Math.max(0,where(selected)[0]);navigate(1)">查看路线</button></div>
+ </aside></div></div>`
+}
+function refreshStats(){const s=$('#weekStats');if(s)s.innerHTML=summary(...week(selected))}
+
+
+function setRoute(i){route=i;render()}
+function setPeriod(i){period=i;render()}
+function roadmap(){
+ const rows=plan[sets[route]],span=[0,1,3,12][route];
+ return hero('按自己的节奏走','从这一周，到十年之后','每周只取一个小问题。长计划用来重新选择，随时可以改。')+
+ `<section class="panel stack"><div class="split"><div class="row">${buttons(rnames,route,'setRoute')}</div>${datebar()}</div>
+ <div class="grid">${rows.map(([name,p,q,r],i)=>{
+ let k=span*i+(route===2?12:0),a=span?offset(k):move(db.start,i*7),b=span?move(offset(k+span),-1):move(a,6),active=selected>=a&&selected<=b;
+ return `<article class="card ${active?'active':''}"><small class="tag">${active?'所选时段 · ':''}${a} 至 ${b}</small><h3>${name}</h3><p>${p}</p><p>${q}</p>${r?'<p>'+r+'</p>':''}<button class="tiny" style="margin-top:12px" onclick="tab=0;choose('${active?selected:a}');window.scrollTo(0,0)">看当天安排</button></article>`}).join('')}</div></section>`
+}
+function download(name,s,type='text/plain'){
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function details(d){let x=db.days[d];return [x.done?'完成了「'+todayTask(d)[1]+'」':'',...Object.entries(habits).filter(([k])=>x[k]).map(([,v])=>v),x.hour?'睡眠约 '+x.hour+' 小时':'',x.energy,x.note].filter(Boolean).join(' · ')}
+function nested(a,b){return Object.keys(db.reviews).filter(k=>k!==period+'@'+a&&k.slice(2)>=a&&k.slice(2)<=b&&db.reviews[k]&&(period===3||+k[0]<period)).sort((s,t)=>s.slice(2).localeCompare(t.slice(2)))}
+function report(redact=false){
+ const [a,b]=range(period),days=entries(a,b),n=days.filter(d=>db.days[d].done).length;
+ let s=`# Foxtrail · ${a} 至 ${b}\n\n有记录的日子 ${days.length} 天，完成的主任务 ${n} 项。\n`;
+ if(!redact){
+ s+='\n## 我的回顾\n\n'+(db.reviews[period+'@'+a]||'这段时间最想记住什么？下次想保留和放下什么？')+'\n\n';
+ for(let k of nested(a,b))s+='### '+k.slice(2)+' 起的'+['周','月','年','计划年'][k[0]]+'回顾\n\n'+db.reviews[k]+'\n\n';
+ s+='## 日常记录\n\n'+days.map(d=>'- '+d+'　'+details(d)).join('\n');
+ }
+ download((redact?'summary-':'private-')+a+'_'+b+'.md',s,'text/markdown')
+}
+function review(){
+ const [a,b]=range(period),key=period+'@'+a,days=entries(a,b),rs=nested(a,b);
+ return hero('回顾  /  '+a+' 至 '+b,'把做过的事留下来','写下值得再来一次的事。换个月份或年份，可以看以前的记录。')+
+ `<div class="stack"><section class="panel"><div class="split"><div class="row">${buttons(pnames,period,'setPeriod')}</div>${datebar()}</div>
+ <p class="small">按所选日期所在的自然周、月、年汇总。计划年从起始日的周年算起。</p>${summary(a,b)}
+ <p class="small">${Object.entries(habits).map(([k,v])=>v+' '+days.filter(d=>db.days[d][k]).length+' 天').join('　·　')}</p>
+ <label><span>${['周','月','年度','计划年度'][period]}回顾 · 自动保存</span><textarea rows="5" maxlength="5000" placeholder="哪件事让你觉得好玩？身体和精力怎么样？能独立解释哪个问题了？下段时间保留、减少或尝试什么？" oninput="if(this.value)db.reviews['${key}']=this.value;else delete db.reviews['${key}'];save()">${e(db.reviews[key])}</textarea></label>
+ <div class="row" style="margin-top:15px"><button class="primary" onclick="report()">导出私人回顾</button><button onclick="report(true)">仅导出汇总数字</button></div>
+ <p class="small">私人 Markdown 包含日记与睡眠等记录。数字版仅含时段、记录天数、完成项数，分享前请检查。</p></section>
+ ${rs.length?`<section class="panel"><h2>这段时间写下的回顾</h2>${rs.map(k=>'<details><summary>'+k.slice(2)+' 起 · '+pnames[+k[0]]+'</summary><p class="wraptext">'+e(db.reviews[k])+'</p></details>').join('')}</section>`:''}
+ <section class="panel"><h2>日常记录</h2>${days.length?days.reverse().map(d=>`<details><summary>${d}　${e(db.days[d].done?todayTask(d)[1]:'留下了记录')}</summary><p class="wraptext">${e(details(d))}</p><button onclick="tab=0;choose('${d}');window.scrollTo(0,0)">查看这一天</button></details>`).join(''):'<p>这段时间还没有记录。</p>'}</section></div>`
+}
+function backup(){download('foxtrail-private-'+now()+'.json',JSON.stringify(db,null,2),'application/json')}
+async function restore(file){
+ if(!file)return;
+ try{if(file.size>1800000)throw Error();let next=check(JSON.parse(await file.text()));
+ if(!confirm('将用备份替换当前全部记录。建议先导出当前备份。继续吗？'))return;
+ db=next;save();render();announce('已读取备份')
+ }catch{announce('无法读取，请检查备份文件和大小')}
+}
+function resetStart(){
+ let d=$('#start').value;if(!valid(d))return announce('请选择有效日期');
+ if(d!==db.start&&confirm('更改起始日会重新排列默认任务。已勾选的任务保留原名，所有记录保留原日期。继续吗？')){
+ for(const [k,x] of Object.entries(db.days))if(x.done&&!x.custom)x.custom=task(k)[1];
+ db.start=d;save();render();announce('起点已更新')
+ }
+}
+function settings(){return hero('Foxtrail  /  记录由你保管','按自己的节奏调整','如果日程变化，改一天就好。想重新安排整段路线，也可以换一个起点。')+
+ `<div class="stack"><section class="panel"><h2>计划起点</h2><p>推荐从周一开始。头七天按天排列，之后按星期安排。想换某一天的任务，请在“今天”展开调整。</p>
+ <div class="row"><input type="date" aria-label="计划起点" id="start" value="${db.start}"><button onclick="resetStart()">调整起点</button></div></section>
+ <section class="panel"><h2>保存与迁移</h2><p>${hosted?'在同一账号登录这座私人站点，重新打开或刷新即可读取最新记录。换设备前等到右上角显示已同步。请避免多处同时修改。':'记录仅保存在当前浏览器。清除浏览数据、换设备或换文件位置都可能丢失。建议每月备份，换设备时手动导入。'}</p>
+ <p>JSON 备份含所有日记和回顾，未加密。不要放进公开仓库。不要在这里记录病历、财务明细或其他人的隐私。</p><div class="row"><button class="primary" onclick="backup()">导出完整备份</button><button onclick="$('#load').click()">导入 JSON</button><input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0])">${hosted?'<button onclick="if(blocked)announce(\'先备份并刷新后再修改\');else flush()">重试同步</button>':''}</div></section>
+ <section class="panel"><h2>开源与使用</h2><p>本工具采用 MIT 许可。默认无账号，无网络请求，所有示例均可更改。</p><a href="https://github.com/foXerw/foxtrail" rel="noreferrer" target="_blank">GitHub · 开源项目</a></section></div>`}
+function render(){
+ $('#nav').innerHTML=buttons(title,tab,'navigate');
+ $('#main').innerHTML=[home,roadmap,review,settings][tab]();
+}
+openDB();
+</script>
+</body></html>
