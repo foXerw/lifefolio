@@ -67,7 +67,12 @@ function render(){
  ready=true
  document.body.classList.toggle('front',showPortal)
  document.body.classList.toggle('trying',demo)
- if(showPortal){document.title='LifeFolio · 个人成长档案';$('#main').innerHTML=portal();return}
+ if(showPortal){
+  const display=surface==='portfolio'||surface==='showcase'
+  document.title=display?(surface==='showcase'?'示例作品集':'展示主页')+' · LifeFolio':'LifeFolio · 个人成长档案'
+  $('#main').innerHTML=display?portfolio():portal()
+  return
+ }
  side()
  document.title='LifeFolio · '+title[tab]
  $('#main').innerHTML=[home,upcoming,projectRoadmap,life,timeline,review,settings,domain,library,draftPage,reader,projectView,templatePage][tab]()

@@ -1,0 +1,97 @@
+// Browser tests for the single-file application and its script-free portfolio export.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs')
+const shots=process.env.SHOTS
+const errors=[]
+async function shot(p,name){
+ const w=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth])
+ assert.ok(w[0]===w[1],name+' overflow '+w)
+ if(shots)await p.screenshot({path:path.join(shots,name+w[0]+'.png'),fullPage:name==='showcase'})
+}
+;(async()=>{
+ const browser=await chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{})
+ try{
+ for(const width of [1440,390,320,820]){
+ const p=await browser.newPage({viewport:{width,height:width>850?985:890}})
+ p.setDefaultTimeout(4200)
+ p.on('pageerror',err=>errors.push(err.message.slice(0,140)))
+ await p.route('**/*',route=>{
+  if(new URL(route.request().url()).origin!=='https://offline.test'){errors.push('external request');return route.abort()}
+  return route.fulfill({path:path.join(__dirname,'index.html'),contentType:'text/html'})
+ })
+ await p.goto('https://offline.test/#home')
+ await p.locator('a[href="#showcase"]:visible').click()
+ await p.waitForSelector('.pfGrid')
+ await shot(p,'showcase')
+ assert.equal(await p.locator('.pfGrid .pfCard').count(),3)
+ await p.locator('.pfCard').nth(1).click()
+ assert.equal(await p.locator('.pfStory:visible').count(),2)
+ await p.locator('.pfStory:visible summary').first().click()
+ assert.match(await p.innerText('.pfStory[open] .pfText'),/回程/)
+ await p.click('.pfAll')
+ assert.equal(await p.locator('.pfStory:visible').count(),6)
+ await p.click('.pfDark')
+ await p.click('.introBox .primary')
+ await p.waitForSelector('.swatches')
+ assert.equal(await p.locator('input[name=cover]').count(),24)
+ await shot(p,'picker')
+ await p.fill('[name=text]','项目 A')
+ await p.fill('[name=goal]','goal-must-stay-in-app')
+ await p.fill('[name=plan]','secret-plan')
+ await p.click('input[value=speech]')
+ await p.click('.actions button[type=submit]')
+ await p.waitForSelector('.widePhoto.m-speech')
+ await p.evaluate(()=>{
+  db.projects.push({...fromTemplate(1),name:'excluded-project'})
+  db.events=[{text:'event-secret',date:now(),body:'daily-hidden',area:0}]
+  db.days[now()]={note:'note-secret'}
+  const v={id:'posted-a',name:'A title',body:'正文 <script>alert(1)</script> & "引号"',stage:'stage-secret',pid:0,link:'https://hidden.invalid/',next:'next-secret',draft:false,updated:1,date:now()}
+  db.papers=[v,{...v,id:'posted-b',pid:1,name:'unselected-article'},{...v,id:'draft-0',name:'private-draft',draft:true},{...v,id:'posted-c',name:'same-project-secret'}]
+  save()
+ })
+ await p.waitForFunction(()=>!dirty&&!busy)
+ const nav=width>760?'#links nav':'#tabs'
+ await p.click(nav+' button:first-child')
+ await shot(p,'own')
+ await p.click('.pfTools .pfLight')
+ await p.fill('input[name=name]','我的随笔')
+ await p.fill('textarea[name=bio]','记录好奇的事。')
+ await p.click('#modal button[type=submit]')
+ await p.waitForFunction(()=>!dirty&&!busy)
+ await p.reload()
+ await p.waitForSelector('.pfHero')
+ assert.equal(await p.innerText('.pfHero h1'),'我的随笔')
+ assert.ok(!(await p.innerText('.pf')).includes('private-draft'))
+ await p.click('.pfAccent')
+ await p.waitForSelector('.pfPicker')
+ await shot(p,'selection')
+ assert.equal(await p.locator('.pfPicker :checked').count(),0)
+ await p.check('[data-story=posted-a]')
+ assert.equal(await p.locator('.pfPicker :checked').count(),2)
+ await p.click('.actions button[type=submit]')
+ assert.equal(await p.locator('.pfGrid .pfCard').count(),1)
+ assert.equal(await p.locator('.pfStory').count(),1)
+ const [d]=await Promise.all([p.waitForEvent('download'),p.click('.pfAccent')])
+ const raw=fs.readFileSync(await d.path(),'utf8')
+ for(const text of ['goal-must-stay-in-app','secret-plan','excluded-project','event-secret','daily-hidden','note-secret','stage-secret','hidden.invalid','next-secret','unselected-article','private-draft','same-project-secret','<script','onclick=','localStorage','indexedDB','github_pat_'])assert.ok(!raw.includes(text),text)
+ assert.ok(raw.includes('A title')&&raw.includes('正文')&&raw.includes('项目 A'))
+ const other=await browser.newPage({viewport:{width,height:875},javaScriptEnabled:false})
+ await other.route('**/*',r=>r.fulfill({body:raw,contentType:'text/html'}))
+ await other.goto('https://offline.test/')
+ await other.click('.pfStory summary')
+ assert.ok(await other.locator('.pfText').isVisible())
+ await shot(other,'saved')
+ await other.close()
+ await p.goto('https://offline.test/#showcase')
+ await p.reload()
+ await p.waitForSelector('.pfHero')
+ assert.equal(await p.innerText('.pfHero h1'),'林舟的周末手记')
+ assert.ok(!(await p.innerText('.pf')).includes('excluded-project'))
+ await p.click('.pfLight')
+ await p.waitForSelector('.welcome')
+ assert.ok(await p.locator('.wordmark').count())
+ await p.close()
+ console.log('PASS',width,'routes, filters, icon picker, profile persistence, scoped export, script-free offline reading')
+ }
+ assert.deepEqual(errors,[])
+ }finally{await browser.close();if(errors.length)console.log(errors.slice(0,3))}
+})().catch(e=>{console.error(e.stack.slice(0,840));process.exitCode=1})

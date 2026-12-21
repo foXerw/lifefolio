@@ -1,0 +1,90 @@
+.pf{background:#fcfbf7;color:#202d28;min-height:100vh;font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere;color-scheme:light;--rule:#e5e4db;--muted:#686f68;--sub:#525e57}
+.pf *{box-sizing:border-box}.pf h1,.pf h2,.pf p,.pf button,.pf input{margin:0}
+.pf button,.pf label,.pf a,.pf summary{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;text-decoration:none}
+.pf button{padding:0}.pf .icon{vertical-align:middle;flex:none;color:inherit}
+.pf header{border-bottom:1px solid var(--rule)}
+.pfWidth{max-width:1100px;width:87%;margin:0 auto}
+.pfBar,.pfTools,.pfLogo,.pf .pfBtn,.pfKicker,.pfNumbers,.pfNumbers span,.pfTitle,.pf label.pfAll,.pfCardTop,.pf footer,.pf footer span,.pfText a{display:flex;align-items:center;gap:9px}
+.pfBar,.pfTitle,.pfCardTop,.pf footer{justify-content:space-between}
+.pfBar{min-height:78px}
+.pf small{font-size:14px;color:#68736a;display:block}
+.pfLogo{font-size:24px;font-weight:740;letter-spacing:-1px}.pfLogo svg{width:35px;height:35px}
+.pf .pfBtn{border-radius:9px;font-size:14px;white-space:nowrap;font-weight:550;gap:7px;padding:8px 14px;border:1px solid transparent}
+.pf .pfBtn:hover{filter:brightness(.94)}
+.pf .pfLight{background:white;border-color:#dedfd7}
+.pf .pfDark{background:#1a332e;color:white}
+.pf .pfAccent{background:#d85022;color:white}
+.pfHero{display:grid;grid-template-columns:56% 41%;align-items:center;gap:3%;padding:36px 0 44px;border-bottom:1px solid var(--rule)}
+.pfHero .journey{width:100%;display:block}
+.pfKicker{color:#bc4a22;letter-spacing:.06em;font-size:14px;font-weight:600}
+.pfHero h1{display:block;line-height:1.3;font-weight:750;font-size:clamp(32px,4vw,57px);font-family:"Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:-.045em;margin:18px 0}
+.pfHero p{font-size:17px;line-height:1.9;color:#536159;max-width:30em;white-space:pre-wrap}
+.pfNumbers{margin-top:23px;gap:16px;color:#68736a;font-size:14px;flex-wrap:wrap}
+.pfNumbers span{gap:7px}.pfNumbers i{width:3px;height:3px;background:#b7b7a9;border-radius:50%}
+.pfTitle{margin:33px 0 19px;min-height:36px}
+.pfTitle h2{font-size:24px;font-weight:670;letter-spacing:-.03em;line-height:1.4}
+.pf label.pfAll{position:relative;flex-direction:row;font-size:14px;color:#5f6e65;gap:8px}
+.pf label:has(input:focus-visible){outline:3px solid #7bafb5;outline-offset:3px}
+.pf label input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.pfGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pfGrid .pfCard{display:flex;flex-direction:column;align-items:flex-start;min-width:0;color:#22312b;position:relative;padding:21px 23px;border:1px solid #dedfd4;background:#fffffd;border-radius:16px;gap:6px;transition:box-shadow .2s,transform .2s}
+.pfCardTop{width:100%;margin-bottom:11px}
+.pf .pic{display:block;width:48px;height:48px;flex:none}.pf .pic svg{display:block;width:100%;height:100%}
+.pfCardTop small{font-size:13px}
+.pfCard b{font-weight:650;font-size:18px}
+.pfGoal{font-size:14px;color:#576059;line-height:1.7}
+.pfGrid .pfCard:hover{transform:translateY(-2px);box-shadow:0 7px 24px #283b2c0c}
+.pfGrid .pfCard:has(input:checked){box-shadow:inset 0 0 0 1px #df652e;border-color:#df652e;background:#fff9ef}
+.pf label.pfAll:has(input:checked),.pf label.pfAll:hover{color:#c35122}
+.pfLater{margin-top:43px;margin-bottom:6px}
+.pfStory{position:relative}
+.pfStory summary{display:grid;align-items:center;grid-template-columns:102px 20px 1fr 24px;gap:15px;padding:20px 0;list-style:none}
+.pfStory summary::-webkit-details-marker{display:none}
+.pfStory time{font-size:14px;font-variant-numeric:tabular-nums;color:#727c74}
+.pfBy{display:grid;min-width:0;gap:3px}.pfBy small{font-size:13px;color:#627168}
+.pfBy b{font-size:18px;font-weight:590;line-height:1.55}
+.pfStory .icon{color:#64746f}
+.pfStory[open] summary .icon{transform:rotate(180deg)}
+.pfStory[open] .pfBy b,.pfStory summary:hover b{color:#bb471c}
+.pfStory:before{content:"";position:absolute;top:0;bottom:0;left:126px;border-left:1px solid #dfdfd6;pointer-events:none}
+.pfTrack{width:11px;height:11px;display:block;z-index:1;position:relative;left:4px;border-radius:50%;background:#e46737;box-shadow:0 0 0 4px #fcfbf7}
+.pfStory:nth-child(3n+2) .pfTrack{background:#429f88}
+.pfStory:nth-child(3n+3) .pfTrack{background:#9a81cf}
+.pfText{padding:0 20px 26px 152px;max-width:950px;white-space:pre-wrap;line-height:1.98;color:#344940}
+.pfText a{margin-top:14px;color:#bc461e;font-size:14px}
+.pfFlow .pfBlank{margin-top:20px;color:#737d74;font-size:15px}
+.pfFlow:has(details) .pfBlank{display:none}
+.pf footer{border-top:1px solid var(--rule);padding:22px 0 30px;margin-top:56px;font-size:14px;color:#657068}
+.pf footer span{color:#293b32;font-size:17px;letter-spacing:-.5px;font-weight:670}.pf footer svg{width:24px;height:24px}
+@media(min-width:1020px){.pfGrid.pfCount4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:721px) and (max-width:1019px){.pfGrid.pfCount4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .pfWidth{width:91%}.pfBar{min-height:70px}
+ .pfHero p{font-size:15px}.pfHero{padding:30px 0}
+ .pfNumbers{gap:10px;font-size:13px}
+ .pfGrid{gap:12px}.pfGrid .pfCard{padding:17px}.pfCard b{font-size:16px}
+ .pfCardTop{margin-bottom:7px}
+}
+@media(max-width:720px){
+ .pfWidth{width:89%}.pf .pfBtn{font-size:13px;padding:7px 10px;gap:5px}
+ .pfLogo{font-size:20px;gap:6px}.pfLogo svg{width:27px;height:27px}
+ .pfBar{padding:14px 0;gap:12px;flex-wrap:wrap;min-height:62px}
+ .pfHero{display:flex;flex-direction:column;text-align:center;align-items:center;gap:15px;padding:30px 0 19px}
+ .pfHero h1{margin:12px 0}.pfHero p{font-size:15px}
+ .pfKicker,.pfNumbers{justify-content:center}.pfKicker{font-size:13px}.pfNumbers{font-size:12px;margin-top:15px;gap:9px}
+ .pfHero .journey{width:80%;max-width:305px}
+ .pfGrid{grid-template-columns:1fr;gap:10px}.pfGrid .pfCard{display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:3px 12px;padding:14px}
+ .pfCardTop{display:contents}.pfCardTop .pic{grid-area:1/1/3/2;width:44px;height:44px}.pfCardTop small{grid-area:1/3;font-size:12px}
+ .pfCard b{grid-area:1/2}.pfGoal{grid-area:2/2/3/4;font-size:13px}
+ .pfTitle{margin:22px 0 12px}.pfTitle h2{font-size:21px}.pfTitle small{font-size:12px}
+ .pfStory summary{grid-template-columns:16px 1fr 18px;gap:3px 10px;padding:15px 0}
+ .pfStory:before{left:6px}.pfTrack{grid-area:1/1;left:2px;width:9px;height:9px}
+ .pfStory time{grid-area:1/2;font-size:12px}
+ .pfBy{grid-area:2/2;gap:2px}.pfBy b{font-size:16px}.pfBy small{font-size:12px}
+ .pfStory summary>.icon{grid-area:2/3}
+ .pfText{font-size:15px;padding:0 5px 15px 26px}
+ .pfTools{gap:6px}.pfTools:has(>:nth-child(3)){width:100%;justify-content:space-between}
+ .pf footer{margin-top:32px}
+}
+@media(max-width:395px){.pf .pfBtn{font-size:12px;padding:7px 8px}.pfTools svg{display:none}.pfTools{gap:5px}.pfNumbers svg{display:none}.pfHero h1{font-size:28px}.pfLogo{font-size:18px}}
+@media print{.pf .pfTools,.pf footer button{display:none}.pfCard,.pfStory{break-inside:avoid}}

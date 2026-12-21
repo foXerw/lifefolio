@@ -1,4 +1,6 @@
 const lineArt = {
+  diagonal:'<path d="M5 19 19 5M6 5h13v13"/>',
+  house:'<path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-8H9v8H5a2 2 0 0 1-2-2Z"/>',
   today:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4m-14 3h18M9 15l2 2 4-4"/>',
   route:'<circle cx="6" cy="17.5" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><path d="M8.5 17.5H17a2.75 2.75 0 0 0 0-5.5H7a2.75 2.75 0 0 1 0-5.5h8.5"/>',
   chart:'<path d="M4 19V9m6 10V5m6 14v-6m5 6H2"/>',

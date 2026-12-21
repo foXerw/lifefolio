@@ -1,0 +1,70 @@
+.brand svg,.wordmark svg{flex:none}
+header.mobile b{display:flex;align-items:center;gap:6px}
+header.mobile b svg{width:25px;height:25px}
+#links .thumb{width:26px;height:26px;border-radius:0;box-shadow:none}
+#main .pic,#links .pic{display:block;flex:none;aspect-ratio:1/1}
+#main .pic svg,#links .pic svg{width:100%;height:100%;display:block}
+#main .template{padding:22px;gap:16px;border-radius:15px}
+#main .template .pic{width:49px;height:49px}
+#main .templateCopy{padding:0;gap:7px}
+#main .mini .pic{width:47px;height:47px}
+#main .demoSheet .mini{gap:15px}
+#main .introPic{display:flex;align-items:center;justify-content:center;max-width:95%;margin:auto}
+#main .shelf .folioCard{padding:21px;display:flex;flex-direction:column;align-items:stretch;gap:17px;border-radius:15px}
+.cardIcon{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.cardIcon>.icon{color:var(--muted);opacity:.65}
+.folioCard:hover .cardIcon>.icon{color:var(--blue);opacity:1}
+#main .cardIcon .pic{width:49px;height:49px}
+#main .folioText{padding:0}
+#main .folioText small{border-top:1px solid var(--rule);padding-top:13px}
+#main .rows .folioCard{flex-direction:row;align-items:center;padding:14px 17px;gap:17px}
+#main .rows .cardIcon{width:auto}
+#main .rows .cardIcon>.icon{display:none}
+#main .rows .folioText small{border:0;padding-top:2px}
+#main .paperRow .tiny{width:41px;height:41px;margin:0}
+#main .storyPic{width:56px;height:56px}
+#main .widePhoto{margin:0;width:58px;height:58px;border-radius:0}
+#main article .widePhoto{margin-bottom:17px}
+#main .routeTitle .pic{width:46px;height:46px}
+#main .projectView{margin-top:19px}
+.swatches{grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.swatches .pic,.pfPicker .pic{display:block;aspect-ratio:1;border-radius:12px}
+.swatches .pic svg,.pfPicker .pic svg{width:100%;height:100%;display:block}
+.swatches input:checked+.pic{outline-offset:1px}
+.swatches label:hover .pic{box-shadow:0 0 0 2px var(--edge)}
+.mobileExhibit{display:none}
+.pfPicker{display:grid;gap:10px;max-height:43dvh;overflow:auto;padding-right:5px}
+.pfPicker section{border-radius:12px;border:1px solid var(--edge);padding:10px 14px}
+.pfPicker label,.pfOptions label{flex-direction:row;align-items:center;gap:10px;min-height:38px;cursor:pointer}
+.pfPicker label:not(.pfSelectStory){font-weight:600;color:var(--ink)}
+.pfPicker .pic{width:28px;height:28px;flex:none}
+.pfPicker .pfSelectStory{padding:6px 0 6px 24px;border-top:1px solid var(--rule)}
+.pfPicker .pfSelectStory small{font-size:.77rem}
+.pfPicker input[type=checkbox],.pfOptions input[type=checkbox]{padding:0;margin:0;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.pfOptions{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+#pfIssue{color:var(--blue);font-size:.875rem}#pfIssue:empty{display:none}
+@media(max-width:1120px){
+ #main .shelf .folioCard,#main .template{padding:16px}
+ #main .cardIcon .pic,#main .template .pic{width:43px;height:43px}
+ .marketing nav{gap:19px}
+}
+@media(max-width:860px){.mobileExhibit{display:flex}.rightNav{font-size:.87rem;gap:14px}}
+@media(max-width:680px){
+ .rightNav a[aria-label]{display:none}
+ .marketing .wordmark{font-size:1.18rem}
+ #main .template{gap:11px;padding:15px}
+ #main .template .pic{width:38px;height:38px}
+ #main .templateCopy{gap:4px}
+ #main .introPic{height:138px;margin:14px auto 0}#main .introPic .journey{height:100%}
+ #main .shelf.grid .folioCard{align-items:flex-start;flex-direction:row;gap:14px;padding:16px}
+ #main .grid .cardIcon{width:auto}
+ #main .grid .cardIcon>.icon{display:none}
+ #main .folioText small{border:0;padding-top:3px}
+ #main .storyPic,#main .paperRow .tiny{width:36px;height:36px}
+ #main .widePhoto{height:43px;width:43px}
+ .swatches{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+ .swatches .pic{border-radius:9px}
+}
+@media(min-width:621px) and (max-width:760px){#main .shelf.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:382px){.rightNav{gap:10px;font-size:.76rem}.rightNav button{padding:0 10px;font-size:.8rem}.marketing .wordmark{font-size:1.08rem;gap:4px}.marketing .wordmark svg{width:24px;height:24px}#main .template{padding:12px}.swatches{gap:7px}header.mobile b svg{display:none}}
+@media(max-width:364px){#main .storyPic{display:none}.rightNav{gap:7px}.siteWidth{width:92%}}

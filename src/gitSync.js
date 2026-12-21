@@ -180,5 +180,5 @@ function ghAccept(action){
  return ghTask(false,()=>ghApply(plan,action))
 }
 function ghEmpty(data){
- return !isPersonal&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
+ return !isPersonal&&!data.profile&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
 }

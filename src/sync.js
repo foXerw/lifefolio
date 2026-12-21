@@ -40,6 +40,7 @@ async function openDB(){
  }catch{
  $('#main').innerHTML='<section><h2>暂时读不到记录</h2><p>请检查连接或浏览器存储权限。为保护原有记录，没有写入空数据。</p><button class="sub" onclick="location.reload()">重新读取</button></section>';return
  }
+ initSurface()
  render()
 }
 function save(){

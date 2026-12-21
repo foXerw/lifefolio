@@ -18,6 +18,7 @@ const drafts=()=>papers().filter(p=>p.draft).sort((a,b)=>b.updated-a.updated)
 const projectName=i=>i<0?(isPersonal?'整体计划':'独立随笔'):projects()[i]?.name||'未分类'
 let project=0,article='',scope=-2,showOld=false,lastPage=8
 function validateFolio(x){
+ if(x.profile!==undefined&&(!x.profile||typeof x.profile.title!=='string'||typeof x.profile.bio!=='string'||x.profile.title.length>48||x.profile.bio.length>400))throw Error('展示资料格式错误')
  const fail=()=>{throw Error('无效档案')}
  if(x.projects!==undefined&&(!Array.isArray(x.projects)||x.projects.some(p=>typeof p.name!=='string'||typeof p.goal!=='string'||typeof p.plan!=='string'||typeof p.archived!=='boolean')))fail()
  for(const p of x.projects||[]){

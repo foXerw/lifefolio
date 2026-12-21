@@ -2,18 +2,34 @@
 
 用项目整理想做的事，沿时间线重读走过的路。旅行、运动、创作和学习都可以有各自的目标、阶段和作品。每次有了值得留下的收获，再写一篇总结。
 
-**[打开 LifeFolio](https://lifefolio.cocoacricket128.chatgpt.site)**　·　[下载源码与离线版](https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip)　·　[GitHub 私有同步指南](GITHUB-SYNC.md)　·　[总结模板](REVIEW.md)　·　[示例计划](PLAN.md)
+**[产品首页](https://lifefolio.cocoacricket128.chatgpt.site/#home)**　·　**[浏览示例作品集](https://lifefolio.cocoacricket128.chatgpt.site/#showcase)**　·　[下载源码与离线版](https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip)　·　[GitHub 私有同步指南](GITHUB-SYNC.md)　·　[总结模板](REVIEW.md)　·　[示例计划](PLAN.md)
 
 ![LifeFolio 公开首页](docs/home.png)
 
 ## 第一次使用
 
 1. 在浏览器打开 [公开版](https://lifefolio.cocoacricket128.chatgpt.site)，无需账号。点「体验示例」可以试着编辑摄影、骑行和指弹项目。示例中的修改会在退出或刷新后消失。
-2. 点「创建我的档案」，从空白开始或选一个模板。八个模板涵盖旅行、运动、创作、阅读、摄影、独立开发、音乐与职业成长。只填一个名称就可以建项目。目标、封面、阶段和计划随时可改。
+2. 点「创建我的档案」，从空白开始或选一个模板。八个模板涵盖旅行、运动、创作、阅读、摄影、独立开发、音乐与职业成长。只填一个名称就可以建项目。目标、图标、阶段和计划随时可改。
 3. 在项目里点某个阶段的「写总结」，填标题和正文。可补记日期，附上作品链接和下一步。全局「写总结」也支持不归入项目的独立随笔。
 4. 草稿自动保留在当前浏览器。「归档总结」后，文章会进入人生时间线。可按年份、项目、类型筛选，或用 Ctrl K / ⌘ K 搜索。结项后仍能继续阅读、补记或重新开启项目。
 
 ![示例空间的项目档案](docs/projects.png)
+
+## 展示自己的项目
+
+打开侧栏「展示主页」，手机上点底栏「主页」。可以编辑标题和简介，选择项目筛选时间线，展开一篇总结阅读全文。主页资料跟随备份和已配置的 GitHub 同步保存。
+
+- [作品展示示例](https://lifefolio.cocoacricket128.chatgpt.site/#showcase) 使用虚构的项目和文章。自己的展示主页是私密预览，复制地址不会传送个人档案。
+- 点「导出展示页」，勾选准备分享的项目与文章。项目目标和成果链接需分别勾选。检查标题、简介和所选正文后，可下载一份无需脚本和网络的独立 HTML。文件不含未选文章、草稿、日记、阶段计划或同步设置。
+- 导出的内容是可直接阅读的快照。可发送给朋友或自行放到静态站点，之后的修改需要重新导出。文件未加密，分享前请检查内容。
+
+![示例展示主页](docs/showcase.png)
+
+## 项目图标
+
+新建或编辑项目时可选用 24 枚矢量图标。旧版封面会映射到对应的图标。源文件位于 [src/marks](src/marks)，不依赖图库和图标字体。
+
+![项目图标](docs/icons.png)
 
 ## 按自己的节奏回顾
 
@@ -40,7 +56,7 @@
 
 ## 离线使用与部署
 
-在公开首页底部点「下载离线版」，或下载源码并解压。用现代浏览器打开独立 HTML 文件即可。使用静态托管服务时只需部署 `index.html`。照片、字体和脚本都已内嵌，本地使用无需数据库、API 密钥或外部 CDN。只有启用 GitHub 同步才需要访问令牌。
+在公开首页底部点「下载离线版」，或下载源码并解压。用现代浏览器打开独立 HTML 文件即可。使用静态托管服务时只需部署 `index.html`。矢量图标、插画、字体和脚本都已内嵌，本地使用无需数据库、API 密钥或外部 CDN。只有启用 GitHub 同步才需要访问令牌。
 
 ## 开发
 
@@ -56,4 +72,6 @@ node test.cjs
 - `src/plan.json` 是可选计划。为保证旧档案中项目编号正确，`src/seeds.json` 保留旧版默认项目。
 - 请修改 `src/` 并重新构建。直接编辑生成的 `index.html` 会在构建时被覆盖。
 
-代码使用 [MIT 许可证](LICENSE)。第三方图片与字体分别适用 [Unsplash 许可及图片来源](src/media/CREDITS.md)、[Noto 字体许可](src/media/Noto-OFL.txt) 和 [Caveat 字体许可](src/media/Caveat-OFL.txt)。
+展示主页和导出逻辑在 `src/portfolio.js` 中。有 Playwright 和 Chromium 时可运行 `node test-portfolio.cjs`，设置环境变量 `CHROMIUM` 可以指定本机 Chromium 路径。
+
+代码、项目图标与插画使用 [MIT 许可证](LICENSE)。标题部分使用 [Noto 字体子集](src/media/Noto-OFL.txt)。
