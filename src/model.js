@@ -1,7 +1,7 @@
 const title=['今天','即将到来','成长路线','生活习惯','人生时间线','回顾','设置','我的领域']
 const navKeys=['star','calendar','mountain','heart','history','journal','settings','folder']
 const rnames=['前 13 周','第一年','第二年','十年'],sets=['weeks','months','quarters','years'],pnames=['周回顾','月回顾','年回顾','计划年']
-const domains=['健康与作息','动手实践','英语与表达','兴趣与关系']
+const domains=['健康与作息','动手实践','学习与表达','兴趣与关系']
 const habitInfo={walk:['户外走一走','午饭后，按舒服的速度散步。',0,'户外活动'],eyes:['工作间隙，抬头远眺','离开屏幕，看远处，放松双眼。',0,'远眺休息'],contacts:['和朋友聊几句','发句问候，或和身边的人聊一聊。',3,'与人交流'],sleep:['放下手机，准备休息','睡前半小时把手机放远，给自己留出放松的时间。',0,'睡前准备']}
 let area=0,filter=0,year='',limit=24,ready=false
 const md=d=>(+d.slice(5,7))+'月'+(+d.slice(8))+'日',full=d=>d.slice(0,4)+'年'+md(d),timeOK=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t)
@@ -115,14 +115,14 @@ function editTodo(i=-1,night=false,d=selected,a=tab===7?area:0,text=''){
 }
 function editMoment(i=-1,d=now(),a=tab===7?area:0){
  const v=i<0?{date:d,area:a}:events()[i],yr=v.date.length===4
- pop(i<0?'记录人生事件':'编辑人生事件',`<label>值得记住的事${textBox(v.text,'例如，第一次焊好自己的电路板')}</label>
+ pop(i<0?'记录人生事件':'编辑人生事件',`<label>值得记住的事${textBox(v.text,'例如，第一次独自旅行')}</label>
  <label>这段经历<textarea name="body" rows="4" maxlength="4000" placeholder="当时发生了什么？">${e(v.body)}</textarea></label>
  <div class="duo">${yr?`<label>年份<input type="number" min="1900" max="2199" name="date" value="${v.date}" required></label>`:dateField(v.date)}${options(v.area)}</div>`,f=>{
  db.events=events()
  const obj={...f,text:f.text.trim(),area:+f.area}
  if(i<0)db.events.push(obj);else db.events[i]=obj
  if(tab!==7)tab=4
- year='';filter=0;limit=24
+ year='';filter=0;scope=-2;limit=24
  announce('已存入时间线')
  },'保存',del('events',i))
 }
@@ -136,7 +136,7 @@ function adjust(){
  })
 }
 function bedtime(){
- pop('作息安排',`<p>默认关灯目标每四天提前 15 分钟，从 01:15 逐步调整到 00:30。自定时间将每天生效。</p><div class="duo"><label>关灯<input type="time" name="bed" value="${timing(selected)}" required></label><label>起床<input name="wake" type="time" value="${db.wake||'08:30'}" required></label></div><button type="button" class="link" onclick="delete db.bed;delete db.wake;dismiss();save();render()">恢复渐进作息</button>`,f=>{db.bed=f.bed;db.wake=f.wake})
+ pop('作息安排',`<p>根据自己的情况设置作息。时间仅用于日常工具中的提示。</p><div class="duo"><label>关灯<input type="time" name="bed" value="${timing(selected)}" required></label><label>起床<input name="wake" type="time" value="${db.wake||'07:00'}" required></label></div><button type="button" class="link" onclick="delete db.bed;delete db.wake;dismiss();save();render()">恢复默认作息</button>`,f=>{db.bed=f.bed;db.wake=f.wake})
 }
 function stateForm(d=selected){
  const x=db.days[d]||{}

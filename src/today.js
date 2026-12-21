@@ -31,9 +31,9 @@ function rows(d,night=false,includeHabits=true){
  return out
 }
 function schedule(d){
- return `<button class="schedule" onclick="bedtime()" aria-label="调整作息，${timing(d)} 关灯，${db.wake||'08:30'} 起床">
+ return `<button class="schedule" onclick="bedtime()" aria-label="调整作息，${timing(d)} 关灯，${db.wake||'07:00'} 起床">
 
- <span class="slots"><span><strong>${db.wake||'08:30'}</strong>起床</span>
+ <span class="slots"><span><strong>${db.wake||'07:00'}</strong>起床</span>
  <span><strong>${timing(d)}</strong>关灯</span></span></button>`
 }
 function journal(d){
@@ -64,20 +64,26 @@ function upcoming(){
  days.map(d=>`<section class="upcoming"><div class="cross"><button class="link" onclick="openDay('${d}')">${md(d)}　${dayName(d)}</button>${ib('plus','添加待办',`editTodo(-1,false,'${d}')`)}</div>${rows(d,false,false)}${rows(d,true,false)}</section>`).join('')
 }
 function render(){
- ready=true;side()
+ ready=true
+ document.body.classList.toggle('front',showPortal)
+ document.body.classList.toggle('trying',demo)
+ if(showPortal){document.title='LifeFolio · 个人成长档案';$('#main').innerHTML=portal();return}
+ side()
  document.title='LifeFolio · '+title[tab]
- $('#main').innerHTML=[home,upcoming,roadmap,life,timeline,review,settings,domain,library,draftPage,reader,projectView][tab]()
+ $('#main').innerHTML=[home,upcoming,projectRoadmap,life,timeline,review,settings,domain,library,draftPage,reader,projectView,templatePage][tab]()
 }
+const initialFile=(!isPersonal&&typeof document.documentElement?.outerHTML==='string')?'<!doctype html>\n'+document.documentElement.outerHTML:''
+function offlineFile(){if(initialFile)download('LifeFolio.html',initialFile,'text/html')}
 $('#hamb').innerHTML=icon('menu',23);$('#find').innerHTML=icon('search',22);$('#hide').innerHTML=icon('close')
 drawer(false)
 document.addEventListener('keydown',evt=>{
  if(evt.key==='Escape'&&!$('#edit').open)drawer(false)
- if((evt.metaKey||evt.ctrlKey)&&evt.key.toLowerCase()==='k'&&ready&&!$('#edit').open){evt.preventDefault();searchAll()}
+ if((evt.metaKey||evt.ctrlKey)&&evt.key.toLowerCase()==='k'&&ready&&!showPortal&&!$('#edit').open){evt.preventDefault();searchAll()}
 })
 let clockKey=now()+late()+(hour()<4)
 function tick(){
  const newKey=now()+late()+(hour()<4)
- if(ready&&tab===8&&newKey!==clockKey&&!$('#edit').open){clockKey=newKey;render()}
+ if(ready&&!showPortal&&tab===8&&newKey!==clockKey&&!$('#edit').open){clockKey=newKey;render()}
  if(ready&&tab===0&&newKey!==clockKey&&!$('#edit').open&&!document.activeElement.matches('input,textarea,select')){
  if(selected===clockKey.slice(0,10)&&!late())selected=now()
  if(hour()>=4&&!late()&&clockKey.endsWith('true')&&selected===move(now(),-1))selected=now()

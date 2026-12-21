@@ -18,6 +18,8 @@ function check(x){
    if(['custom','note','hour','energy'].includes(k)?typeof item[k]!=='string':typeof item[k]!=='boolean')throw Error('记录类型错误')}
  }
  for(const [k,v] of Object.entries(x.reviews))if(!/^[0-3]@\d{4}-\d\d-\d\d$/.test(k)||typeof v!=='string')throw Error('回顾无效');
+ if(x.localRevision!==undefined&&(!Number.isSafeInteger(x.localRevision)||x.localRevision<0))throw Error('无效版本')
+ delete x.localRevision
  validateNew(x);validateFolio(x);return x
 }
 function offset(n){const t=day(db.start),a=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);t.setDate(Math.min(a,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)}
@@ -32,8 +34,7 @@ function where(d){
 }
 function timing(d){
  if(db.bed)return db.bed;
- const n=Math.max(0,diff(d,db.start));
- return n<4?'01:15':n<8?'01:00':n<12?'00:45':'00:30'
+ return '23:00'
 }
 function task(d){
  const n=diff(d,db.start);if(n>=0&&n<7)return plan.first[n];
@@ -79,7 +80,7 @@ function report(redact=false){
 function backup(){download('lifefolio-private-'+now()+'.json',JSON.stringify({...db,projects:projects(),events:events()},null,2),'application/json')}
 async function restore(file){
  if(!file)return;
- try{if(file.size>16000000)throw Error();let next=check(JSON.parse(await file.text()));
+ try{if(hosted&&file.size>16000000)throw Error();let next=check(JSON.parse(await file.text()));
  if(!confirm('将用备份替换当前全部记录。建议先导出当前备份。继续吗？'))return;
  db=next;save();render();announce('已读取备份')
  }catch{announce('无法读取，请检查备份文件和大小')}

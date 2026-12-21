@@ -1,4 +1,4 @@
-let localDB,uploaded=new Map()
+let localDB,localRevision=0,uploaded=new Map()
 function offlineDB(){
  return new Promise((resolve,reject)=>{
  const idb=indexedDB.open('lifefolio-v1-'+KEY,1)
@@ -21,59 +21,50 @@ function snapshot(){
 }
 async function openDB(){
  try{
- if(hosted){
-  const r=await fetch('/api/journal',{cache:'no-store'});if(!r.ok)throw Error()
-  const result=await r.json();rev=result.rev
-  if(result.data){
-   db=result.data;db.papers=[]
-   let after=''
-   do{
-    const q=await fetch('/api/folios?rev='+rev+'&after='+encodeURIComponent(after),{cache:'no-store'})
-    if(!q.ok)throw Error()
-    const chunk=await q.json()
-    db.papers.push(...chunk.items);after=chunk.next
-   }while(after)
-   check(db);uploaded=snapshot().current
-  }
-  msg('已同步')
- }else{
   let stored
   try{stored=await offlineDB()}catch{localDB=null}
-  const saved=stored?null:localStorage.getItem(KEY)
-  if(stored||saved)db=check(stored||JSON.parse(saved))
-  else save()
+  let saved
+  if(!stored)try{saved=localStorage.getItem(KEY)}catch{if(!localDB)throw Error()}
+  localRevision=stored?.localRevision||0
+  if(stored||saved){
+    db=check(stored||JSON.parse(saved))
+    if(!isPersonal&&!db.projects&&!db.papers?.length)db.projects=[]
+    hasWorkspace=true
+  }else if(!isPersonal){
+    db.projects=[]
+    showPortal=true
+  }else save()
   msg('本地保存')
- }
  }catch{
  $('#main').innerHTML='<section><h2>暂时读不到记录</h2><p>请检查连接或浏览器存储权限。为保护原有记录，没有写入空数据。</p><button class="sub" onclick="location.reload()">重新读取</button></section>';return
  }
  render()
 }
 function save(){
+ if(demo)return
+ hasWorkspace=true
  dirty=true;if(blocked)return
  msg('保存中…');clearTimeout(timer);timer=setTimeout(flush,hosted?420:80)
 }
 async function flush(){
- if(busy||!dirty||blocked)return
+ if(demo||busy||!dirty||blocked)return
  busy=true;dirty=false
  try{
- if(hosted){
-  const {meta,current,delta}=snapshot()
-  const r=await fetch('/api/journal',{method:'PUT',headers:{'Content-Type':'application/json','X-Foxtrail':'1'},body:JSON.stringify({rev,data:meta,delta})})
-  if(r.status===409){blocked=true;throw Error()}
-  if(!r.ok)throw Error(r.status)
-  rev=(await r.json()).rev;uploaded=current
- }else if(localDB){
+ if(localDB){
   await new Promise((ok,no)=>{
     const tx=localDB.transaction('library','readwrite')
-    tx.objectStore('library').put(db,'data')
-    tx.oncomplete=()=>ok();tx.onabort=()=>no(tx.error)
+    const store=tx.objectStore('library'),read=store.get('data')
+    read.onsuccess=()=>{
+     if((read.result?.localRevision||0)!==localRevision){blocked=true;tx.abort();return}
+     store.put({...db,localRevision:localRevision+1},'data')
+    }
+    tx.oncomplete=()=>{localRevision++;ok()};tx.onabort=()=>no(tx.error||Error())
   })
  }else localStorage.setItem(KEY,JSON.stringify(db))
  if(!dirty)msg(hosted?'已同步':'本地保存')
  alertBox('')
  }catch(err){
- dirty=true;msg('未保存');alertBox(blocked?'另一设备已更新。请导出当前备份，再刷新对照。':err.message==='413'?'本次内容过大，请导出备份后分批保存。':'保存失败。请在设置中导出备份，检查网络或存储空间后重试。')
+ dirty=true;msg('未保存');alertBox(blocked?'其他窗口或设备已更新记录。请导出当前备份，再刷新对照。':err.message==='413'?'本次内容过大，请导出备份后分批保存。':'保存失败。请在设置中导出备份，检查网络或存储空间后重试。')
  }finally{busy=false;if(!$('#alert').textContent&&dirty)flush()}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})

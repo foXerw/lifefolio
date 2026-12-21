@@ -15,11 +15,15 @@ const projects=()=>db.projects||seeds
 const papers=()=>db.papers||[]
 const posted=()=>papers().filter(p=>!p.draft).sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated)
 const drafts=()=>papers().filter(p=>p.draft).sort((a,b)=>b.updated-a.updated)
-const projectName=i=>i<0?'整体计划':projects()[i]?.name||'未分类'
+const projectName=i=>i<0?(isPersonal?'整体计划':'独立随笔'):projects()[i]?.name||'未分类'
 let project=0,article='',scope=-2,showOld=false,lastPage=8
 function validateFolio(x){
  const fail=()=>{throw Error('无效档案')}
  if(x.projects!==undefined&&(!Array.isArray(x.projects)||x.projects.some(p=>typeof p.name!=='string'||typeof p.goal!=='string'||typeof p.plan!=='string'||typeof p.archived!=='boolean')))fail()
+ for(const p of x.projects||[]){
+  if(p.steps!==undefined&&(!Array.isArray(p.steps)||p.steps.some(t=>typeof t!=='string')))fail()
+  if(p.cover!==undefined&&!covers.includes(p.cover))fail()
+ }
  if(x.papers!==undefined&&!Array.isArray(x.papers))fail()
  const ids=new Set()
  for(const p of x.papers||[]){
@@ -36,22 +40,8 @@ function periodInfo(d=now()){
  const a=r===-1?db.start:n?offset(k):move(db.start,index*7),b=n?move(offset(k+n),-1):move(a,6)
  return {a,b,r,i,z,label:r<0?'准备阶段':'第 '+(i+1)+' '+['周','个月','季度','年'][r]}
 }
-function projectIcon(i,size=22){
- return `<span class="badge a${i%4}">${icon(['pulse','chip','language','music'][i]||'folder',size)}</span>`
-}
 function projectOptions(s,all=false){
- return `${all?'<option value="-2">全部项目</option>':''}<option value="-1" ${s===-1?'selected':''}>整体计划</option>${projects().map((p,i)=>`<option value="${i}" ${i===s?'selected':''}>${e(p.name)}${p.archived?'（已结项）':''}</option>`).join('')}`
-}
-function projectEdit(i=-1){
- const p=projects()[i]||{}
- pop(i<0?'新建项目':'编辑项目',`<label>项目名称${textBox(p.name,'例如，学会弹一首贝斯曲')}</label>
- <label>目标<input name="goal" maxlength="160" placeholder="想做到什么？" value="${e(p.goal)}" required></label>
- <label>阶段计划<textarea name="plan" maxlength="6000" rows="4" placeholder="这一阶段准备尝试什么，怎样验证结果？">${e(p.plan)}</textarea></label>`,f=>{
- db.projects=projects().slice()
- const item={name:f.text.trim(),goal:f.goal.trim(),plan:f.plan,archived:!!p.archived}
- if(!item.name||!item.goal)return false
- if(i<0){project=db.projects.length;db.projects.push(item);tab=11;showOld=false}else db.projects[i]=item
- },i<0?'创建项目':'保存')
+ return `${all?'<option value="-2">全部项目</option>':''}<option value="-1" ${s===-1?'selected':''}>${projectName(-1)}</option>${projects().map((p,i)=>`<option value="${i}" ${i===s?'selected':''}>${e(p.name)}${p.archived?'（已结项）':''}</option>`).join('')}`
 }
 function changeStatus(){
  db.projects=projects().slice();const v=db.projects[project]
@@ -59,40 +49,7 @@ function changeStatus(){
  save();render()
 }
 function viewProject(i){project=i;navigate(11)}
-function projectRow(p,i){
- const n=papers().filter(m=>!m.draft&&m.pid===i).length
- return `<button class="project" onclick="viewProject(${i})">${projectIcon(i,24)}<span class="projectTxt"><b>${e(p.name)}</b><span>${e(p.goal)}</span></span><small>${n?n+' 篇总结':p.archived?'已结项':'查看项目'}</small>${icon('next',18)}</button>`
-}
-function writingButton(fn='writePaper()'){
- return `<button class="primary write" onclick="${fn}">${icon('pen',18)}写总结</button>`
-}
-function library(){
- const {a,b,r,z,label}=periodInfo()
- const all=projects(),old=all.some(v=>v.archived),recent=posted().slice(0,4),draft=drafts()[0]
- const pair=d=>+d.slice(5,7)+' 月 '+ +d.slice(8)+' 日'
- return head('项目档案','',writingButton())+
- `<button class="cover" onclick="navigate(2)">%%SCENE%%
- <span class="covertext"><span class="times">${icon('calendar',16)}${label} <i></i> ${pair(a)} – ${pair(b)}</span><b>${e(z[0])}</b>
- <span class="readplan">查看阶段计划 ${icon('next',15)}</span></span></button>
- <div class="sectionHead projectsHeading"><h2>${showOld?'已结项':'进行中'}<small>${all.filter(v=>v.archived===showOld).length}</small></h2>
- <div class="line">${old||showOld?`<button class="light" onclick="showOld=!showOld;render()">${showOld?'进行中':'已结项'}</button>`:''}<button class="link" onclick="projectEdit()">${icon('plus',17)}新建项目</button></div></div>
- ${all.map((v,i)=>v.archived===showOld?projectRow(v,i):'').join('')||'<p>这里暂时没有项目。</p>'}
- <div class="sectionHead"><h2>最近归档</h2><button class="light" onclick="navigate(4)">人生时间线 ${icon('next',15)}</button></div>
- ${recent.length?paperRows(recent):draft?paperRows([draft]):`<button class="empty" onclick="writePaper()">${icon('feather',24)}<span><b>写下第一篇阶段总结</b><small>${md(b)} 回看这段时间，记下变化、成果与下一步。</small></span>${icon('next',17)}</button>`}`
-}
-function projectView(){
- const p=projects()[project],ms=posted().filter(v=>v.pid===project),ds=drafts().filter(v=>v.pid===project)
- return `<button class="link crumb" onclick="navigate(8)">${icon('layers',17)}项目档案</button>
- <div class="cross projectView"><h1>${projectIcon(project)}${e(p.name)}</h1>${writingButton('writePaper(project)')}</div>
- <p class="intro">${e(p.goal)}</p>
- <div class="line"><button class="link" onclick="projectEdit(project)">${icon('pen',16)}编辑项目</button><button class="light" onclick="changeStatus()">${p.archived?'重新开启':'标记结项'}</button></div>
- ${section('阶段计划','flag')}<p class="pre">${e(p.plan||'编辑项目，写下你想尝试的事。')}</p>
- ${ds.length?section('草稿','pen')+paperRows(ds):''}
- ${section('阶段成果','archive',ms.length?'<button class="link" onclick="exportAll(project)">导出 Markdown</button>':'')}
- ${ms.length?paperRows(ms):'<p>完成一个阶段后，把尝试、发现和作品留在这里。</p>'}
- ${project===1?resources():''}`
-}
-function paperRows(rows){return rows.map(p=>`<button class="logline paperRow" onclick="readPaper('${p.id}')">${icon(p.draft?'pen':'file',19)}<div><b>${e(p.name||'未命名草稿')}</b><small>${e(projectName(p.pid))} · ${e(p.stage)}</small></div><span>${p.draft?'继续写':p.date.replaceAll('-','.')}</span>${icon('next',17)}</button>`).join('')}
+function paperRows(rows){return rows.map(p=>`<button class="logline paperRow" onclick="readPaper('${p.id}')">${p.pid>=0?coverHTML(mediaName(projects()[p.pid],p.pid),'tiny'):icon(p.draft?'pen':'file',19)}<div><b>${e(p.name||'未命名草稿')}</b><small>${e([projectName(p.pid),p.stage].filter(Boolean).join(' · '))}</small></div><span>${p.draft?'继续写':p.date.replaceAll('-','.')}</span>${icon('next',17)}</button>`).join('')}
 function draftPage(){
  const ds=drafts()
  return head('草稿箱','',writingButton())+(ds.length?paperRows(ds):'<p>还没有草稿。开始写总结后，未归档的内容会自动保留在这里。</p>')
@@ -112,7 +69,7 @@ function writePaper(pid=-1,id='',stage='',date=now()){
  const orig=papers().find(p=>p.id===id)
  const {label,z,a}=periodInfo(date)
  const prev=periodInfo(move(a,-1))
- const v=orig||{id:Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join(''),date,stage:stage||label+' · '+z[0],pid,draft:true}
+ const v=orig||{id:Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join(''),date,stage:stage||(pid>=0?projects()[pid].steps?.[0]||'':isPersonal?label+' · '+z[0]:''),pid,draft:true}
  const stored=()=>papers().some(p=>p.id===v.id)
  const payload=(f,draft)=>({id:v.id,pid:+f.pid,date:valid(f.date)?f.date:v.date,name:f.text.trim(),stage:f.stage.trim(),body:f.body,next:f.next.trim(),link:f.link.trim(),draft,updated:Date.now()})
  const saveDraft=()=>{const f=Object.fromEntries(new FormData($('#modal')));if(f.text.trim()||f.body.trim()||f.link||f.next||stored())putPaper(payload(f,true))}
@@ -120,16 +77,22 @@ function writePaper(pid=-1,id='',stage='',date=now()){
  <label>标题${textBox(v.name,'给这一阶段起个标题')}</label>
  <div class="duo"><label>归属项目<select name="pid">${projectOptions(v.pid)}</select></label>${dateField(v.date)}</div>
  <label>阶段<input list="stages" name="stage" value="${e(v.stage)}" placeholder="第 1 周、一个月或一个里程碑" maxlength="180"></label>
- <datalist id="stages">${[...sets.flatMap((k,i)=>plan[k].map((v,j)=>(i===3?'':'第 '+(j+1)+' '+['周','个月','季度'][i]+' · ')+v[0]))].map(t=>`<option value="${e(t)}"></option>`).join('')}</datalist>
- ${!orig&&prev.r>=0&&!stage?`<button class="link" id="previousStage" type="button">回顾上一阶段 · ${e(prev.label)} </button>`:''}
+ <datalist id="stages">${stageList(v.pid)}</datalist>
+ ${isPersonal&&v.pid<0&&!orig&&prev.r>=0&&!stage?`<button class="link" id="previousStage" type="button">回顾上一阶段 · ${e(prev.label)} </button>`:''}
  <label>总结正文<textarea name="body" required rows="7" maxlength="60000" placeholder="这段时间做了什么？有什么变化或意外？留下了什么作品、体验或结论？">${e(v.body)}</textarea></label>
  <div class="duo"><label>成果链接（可选）<input name="link" type="url" maxlength="2000" placeholder="https://" value="${e(v.link)}"></label><label>下一步（可选）<input name="next" maxlength="500" value="${e(v.next)}" placeholder="还想继续做什么？"></label></div>
- <div class="minor">${v.draft?'输入后自动保存草稿。归档后会出现在人生时间线。':'保留原文，直到保存修改。'}</div>`,f=>{
+ <div class="minor">${demo?'示例空间的修改仅在本次体验中有效。':v.draft?'输入后自动保存草稿。归档后会出现在人生时间线。':'保留原文，直到保存修改。'}</div>`,f=>{
  if(!f.text.trim()||!f.body.trim()||!valid(f.date)||f.date>now()||f.link&&!safeURL(f.link)){$('#writingError').textContent='请填写标题和正文，使用非未来日期及有效的网页链接。';return false}
  putPaper(payload(f,false));if(tab!==10)lastPage=tab;article=v.id;tab=10;window.scrollTo(0,0);announce('已归档到人生时间线')
  },v.draft?'归档总结':'保存修改',orig?'<button type="button" id="discard" class="delete">删除</button>':'')
  $('#edit').classList.add('writer')
- $('#modal').elements.date.max=now()
+ const form=$('#modal').elements
+ form.date.max=now()
+ form.pid.addEventListener('input',()=>{
+  const i=+form.pid.value
+  $('#stages').innerHTML=stageList(i)
+  form.stage.value=i>=0?projects()[i].steps?.[0]||'':''
+ })
  $('#modal .actions').insertAdjacentHTML('beforebegin','<span role="alert" id="writingError"></span>')
  if($('#previousStage'))$('#previousStage').onclick=()=>{
  const f=$('#modal').elements;f.date.value=prev.b;f.stage.value=prev.label+' · '+prev.z[0]
@@ -156,7 +119,7 @@ function exportAll(pid=-2){
 function reader(){
  const p=papers().find(p=>p.id===article)
  return `<button class="link crumb" onclick="tab=lastPage;render();window.scrollTo(0,0)">${icon('book',16)}${title[lastPage]}</button>
- <article><h1>${e(p.name)}</h1><p class="meta">${e(projectName(p.pid))}　·　${e(p.stage)}　·　${full(p.date)}</p>
+ <article>${p.pid>=0?coverHTML(mediaName(projects()[p.pid],p.pid),'widePhoto'):''}<h1>${e(p.name)}</h1><p class="meta">${e([projectName(p.pid),p.stage,full(p.date)].filter(Boolean).join('　·　'))}</p>
  <div class="pre prose">${e(p.body)}</div>
  ${safeURL(p.link)?`<a class="link" href="${e(p.link)}" rel="noopener noreferrer" target="_blank">${icon('pin',17)}查看成果</a>`:''}
  ${p.next?'<h2>下一步</h2><p>'+e(p.next)+'</p>':''}</article>

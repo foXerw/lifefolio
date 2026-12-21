@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fcfbf8"><meta name="description" content="LifeFolio 是开源个人项目档案工具，支持项目计划、阶段总结、人生时间线和离线备份。">
 <title>LifeFolio · 项目档案</title>
 <link rel="icon" href="%%FAVICON%%">
 <script data-theme-init>try{if(localStorage.getItem('foxtrail.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
@@ -14,11 +14,11 @@
 <header class="mobile"><button id="hamb" onclick="drawer(true)" aria-label="打开导航"></button><b>LifeFolio</b><button id="find" aria-label="搜索" onclick="searchAll()"></button></header>
 <div id="veil" onclick="drawer(false)"></div>
 <aside id="rail">
- <div class="brand"><button onclick="navigate(8)">%%LOGO%% LifeFolio</button><button id="hide" class="ib" onclick="drawer(false)" aria-label="收起导航"></button></div>
+ <div class="brand"><button onclick="brandAction()">%%LOGO%% LifeFolio</button><button id="hide" class="ib" onclick="drawer(false)" aria-label="收起导航"></button></div>
  <div id="links"></div>
  <div id="foot"><button id="prefs" onclick="navigate(6)"></button><span id="sync" role="status">读取中…</span></div>
 </aside>
-<div id="content"><div id="alert" role="alert"></div><main id="main" tabindex="-1">正在读取计划…</main></div>
+<div id="content"><div id="context"></div><div id="alert" role="alert"></div><main id="main" tabindex="-1">正在读取计划…</main></div>
 <nav class="mobile" id="tabs" aria-label="快捷导航"></nav>
 <dialog id="edit" aria-labelledby="dialogtitle"></dialog>
 <div id="toast" role="status"></div>

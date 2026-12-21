@@ -1,3 +1,4 @@
+function timelineType(i){setFilter(i===2?4:i)}
 function periodBar(a,b,prev,next){
  return `<div class="period">${ib('prev','上一时段',prev)}<b>${a.replaceAll('-','.')}　–　${a.slice(0,4)===b.slice(0,4)?fmt(b):b.replaceAll('-','.')}</b>${ib('next','下一时段',next)}</div>`
 }
@@ -31,10 +32,10 @@ function life(){
 }
 function setFilter(i){if(i!==4)scope=-2;filter=i;limit=24;render()}
 function eventList(){
- const list=[{date:db.start,kind:1,label:'计划起点',name:'开启人生计划',body:'先照顾自己，给兴趣和身边的人留出时间。',key:'flag',fn:'navigate(2)'}]
+ const list=isPersonal?[{date:db.start,kind:1,label:'计划起点',name:'开启人生计划',body:'先照顾自己，给兴趣和身边的人留出时间。',key:'flag',fn:'navigate(2)'}]:[]
  events().forEach((m,i)=>list.push({date:m.date,kind:1,label:domains[m.area],name:m.text,body:m.body,key:'star',fn:'editMoment('+i+')',area:m.area}))
  const history=entries('1900-01-01','2199-12-31')
- for(const p of posted())list.push({date:p.date,kind:4,name:p.name,body:p.body,extra:p.next,label:projectName(p.pid)+' · '+p.stage,key:'file',pid:p.pid,fn:"readPaper('"+p.id+"')"})
+ for(const p of posted())list.push({date:p.date,kind:4,name:p.name,body:p.body,extra:p.next,label:[projectName(p.pid),p.stage].filter(Boolean).join(' · '),key:'file',pid:p.pid,fn:"readPaper('"+p.id+"')"})
  for(const d of history){
  const x=db.days[d]||{},done=todoList(d).filter(t=>t.done)
  const name=x.note?'随手记':x.done?todayTask(d)[1]:done[0]?.text||'生活记录'
@@ -54,10 +55,10 @@ function timeline(){
  const y=m.date.slice(0,4),date=m.date.length===4?'':md(m.date)
  const h=last===y?'':`<h3>${y} 年</h3>`;last=y
  return `${h}<button class="moment t${m.kind}" onclick="${m.fn}"><span class="track">${icon(m.key,18)}</span>
- <span class="story"><small>${date?date+'  ·  ':''}${m.date>now()?'计划中 · ':''}${e(m.label)}</small><b>${e(m.name)}</b>${m.body?`<span>${e(m.body.slice(0,180))}</span>`:''}</span>${icon('next',17)}</button>`
+ <span class="story"><small>${date?date+'  ·  ':''}${m.date>now()?'计划中 · ':''}${e(m.label)}</small><b>${e(m.name)}</b>${m.body?`<span>${e(m.body.slice(0,180))}</span>`:''}</span>${m.pid>=0?coverHTML(mediaName(projects()[m.pid],m.pid),"storyPic"):""}${icon('next',17)}</button>`
  }).join('')
  return head('人生时间线','',writingButton())+
- `<div class="cross tools">${segmented(['全部','里程碑','日常','回顾','总结'],filter,'setFilter')}
+ `<div class="cross tools">${withDaily()?segmented(['全部','里程碑','日常','回顾','总结'],filter,'setFilter'):segmented(['全部','里程碑','总结'],filter===4?2:filter,'timelineType')}
  <div class="line"><select aria-label="筛选项目总结" onchange="scope=+this.value;limit=24;filter=scope===-2?0:4;render()">${projectOptions(scope,true)}</select>
  <select aria-label="选择年份" onchange="year=this.value;limit=24;render()"><option value="">全部年份</option>${years.map(y=>`<option ${y===year?'selected':''} value="${y}">${y} 年</option>`).join('')}</select></div></div>
  <button class="link" onclick="editMoment()">${icon('plus',16)}记录人生事件</button><div class="timeline">${html||'<p>这一段还没有记录。</p>'}</div>
@@ -100,22 +101,24 @@ function review(){
  ${days.length?section('日常记录','note')+days.reverse().map(d=>`<details class="log"><summary>${md(d)}　${dayName(d)}${icon('down',17)}</summary><p>${e(details(d)||'已收尾')}</p><button class="link" onclick="openDay('${d}')">查看这一天</button></details>`).join(''):''}`
 }
 function resources(){
- return `${section('资料','book')}<div class="resources">%%RESOURCES%%
+ return `${section('关于 LifeFolio','book')}<div class="resources">%%RESOURCES%%
  <a href="https://github.com/foXerw/lifefolio" target="_blank" rel="noreferrer">${icon('code',18)}开源项目</a></div>`
 }
 function settings(){
  return head('设置')+
- `${section('作息与外观','moon')}
- <div class="line"><button class="sub" onclick="bedtime()">调整作息</button><button class="sub" onclick="switchTheme()">${document.documentElement.dataset.theme==='dark'?'切换到浅色':'切换到深色'}</button>${hosted?'<a class="link" href="/classic.html">使用旧版</a>':''}</div>
- ${section('计划起点','flag')}<p>重新安排默认任务，原有记录保留在原日期。建议从周一开始。</p>
- <div class="line"><input type="date" min="1901-01-01" max="2198-12-31" aria-label="计划起点" id="start" value="${db.start}"><button class="sub" onclick="resetStart()">更新起点</button></div>
- ${section('记录与备份','lock')}
- <p>${hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'记录只保存在当前浏览器，换设备或清理浏览器前请导出备份。'}</p>
+ `${section('记录与备份','lock')}
+ <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'记录只保存在当前浏览器，换设备或清理浏览器前请导出备份。'}</p>
  <div class="line"><button class="primary" onclick="backup()">${icon('backup',17)}完整备份</button>
- <button class="sub" onclick="document.getElementById('load').click()">导入 JSON</button>
+ ${demo?'':`<button class="sub" onclick="document.getElementById('load').click()">导入 JSON</button>`}
  <input hidden id="load" type="file" accept=".json" onchange="restore(this.files[0]);this.value=''">
  <button class="link" onclick="exportAll()">导出全部总结</button><button class="link" onclick="retrySync()">${hosted?'重新同步':'重新读取'}</button></div>
- <p class="hint">备份含私人日记、事件和回顾，未加密，请妥善保管。</p>${resources()}`
+ <p class="hint">备份包含所有项目、草稿和记录，未加密，请妥善保管。</p>
+ ${section('偏好设置','moon')}
+ <div class="line"><button class="sub" onclick="switchTheme()">${document.documentElement.dataset.theme==='dark'?'切换到浅色':'切换到深色'}</button>${hosted?'<a class="link" href="/classic.html">使用旧版</a>':''}
+ ${!isPersonal?`<button class="sub" onclick="db.daily=!withDaily();save();render()">${withDaily()?'收起日常工具':'启用日常工具'}</button>`:''}</div>
+ ${withDaily()?`${section('日常工具','flag')}<p>调整作息或重新安排默认任务。原有记录保留在原日期。</p>
+ <div class="line"><button class="sub" onclick="bedtime()">调整作息</button><input type="date" min="1901-01-01" max="2198-12-31" aria-label="计划起点" id="start" value="${db.start}"><button class="sub" onclick="resetStart()">更新起点</button></div>`:''}
+ ${resources()}<div class="line">${!isPersonal?'<button class="link" onclick="goPortal()">产品首页</button><button class="link" onclick="offlineFile()">下载离线版</button>':''}<button class="link" onclick="credits()">素材许可</button></div>`
 }
 function retrySync(){
  if(blocked)return announce('请先导出备份，再刷新页面')
@@ -123,17 +126,17 @@ function retrySync(){
  else location.reload()
 }
 function searchAll(){
- if(!ready)return
+ if(!ready||showPortal)return
  drawer(false)
- const list=[...title.slice(0,10).map((name,i)=>({name,fn:'navigate('+i+')'})),...projects().map((v,i)=>({name:v.name,body:v.plan+' '+v.goal,fn:'viewProject('+i+')'})),...drafts().map(v=>({name:v.name||'未命名草稿',body:v.body,fn:"readPaper('"+v.id+"')"})),
+ const list=[...(withDaily()?[8,4,2,9,12,6,0,1,3,5]:[8,4,2,9,12,6]).map(i=>({name:title[i],fn:'navigate('+i+')'})),...projects().map((v,i)=>({name:v.name,body:v.plan+' '+v.goal,fn:'viewProject('+i+')'})),...drafts().map(v=>({name:v.name||'未命名草稿',body:v.body,fn:"readPaper('"+v.id+"')"})),
  ...(db.todos||[]).map((t,i)=>({name:t.text,body:t.body,date:t.date,fn:'editTodo('+i+')'})),
- ...Array.from({length:14},(_,i)=>move(now(),i)).map(d=>({name:todayTask(d)[1],date:d,fn:`openDay('${d}')`})),
+ ...(withDaily()?Array.from({length:14},(_,i)=>move(now(),i)).map(d=>({name:todayTask(d)[1],date:d,fn:`openDay('${d}')`})):[]),
  ...Object.entries(db.days).filter(([d,x])=>x.custom).map(([d,x])=>({name:x.custom,date:d,fn:`openDay('${d}')`})),
  ...eventList()]
  pop('搜索',`<input type="search" id="query" aria-label="搜索内容" placeholder="搜索项目、总结、日记或事件" autofocus><div id="matches"></div>`)
  const update=()=>{
  const s=$('#query').value.trim().toLowerCase()
- $('#matches').innerHTML=list.filter(m=>[m.name,m.body,m.date,m.label,m.extra].join(' ').toLowerCase().includes(s)).slice(0,50).map(m=>`<button type="button" class="logline" onclick="dismiss();${m.fn}"><b>${e(m.name)}</b><span>${m.date||''}</span></button>`).join('')||'<p>没有找到相关内容。</p>'
+ $('#matches').innerHTML=list.filter(m=>[m.name,m.body,m.date,m.label,m.extra].join(' ').toLowerCase().includes(s)).slice(0,50).map(m=>`<button type="button" class="logline" onclick="dismiss();${m.fn}"><b>${e(m.name)}</b><span>${e(m.date)}</span></button>`).join('')||'<p>没有找到相关内容。</p>'
  }
  $('#query').oninput=update;update()
 }

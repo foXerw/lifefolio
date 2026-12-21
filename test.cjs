@@ -3,6 +3,29 @@ const html=fs.readFileSync('index.html','utf8'),code=html.split('<script>')[1].s
 const storage={},nodes={},query=s=>nodes[s]??={innerHTML:'',textContent:'',classList:{toggle(){}}}
 const ctx=vm.createContext({document:{querySelector:query,addEventListener(){},body:query('body')},window:{addEventListener(){},scrollTo(){}},navigator:{platform:'Linux'},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v},console,assert,setTimeout,clearTimeout,setInterval(){}})
 vm.runInContext(code.replace('openDB();','')+ `
+ if(!isPersonal){
+  assert.ok(!/fetch\\s*\\(/.test(offlineDB.toString()+flush.toString()+openDB.toString()))
+  assert.equal(templates.length,8)
+  assert.ok(templates.every((_,i)=>covers.includes(fromTemplate(i).cover)))
+  db.projects=[]
+  assert.match(library(),/从空白开始/)
+  assert.equal(eventList().length,0)
+  const original=db
+  showDemo()
+  assert.equal(projects().length,3)
+  assert.equal(posted().length,6)
+  assert.ok(timeline().includes('街头摄影手记'))
+  putPaper({...posted()[0],name:'edited demo'})
+  assert.equal(dirty,false)
+  leaveDemo(true)
+  assert.equal(db,original)
+  assert.equal(papers().length,0)
+  const item=fromTemplate(0)
+  assert.throws(()=>check({...db,projects:[{...item,cover:'unknown'}]}))
+  assert.throws(()=>check({...db,projects:[{...item,steps:[1]}]}))
+  assert.ok(check({...db,projects:[item]}))
+  delete db.projects
+ }
  db.start='2026-12-21';selected=db.start
  assert.equal(where('2026-12-27')[1],0)
  assert.equal(where('2026-12-28')[1],1)
@@ -41,4 +64,4 @@ vm.runInContext(code.replace('openDB();','')+ `
  selected='2028-02-29';assert.equal(range(1)[1],selected)
  if(!hosted){record('eyes',true);flush();assert.ok(JSON.parse(localStorage.getItem(KEY)).days[selected].eyes)}
  `,ctx)
-console.log('PASS · 10 years, legacy journal, drafts, archives, filters, input escaping and backup')
+console.log('PASS · templates, sample isolation, 10 years, legacy journal, drafts, archives, filters, input escaping and backup')
