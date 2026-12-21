@@ -6,19 +6,19 @@ function ghName(text){
  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9_.-]{1,100}$/.test(name)||['.','..'].includes(name.split('/')[1]))throw Error('仓库请填写 用户名/仓库名，例如 alex/lifefolio-data。')
  return name.toLowerCase()
 }
-async function ghRequest(ctx,path,body=null,missing=false){
+async function ghRequest(ctx,path,body=null,missing=false,method=body?'PUT':'GET'){
  if(!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000)
  try{
-  const options={method:body?'PUT':'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
+  const options={method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
   if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
   const response=await fetch('https://api.github.com'+path,options)
   if(missing&&response.status===404)return null
   if(!response.ok){
-   const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
+   const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限，发布主页时还需检查 Pages 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
    throw Error(messages[response.status]||'GitHub 暂时不可用（'+response.status+'）。请稍后重试。')
   }
-  return await response.json()
+  return response.status===204?null:await response.json()
  }catch(err){
   if(err.name==='AbortError'||err instanceof TypeError)throw Error('无法连接 GitHub 或请求超时。本机数据仍在，请联网后重新同步。')
   throw err

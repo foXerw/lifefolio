@@ -2,7 +2,7 @@
 
 用项目整理想做的事，沿时间线重读走过的路。旅行、运动、创作和学习都可以有各自的目标、阶段和作品。每次有了值得留下的收获，再写一篇总结。
 
-**[产品首页](https://lifefolio.cocoacricket128.chatgpt.site/#home)**　·　**[浏览示例作品集](https://lifefolio.cocoacricket128.chatgpt.site/#showcase)**　·　[下载源码与离线版](https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip)　·　[GitHub 私有同步指南](GITHUB-SYNC.md)　·　[总结模板](REVIEW.md)　·　[示例计划](PLAN.md)
+**[产品首页](https://lifefolio.cocoacricket128.chatgpt.site/#home)**　·　**[浏览示例作品集](https://lifefolio.cocoacricket128.chatgpt.site/#showcase)**　·　[下载源码与离线版](https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip)　·　[GitHub 私有同步指南](GITHUB-SYNC.md)　·　[发布 GitHub Pages](GITHUB-PAGES.md)　·　[总结模板](REVIEW.md)　·　[示例计划](PLAN.md)
 
 ![LifeFolio 公开首页](docs/home.png)
 
@@ -20,6 +20,7 @@
 打开侧栏「展示主页」，手机上点底栏「主页」。可以编辑标题和简介，选择项目筛选时间线，展开一篇总结阅读全文。主页资料跟随备份和已配置的 GitHub 同步保存。
 
 - [作品展示示例](https://lifefolio.cocoacricket128.chatgpt.site/#showcase) 使用虚构的项目和文章。自己的展示主页是私密预览，复制地址不会传送个人档案。
+- 点「发布到 GitHub」，选中项目和具体文章，预览后发布到自己的独立公开仓库。新内容默认私密。点「同步更新」可以沿用上次的范围，也能调整勾选或暂停展示。发布令牌与私有同步分开。请先阅读[首次授权、发布与撤下说明](GITHUB-PAGES.md)。
 - 点「导出展示页」，勾选准备分享的项目与文章。项目目标和成果链接需分别勾选。检查标题、简介和所选正文后，可下载一份无需脚本和网络的独立 HTML。文件不含未选文章、草稿、日记、阶段计划或同步设置。
 - 导出的内容是可直接阅读的快照。可发送给朋友或自行放到静态站点，之后的修改需要重新导出。文件未加密，分享前请检查内容。
 
@@ -56,7 +57,7 @@
 
 ## 离线使用与部署
 
-在公开首页底部点「下载离线版」，或下载源码并解压。用现代浏览器打开独立 HTML 文件即可。使用静态托管服务时只需部署 `index.html`。矢量图标、插画、字体和脚本都已内嵌，本地使用无需数据库、API 密钥或外部 CDN。只有启用 GitHub 同步才需要访问令牌。
+在公开首页底部点「下载离线版」，或下载源码并解压。用现代浏览器打开独立 HTML 文件即可。使用静态托管服务时只需部署 `index.html`。矢量图标、插画、字体和脚本都已内嵌，本地使用无需数据库、API 密钥或外部 CDN。使用 GitHub 私有同步或发布 Pages 时，分别授权各自的仓库。
 
 ## 开发
 
@@ -73,5 +74,7 @@ node test.cjs
 - 请修改 `src/` 并重新构建。直接编辑生成的 `index.html` 会在构建时被覆盖。
 
 展示主页和导出逻辑在 `src/portfolio.js` 中。有 Playwright 和 Chromium 时可运行 `node test-portfolio.cjs`，设置环境变量 `CHROMIUM` 可以指定本机 Chromium 路径。
+
+GitHub Pages 的目标校验、发布流程和界面分别在 `src/pagesApi.js`、`src/pagesLaunch.js` 和 `src/pagesPanel.js` 中。`node test-pages.cjs` 使用 Playwright 和模拟的 GitHub API 测试跨设备恢复、字段筛选、版本冲突和暂停展示。测试不会向实际仓库写入内容。
 
 代码、项目图标与插画使用 [MIT 许可证](LICENSE)。标题部分使用 [Noto 字体子集](src/media/Noto-OFL.txt)。

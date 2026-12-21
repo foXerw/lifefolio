@@ -107,6 +107,7 @@ function resources(){
 function settings(){
  return head('设置')+
  `<section id="gitArea" aria-label="跨设备同步">${ghPanel()}</section>
+ ${demo?'':`<button class="link" onclick="openSurface('portfolio');pagePick()">${icon('globe',16)} 用 GitHub Pages 发布作品集</button>`}
  ${section('记录与备份','lock')}
  <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'本地记录可能因清理浏览器而丢失。即使已开启同步，也建议定期保存一份独立备份。'}</p>
  <div class="line"><button class="primary" onclick="backup()">${icon('backup',17)}完整备份</button>

@@ -10,12 +10,12 @@ function initSurface(){
  if(surface)showPortal=true
 }
 function clearSurface(){
- surface='';printSelection=null
+ surface='';printSelection=null;pagePreview=null
  if(typeof location!=='undefined'&&location.hash)history.replaceState(null,'',location.pathname+location.search)
 }
 function openSurface(name){
  if(ghRunning)return announce('请等待同步完成')
- drawer(false);surface=name;printSelection=null;showPortal=true
+ drawer(false);surface=name;printSelection=null;pagePreview=null;showPortal=true
  if(typeof location!=='undefined'&&location.hash!=='#'+name)history.pushState(null,'','#'+name)
  render();window.scrollTo(0,0)
 }
@@ -25,7 +25,7 @@ function leaveSurface(){
 }
 window.addEventListener('hashchange',()=>{
  if(!ready)return
- if($('#edit').open)return
+ if(pageBusy||$('#edit').open)return
  const next=routeSurface()
  if(next&&next!==surface)openSurface(next)
  else if(!next&&surface&&location.hash===''){
@@ -44,7 +44,7 @@ function pfData(data,sample=false,selection=null){
  for(const [i,p] of (data.projects||seeds).entries()){
   if(selection&&!selection.projects.has(i))continue
   index.set(i,cards.length)
-  cards.push({name:p.name,cover:mediaName(p,i),goal:!selection||selection.goals?p.goal:'',count:0})
+  cards.push({name:p.name,cover:mediaName(p,i),goal:!selection||(selection.goals instanceof Set?selection.goals.has(i):selection.goals)?p.goal:'',count:0})
  }
  const list=(data.papers||[]).filter(p=>!p.draft&&(!selection||selection.stories.has(p.id)))
  list.sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated)
@@ -52,20 +52,21 @@ function pfData(data,sample=false,selection=null){
   if(row.pid>=0&&!index.has(row.pid))continue
   const group=index.get(row.pid)??-1
   if(group>=0)cards[group].count++
-  entries.push({group,name:row.name,body:row.body,date:row.date,link:(!selection||selection.links)&&safeURL(row.link)?row.link:''})
+  entries.push({group,name:row.name,body:row.body,date:row.date,link:(!selection||(selection.links instanceof Set?selection.links.has(row.id):selection.links))&&safeURL(row.link)?row.link:''})
  }
- return {cards,entries,...homeProfile(data,sample)}
+ return {cards,entries,...(selection?.profile===false?{title:'我的作品集',bio:''}:homeProfile(data,sample))}
 }
 function pfNav(sample,file){
  const logo='<span class="pfLogo">%%LOGO%%LifeFolio</span>'
  if(file)return logo+'<small>个人作品集</small>'
+ if(pagePreview&&!sample)return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools"><button class="pfBtn pfLight" onclick="pageCancel()">退出公开预览</button></div>`
  const back='<button class="pfBtn pfDark" onclick="leaveSurface()">返回档案 '+icon('next',14)+'</button>'
  if(sample)return `<button onclick="${isPersonal?'leaveSurface()':'goPortal()'}">${logo}</button><div class="pfTools"><button class="pfBtn pfLight" onclick="${isPersonal?'leaveSurface()':'goPortal()'}">${isPersonal?'我的档案':'产品首页'}</button>${isPersonal?'':`<button class="pfBtn pfDark" onclick="begin()">${hasWorkspace?'我的档案':'开始使用'} ${icon('diagonal',15)}</button>`}</div>`
- return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools">${printSelection?'<button class="pfBtn pfLight" onclick="choosePieces()">重新选择</button><button class="pfBtn pfAccent" onclick="downloadPortfolio()">下载 HTML</button>':`<button class="pfBtn pfLight" onclick="editProfile()">${icon('pen',16)}编辑主页</button><button class="pfBtn pfAccent" onclick="choosePieces()">${icon('backup',16)}导出展示页</button>`}${back}</div>`
+ return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools">${printSelection?'<button class="pfBtn pfLight" onclick="choosePieces()">重新选择</button><button class="pfBtn pfAccent" onclick="downloadPortfolio()">下载 HTML</button>':`<button class="pfBtn pfLight" onclick="editProfile()">${icon('pen',16)}编辑主页</button><button class="pfBtn pfAccent" onclick="choosePieces()">${icon('backup',16)}导出展示页</button>${pageButton()}`}${back}</div>`
 }
 function renderPortfolio(view,sample=false,file=false){
  const {cards,entries,title,bio}=view
- const eyebrow=file?'个人作品集':sample||demo?'示例作品集':printSelection?'导出预览 · 仅含所选内容':'我的展示主页 · 私密预览'
+ const eyebrow=file?'个人作品集':sample||demo?'示例作品集':pagePreview?'发布预览 · 仅含所选内容':printSelection?'导出预览 · 仅含所选内容':'我的展示主页 · 私密预览'
  const rules=cards.map((card,i)=>{
   const match=`.pfContent:has(#pf-${i}:checked)`
   return match+' .pfStory:not(.group'+i+'){display:none}'+(card.count?'':match+' .pfBlank{display:block}')
@@ -73,6 +74,7 @@ function renderPortfolio(view,sample=false,file=false){
  return `<div class="pf">
  <header><div class="pfWidth pfBar">${pfNav(sample,file)}</div></header>
  <${file?'main':'div'} class="pfWidth pfBody">
+ ${!file&&!sample?pageToolbar():''}
  <section class="pfHero"><div><div class="pfKicker">${sunMark()}${eyebrow}</div>
  <h1>${e(title)}</h1><p>${e(bio)}</p>
  <div class="pfNumbers"><span>${icon('folder',17)} ${cards.length} 个项目</span><i></i><span>${icon('file',17)} ${entries.length} 篇总结</span>${entries.length?`<i></i><span>${icon('calendar',16)} ${entries.at(-1).date.slice(0,7).replace('-','.')} 起</span>`:''}</div>
@@ -92,7 +94,7 @@ function renderPortfolio(view,sample=false,file=false){
  </summary><div class="pfText">${e(p.body)}${p.link?`<a rel="noopener noreferrer" target="_blank" href="${e(p.link)}">查看作品 ${icon('diagonal',15)}</a>`:''}</div></details>`).join('')}
  <p class="pfBlank">${file?'这组项目暂未收录文章。':'这里会展示已归档的阶段总结。'}</p></section>
  </div>
- </${file?'main':'div'}><footer class="pfWidth"><span>%%LOGO%% LifeFolio</span>${file?'':sample?'<button onclick="goPortal()">了解 LifeFolio</button>':printSelection?'<button onclick="printSelection=null;render();window.scrollTo(0,0)">退出导出预览</button>':'<button onclick="openSurface(\'showcase\')">查看示例主页</button>'}</footer>
+ </${file?'main':'div'}><footer class="pfWidth"><span>%%LOGO%% LifeFolio</span>${file?'':sample?'<button onclick="goPortal()">了解 LifeFolio</button>':pagePreview?'<button onclick="pageCancel()">退出公开预览</button>':printSelection?'<button onclick="printSelection=null;render();window.scrollTo(0,0)">退出导出预览</button>':'<button onclick="openSurface(\'showcase\')">查看示例主页</button>'}</footer>
  </div>`
 }
 function portfolio(){
@@ -110,7 +112,7 @@ function editProfile(){
  })
 }
 function choosePieces(){
- if(surface!=='portfolio')return
+ if(surface!=='portfolio'||pagePreview)return
  const rows=posted(),old=printSelection
  const blocks=projects().map((v,i)=>({name:v.name,id:i,rows:[]}));blocks.push({name:'独立随笔',id:-1,rows:[]})
  for(const p of rows)(p.pid<0?blocks.at(-1):blocks[p.pid]).rows.push(p)
@@ -140,11 +142,12 @@ function choosePieces(){
  }
 }
 function downloadPortfolio(){
- if(surface!=='portfolio'||!printSelection)return
- const view=pfData(db,false,printSelection)
+ if(surface!=='portfolio'||!printSelection||pagePreview)return
+ download('LifeFolio-portfolio.html',portfolioFile(pfData(db,false,printSelection)),'text/html')
+}
+function portfolioFile(view){
  const style=%%PORTSTYLE%%
- const page=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
  <title>${e(view.title)} · LifeFolio</title><link rel="icon" href="%%FAVICON%%"><style>body{margin:0}${style}</style></head><body>${renderPortfolio(view,false,true)}</body></html>`
- download('LifeFolio-portfolio.html',page,'text/html')
 }

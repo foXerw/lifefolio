@@ -61,7 +61,7 @@ function ghLock(remove=false){
  if(ghRunning)return
  if(remove&&!confirm('断开此浏览器与 GitHub 的连接？仅清除连接设置和本机保存的加密令牌，仓库文件和已有档案都会保留。'))return
  clearTimeout(ghTimer)
- ghPlan=null;ghSession=null;ghNotice=''
+ pageLock();ghPlan=null;ghSession=null;ghNotice=''
  if(remove){localStorage.removeItem(ghSlot);ghLink=null}
  ghRefresh()
  if(tab===6)render()
@@ -108,7 +108,7 @@ async function ghApply(plan,action){
  if(action==='pull'||action==='merge'){
   if(hosted&&vaultBytes(JSON.stringify(data)).length>16000000)throw Error('此档案超过私人站点的同步上限，请使用通用版。')
   if(plan.background&&($('#edit').open||document.activeElement?.matches('input,textarea,select')||document.hidden))throw Error('仓库有新记录。请保存编辑后同步。')
-  db=data
+  pageReset();db=data
   save();clearTimeout(timer)
   await flush()
   if(!ghIdle())throw Error('取回的档案尚未保存，请导出当前备份后检查存储或其他窗口。')
@@ -180,5 +180,5 @@ function ghAccept(action){
  return ghTask(false,()=>ghApply(plan,action))
 }
 function ghEmpty(data){
- return !isPersonal&&!data.profile&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
+ return !isPersonal&&!data.publication&&!data.profile&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
 }

@@ -20,7 +20,7 @@ function check(x){
  for(const [k,v] of Object.entries(x.reviews))if(!/^[0-3]@\d{4}-\d\d-\d\d$/.test(k)||typeof v!=='string')throw Error('回顾无效');
  if(x.localRevision!==undefined&&(!Number.isSafeInteger(x.localRevision)||x.localRevision<0))throw Error('无效版本')
  delete x.localRevision
- validateNew(x);validateFolio(x);return x
+ validateNew(x);validateFolio(x);validatePublication(x);return x
 }
 function offset(n){const t=day(db.start),a=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);t.setDate(Math.min(a,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)}
 function month(d){let m=(+d.slice(0,4)- +db.start.slice(0,4))*12+ +d.slice(5,7)- +db.start.slice(5,7);return m-(offset(m)>d?1:0)}
@@ -83,7 +83,7 @@ function applyRestore(next){
  if(hosted&&vaultBytes(JSON.stringify(next)).length>16000000){announce('备份过大，请用通用版打开');return false}
  if(!confirm('将用备份替换当前全部记录。'+(ghLink?'会断开此设备的 GitHub 连接，仓库文件保持不变。':'')+'建议先导出当前备份。继续吗？'))return false
  if(ghLink){localStorage.removeItem(ghSlot);ghLink=null;ghLock()}
- db=next;save();render();announce('已读取备份');return true
+ pageReset();db=next;save();render();announce('已读取备份');return true
 }
 async function restore(file){
  if(!file||demo||ghRunning)return

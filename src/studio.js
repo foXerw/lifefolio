@@ -10,7 +10,7 @@ function projectEdit(i=-1,t=-1){
  const steps=[...new Set(f.steps.split(/[，,]/).map(v=>v.trim()).filter(Boolean))]
  if(!f.text.trim()||steps.some(v=>v.length>180)){announce('请输入名称，每个阶段请控制在 180 字以内');return false}
  db.projects=projects().slice()
- const item={name:f.text.trim(),goal:f.goal.trim(),plan:f.plan.trim(),steps,cover:f.cover,archived:!!p.archived}
+ const item={...(p.folioId?{folioId:p.folioId}:{}),name:f.text.trim(),goal:f.goal.trim(),plan:f.plan.trim(),steps,cover:f.cover,archived:!!p.archived}
  if(i<0){project=db.projects.length;db.projects.push(item);tab=11;showOld=false;window.scrollTo(0,0)}else db.projects[i]=item
  },i<0?'创建项目':'保存修改')
 }

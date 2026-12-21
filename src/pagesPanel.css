@@ -1,0 +1,64 @@
+.pf .pgStart,.pf .pgSubmit{background:#ce4a1b;color:#fff}
+.pf .pfTools:has(.pgStart) .pfAccent{background:white;border-color:#dedfd7;color:#202d28}
+.pf .pfTools:has(.pgStart) .pfDark{background:transparent;color:#26453d;padding-right:0}
+.pgFind{display:flex;align-items:center;gap:12px}
+.pgFind input[type=search]{min-width:0;flex:1;font-size:14px}
+.pgFind span{font-size:.83rem;color:var(--sub);white-space:nowrap}
+.pgPicker [hidden]{display:none}
+.pgPicker #pgNoMatch:not([hidden]){padding:10px 4px}
+.pgShelf a{min-width:0}
+.pgShelfActions{flex-wrap:wrap}
+.pgShelfActions button{font-size:14px}
+.pf .pgStart:hover,.pf .pgSubmit:hover{background:#b93e16}
+.pf .pgReview,.pf .pgShelf{margin:24px 0 0;border-radius:14px;background:#fff5e9;border:1px solid #eddbc4;color:#33352c;padding:19px 23px;font-size:14px}
+.pf .pgReviewMain,.pgReviewMain b,.pgShelf,.pgShelfName,.pgShelfActions,.pgControls,.pgShelf a{display:flex;align-items:center;gap:10px}
+.pf .pgReviewMain,.pgShelf{justify-content:space-between;gap:15px}
+.pf .pgReviewMain b{font-size:16px}.pgReviewMain span{display:block;color:#6b6153;margin-top:4px}
+.pf .pgReview p{font-size:14px;color:#725234;line-height:1.8;margin:11px 0 0}
+.pf .pgText{font-size:13px;color:#b8441f;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+.pf .pgShelf{background:#f0f5ef;border:1px solid #dbe5dc;flex-wrap:wrap;padding:15px 20px;color:#1b483f}
+.pf .pgShelf a{gap:5px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.pgShelfActions button{display:flex;align-items:center;gap:6px;min-height:34px}
+.pf .pgShelfActions{gap:16px}
+.pgShelfActions button:hover{color:#bc441a}
+.pgState{font-size:12px;background:#fff;border:1px solid #dbe5dc;border-radius:15px;padding:2px 10px}
+.pgExplain{line-height:1.75;font-size:.92rem;margin:0;color:var(--sub)}
+.pgPicker section{padding:8px 12px}
+.pgPickRow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pgPickRow label{min-width:0;line-height:1.4;flex:1}
+.pgPickRow label span{overflow-wrap:anywhere}
+.pgPicker .pgPickRow label.pgMore{flex:none;color:var(--sub);font-weight:400;font-size:.81rem;gap:6px}
+.pgPicker .pgPickRow label.pgMore:has(:disabled){color:var(--muted);opacity:.75;cursor:default}
+.pgPicker .pgPaper{border-top:1px solid var(--rule);padding:6px 0 6px 23px}
+.pgPicker .pgPaper label:not(.pgMore){font-weight:400}
+.pgPicker .pgPaper small{font-size:.75rem;margin-top:3px}
+@media(max-width:920px){
+ .pf .pfBar{flex-wrap:wrap;padding-block:15px}
+ .pf .pfTools{flex-wrap:wrap}
+ .pf .pgReviewMain{align-items:flex-start;flex-direction:column;gap:12px}
+ .pf .pgShelf{gap:8px 20px}
+}
+@media(max-width:780px){
+ .pf .pfTools:has(.pgStart){width:100%;justify-content:flex-start;gap:8px}
+ .pf .pfTools:has(.pgStart) button{font-size:.8rem;padding:7px 9px}
+ .pf .pfTools:has(.pgStart) .pfDark{order:-1;position:absolute;right:5.5%;top:14px}
+ .pf .pgShelf,.pf .pgReview{margin:15px 0 0;padding:14px}
+ .pf .pgShelf{align-items:flex-start;flex-direction:column}
+ .pgReviewMain span,.pf .pgReview p,.pf .pgShelf a{font-size:13px}
+ .pgPicker .pgPaper{padding-left:12px}
+ .pf .pgShelfActions{gap:4px 13px}
+ .pgFind{gap:6px}.pgFind span{font-size:12px}.pgFind input[type=search]{font-size:13px;padding:8px}
+ .pgPicker .pgPickRow label{gap:7px}
+}
+@media(max-width:440px){
+ .pf .pfTools:has(.pgStart) button svg{display:none}
+ .pf .pfTools:has(.pgStart){gap:5px;justify-content:space-between}
+ .pf .pfTools:has(.pgStart) button{font-size:12px;padding:7px 8px}
+ .pgPicker section{padding:7px 9px}
+ .pgPicker{max-height:38dvh}
+ .pgFind{flex-wrap:wrap}.pgFind input[type=search]{min-width:160px}
+ .pgShelfActions button{font-size:13px}
+ .pgPicker label{font-size:.84rem}
+ .pgControls{gap:7px}
+ .pf .pgSubmit .icon{display:none}
+}

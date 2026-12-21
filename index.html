@@ -634,6 +634,70 @@ header.mobile b svg{width:25px;height:25px}
 }
 @media(max-width:395px){.pf .pfBtn{font-size:12px;padding:7px 8px}.pfTools svg{display:none}.pfTools{gap:5px}.pfNumbers svg{display:none}.pfHero h1{font-size:28px}.pfLogo{font-size:18px}}
 @media print{.pf .pfTools,.pf footer button{display:none}.pfCard,.pfStory{break-inside:avoid}}
+.pf .pgStart,.pf .pgSubmit{background:#ce4a1b;color:#fff}
+.pf .pfTools:has(.pgStart) .pfAccent{background:white;border-color:#dedfd7;color:#202d28}
+.pf .pfTools:has(.pgStart) .pfDark{background:transparent;color:#26453d;padding-right:0}
+.pgFind{display:flex;align-items:center;gap:12px}
+.pgFind input[type=search]{min-width:0;flex:1;font-size:14px}
+.pgFind span{font-size:.83rem;color:var(--sub);white-space:nowrap}
+.pgPicker [hidden]{display:none}
+.pgPicker #pgNoMatch:not([hidden]){padding:10px 4px}
+.pgShelf a{min-width:0}
+.pgShelfActions{flex-wrap:wrap}
+.pgShelfActions button{font-size:14px}
+.pf .pgStart:hover,.pf .pgSubmit:hover{background:#b93e16}
+.pf .pgReview,.pf .pgShelf{margin:24px 0 0;border-radius:14px;background:#fff5e9;border:1px solid #eddbc4;color:#33352c;padding:19px 23px;font-size:14px}
+.pf .pgReviewMain,.pgReviewMain b,.pgShelf,.pgShelfName,.pgShelfActions,.pgControls,.pgShelf a{display:flex;align-items:center;gap:10px}
+.pf .pgReviewMain,.pgShelf{justify-content:space-between;gap:15px}
+.pf .pgReviewMain b{font-size:16px}.pgReviewMain span{display:block;color:#6b6153;margin-top:4px}
+.pf .pgReview p{font-size:14px;color:#725234;line-height:1.8;margin:11px 0 0}
+.pf .pgText{font-size:13px;color:#b8441f;text-decoration:underline;text-underline-offset:3px;margin-top:6px}
+.pf .pgShelf{background:#f0f5ef;border:1px solid #dbe5dc;flex-wrap:wrap;padding:15px 20px;color:#1b483f}
+.pf .pgShelf a{gap:5px;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.pgShelfActions button{display:flex;align-items:center;gap:6px;min-height:34px}
+.pf .pgShelfActions{gap:16px}
+.pgShelfActions button:hover{color:#bc441a}
+.pgState{font-size:12px;background:#fff;border:1px solid #dbe5dc;border-radius:15px;padding:2px 10px}
+.pgExplain{line-height:1.75;font-size:.92rem;margin:0;color:var(--sub)}
+.pgPicker section{padding:8px 12px}
+.pgPickRow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pgPickRow label{min-width:0;line-height:1.4;flex:1}
+.pgPickRow label span{overflow-wrap:anywhere}
+.pgPicker .pgPickRow label.pgMore{flex:none;color:var(--sub);font-weight:400;font-size:.81rem;gap:6px}
+.pgPicker .pgPickRow label.pgMore:has(:disabled){color:var(--muted);opacity:.75;cursor:default}
+.pgPicker .pgPaper{border-top:1px solid var(--rule);padding:6px 0 6px 23px}
+.pgPicker .pgPaper label:not(.pgMore){font-weight:400}
+.pgPicker .pgPaper small{font-size:.75rem;margin-top:3px}
+@media(max-width:920px){
+ .pf .pfBar{flex-wrap:wrap;padding-block:15px}
+ .pf .pfTools{flex-wrap:wrap}
+ .pf .pgReviewMain{align-items:flex-start;flex-direction:column;gap:12px}
+ .pf .pgShelf{gap:8px 20px}
+}
+@media(max-width:780px){
+ .pf .pfTools:has(.pgStart){width:100%;justify-content:flex-start;gap:8px}
+ .pf .pfTools:has(.pgStart) button{font-size:.8rem;padding:7px 9px}
+ .pf .pfTools:has(.pgStart) .pfDark{order:-1;position:absolute;right:5.5%;top:14px}
+ .pf .pgShelf,.pf .pgReview{margin:15px 0 0;padding:14px}
+ .pf .pgShelf{align-items:flex-start;flex-direction:column}
+ .pgReviewMain span,.pf .pgReview p,.pf .pgShelf a{font-size:13px}
+ .pgPicker .pgPaper{padding-left:12px}
+ .pf .pgShelfActions{gap:4px 13px}
+ .pgFind{gap:6px}.pgFind span{font-size:12px}.pgFind input[type=search]{font-size:13px;padding:8px}
+ .pgPicker .pgPickRow label{gap:7px}
+}
+@media(max-width:440px){
+ .pf .pfTools:has(.pgStart) button svg{display:none}
+ .pf .pfTools:has(.pgStart){gap:5px;justify-content:space-between}
+ .pf .pfTools:has(.pgStart) button{font-size:12px;padding:7px 8px}
+ .pgPicker section{padding:7px 9px}
+ .pgPicker{max-height:38dvh}
+ .pgFind{flex-wrap:wrap}.pgFind input[type=search]{min-width:160px}
+ .pgShelfActions button{font-size:13px}
+ .pgPicker label{font-size:.84rem}
+ .pgControls{gap:7px}
+ .pf .pgSubmit .icon{display:none}
+}
 </style>
 </head>
 <body>
@@ -934,7 +998,7 @@ function check(x){
  for(const [k,v] of Object.entries(x.reviews))if(!/^[0-3]@\d{4}-\d\d-\d\d$/.test(k)||typeof v!=='string')throw Error('回顾无效');
  if(x.localRevision!==undefined&&(!Number.isSafeInteger(x.localRevision)||x.localRevision<0))throw Error('无效版本')
  delete x.localRevision
- validateNew(x);validateFolio(x);return x
+ validateNew(x);validateFolio(x);validatePublication(x);return x
 }
 function offset(n){const t=day(db.start),a=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);t.setDate(Math.min(a,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return iso(t)}
 function month(d){let m=(+d.slice(0,4)- +db.start.slice(0,4))*12+ +d.slice(5,7)- +db.start.slice(5,7);return m-(offset(m)>d?1:0)}
@@ -997,7 +1061,7 @@ function applyRestore(next){
  if(hosted&&vaultBytes(JSON.stringify(next)).length>16000000){announce('备份过大，请用通用版打开');return false}
  if(!confirm('将用备份替换当前全部记录。'+(ghLink?'会断开此设备的 GitHub 连接，仓库文件保持不变。':'')+'建议先导出当前备份。继续吗？'))return false
  if(ghLink){localStorage.removeItem(ghSlot);ghLink=null;ghLock()}
- db=next;save();render();announce('已读取备份');return true
+ pageReset();db=next;save();render();announce('已读取备份');return true
 }
 async function restore(file){
  if(!file||demo||ghRunning)return
@@ -1578,6 +1642,7 @@ function resources(){
 function settings(){
  return head('设置')+
  `<section id="gitArea" aria-label="跨设备同步">${ghPanel()}</section>
+ ${demo?'':`<button class="link" onclick="openSurface('portfolio');pagePick()">${icon('globe',16)} 用 GitHub Pages 发布作品集</button>`}
  ${section('记录与备份','lock')}
  <p>${demo?'示例空间只用于试用。离开或刷新页面后，示例更改会清空。':hosted?'记录与当前账号同步。换设备前请等待已同步，避免在两处同时修改。':'本地记录可能因清理浏览器而丢失。即使已开启同步，也建议定期保存一份独立备份。'}</p>
  <div class="line"><button class="primary" onclick="backup()">${icon('backup',17)}完整备份</button>
@@ -1774,7 +1839,7 @@ function portal(){
  </div><button class="demoSheet" onclick="showDemo()"><span class="microTitle">${icon('history',21)}人生时间线 <em>示例</em></span>
  ${previewDocs.slice(0,3).map(([p,k,t,,,ago],i)=>`<span class="mini">${coverHTML(['camera','bike','guitars'][p])}<span><small>${md(move(now(),-ago))}　·　${['街头摄影手记','周末骑行计划','第一首指弹曲'][p]}</small><b>${t}</b></span></span>`).join('')}</button></section>
  <section id="questions"><h2>常见问题</h2><div>
- ${[['怎么把作品集展示给朋友？','在侧栏或手机底栏进入展示主页，编辑标题和简介。点击导出展示页，选择想分享的项目和文章，预览后下载 HTML。把文件发给朋友即可，复制当前网址无法分享你的记录。'],['其他人能看到我的档案吗？','普通访问者看不到你的记录。默认只在本机保存。选择 GitHub 同步后，浏览器会把加密档案写入你指定的私有仓库。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中连接个人 GitHub 私有仓库，另一台设备填写同一仓库与同步口令即可取回档案。也可导出完整 JSON 备份，换设备后导入。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，可以通过 GitHub 同步或导入备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
+ ${[['怎么把作品集展示给朋友？','进入「展示主页」点击「发布到 GitHub」，逐项勾选、预览，再发布到专用公开仓库的 GitHub Pages。新文章默认私密。也可以导出 HTML 文件发给朋友。复制预览网址不会分享你的记录。'],['其他人能看到我的档案吗？','普通访问者看不到你的记录。默认只在本机保存。选择 GitHub 同步后，浏览器会把加密档案写入你指定的私有仓库。共用设备上的同一浏览器资料可以读取本地内容。'],['怎样换手机或电脑？','在设置中连接个人 GitHub 私有仓库，另一台设备填写同一仓库与同步口令即可取回档案。也可导出完整 JSON 备份，换设备后导入。导入会替换该设备的原有记录，请先保存副本。备份未加密。'],['需要联网或安装吗？','在线版直接打开即可。要长期离线使用，可以下载独立网页，在浏览器里打开。在线版和离线版的存储分开，可以通过 GitHub 同步或导入备份迁移。'],['怎样找回写过的文章？','同一浏览器再次访问会直接打开档案。清除浏览器数据或关闭无痕窗口可能造成记录丢失，建议定期导出完整备份。']].map(([q,a])=>`<details><summary>${q}${icon('plus',19)}</summary><p>${a}</p></details>`).join('')}
  </div></section>
  <footer><button class="wordmark" onclick="window.scrollTo(0,0)"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="#16584F" d="M5 11c0-2.5 2-4.5 4.5-4.5h28A4.5 4.5 0 0 1 42 11v25.5L23 42 5 36Z"/><path fill="#F4B241" d="M9 6.5 29 2a3 3 0 0 1 3.6 3v30L9 39Z"/><path fill="#FBF5DF" d="m22 15 17-4 4 1.6v25L24 44 6 36V10Z"/><path fill="#DF5129" d="M2.5 11a3 3 0 0 1 4-2.85L21 13.5c1 .4 1.5 1.3 1.5 2.4V45L5 38.6a3.7 3.7 0 0 1-2.5-3.5Z"/><path fill="#F46B34" d="m25.5 16 16-5.9a3 3 0 0 1 4 2.8v22.2c0 1.6-1 3-2.5 3.5L25.5 45Z"/><path d="m30 31 4-6 3 2 5-8" stroke="#FFF7E8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LifeFolio</button><nav>
  <a href="${git}" target="_blank" rel="noreferrer">GitHub</a><button id="standalone" onclick="offlineFile()">下载离线版</button><button onclick="credits()">素材许可</button></nav></footer>
@@ -1891,7 +1956,7 @@ function projectEdit(i=-1,t=-1){
  const steps=[...new Set(f.steps.split(/[，,]/).map(v=>v.trim()).filter(Boolean))]
  if(!f.text.trim()||steps.some(v=>v.length>180)){announce('请输入名称，每个阶段请控制在 180 字以内');return false}
  db.projects=projects().slice()
- const item={name:f.text.trim(),goal:f.goal.trim(),plan:f.plan.trim(),steps,cover:f.cover,archived:!!p.archived}
+ const item={...(p.folioId?{folioId:p.folioId}:{}),name:f.text.trim(),goal:f.goal.trim(),plan:f.plan.trim(),steps,cover:f.cover,archived:!!p.archived}
  if(i<0){project=db.projects.length;db.projects.push(item);tab=11;showOld=false;window.scrollTo(0,0)}else db.projects[i]=item
  },i<0?'创建项目':'保存修改')
 }
@@ -2078,19 +2143,19 @@ function ghName(text){
  if(!/^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}\/[a-zA-Z0-9_.-]{1,100}$/.test(name)||['.','..'].includes(name.split('/')[1]))throw Error('仓库请填写 用户名/仓库名，例如 alex/lifefolio-data。')
  return name.toLowerCase()
 }
-async function ghRequest(ctx,path,body=null,missing=false){
+async function ghRequest(ctx,path,body=null,missing=false,method=body?'PUT':'GET'){
  if(!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000)
  try{
-  const options={method:body?'PUT':'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
+  const options={method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
   if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
   const response=await fetch('https://api.github.com'+path,options)
   if(missing&&response.status===404)return null
   if(!response.ok){
-   const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
+   const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限，发布主页时还需检查 Pages 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
    throw Error(messages[response.status]||'GitHub 暂时不可用（'+response.status+'）。请稍后重试。')
   }
-  return await response.json()
+  return response.status===204?null:await response.json()
  }catch(err){
   if(err.name==='AbortError'||err instanceof TypeError)throw Error('无法连接 GitHub 或请求超时。本机数据仍在，请联网后重新同步。')
   throw err
@@ -2201,7 +2266,7 @@ function ghLock(remove=false){
  if(ghRunning)return
  if(remove&&!confirm('断开此浏览器与 GitHub 的连接？仅清除连接设置和本机保存的加密令牌，仓库文件和已有档案都会保留。'))return
  clearTimeout(ghTimer)
- ghPlan=null;ghSession=null;ghNotice=''
+ pageLock();ghPlan=null;ghSession=null;ghNotice=''
  if(remove){localStorage.removeItem(ghSlot);ghLink=null}
  ghRefresh()
  if(tab===6)render()
@@ -2248,7 +2313,7 @@ async function ghApply(plan,action){
  if(action==='pull'||action==='merge'){
   if(hosted&&vaultBytes(JSON.stringify(data)).length>16000000)throw Error('此档案超过私人站点的同步上限，请使用通用版。')
   if(plan.background&&($('#edit').open||document.activeElement?.matches('input,textarea,select')||document.hidden))throw Error('仓库有新记录。请保存编辑后同步。')
-  db=data
+  pageReset();db=data
   save();clearTimeout(timer)
   await flush()
   if(!ghIdle())throw Error('取回的档案尚未保存，请导出当前备份后检查存储或其他窗口。')
@@ -2320,7 +2385,7 @@ function ghAccept(action){
  return ghTask(false,()=>ghApply(plan,action))
 }
 function ghEmpty(data){
- return !isPersonal&&!data.profile&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
+ return !isPersonal&&!data.publication&&!data.profile&&!data.projects.length&&!data.papers.length&&!data.events.length&&!Object.keys(data.days).length&&!Object.keys(data.reviews).length&&!data.todos?.length&&!data.closed?.length&&!data.wake&&!data.bed&&data.daily===undefined
 }
 
 function ghLabel(){
@@ -2471,12 +2536,12 @@ function initSurface(){
  if(surface)showPortal=true
 }
 function clearSurface(){
- surface='';printSelection=null
+ surface='';printSelection=null;pagePreview=null
  if(typeof location!=='undefined'&&location.hash)history.replaceState(null,'',location.pathname+location.search)
 }
 function openSurface(name){
  if(ghRunning)return announce('请等待同步完成')
- drawer(false);surface=name;printSelection=null;showPortal=true
+ drawer(false);surface=name;printSelection=null;pagePreview=null;showPortal=true
  if(typeof location!=='undefined'&&location.hash!=='#'+name)history.pushState(null,'','#'+name)
  render();window.scrollTo(0,0)
 }
@@ -2486,7 +2551,7 @@ function leaveSurface(){
 }
 window.addEventListener('hashchange',()=>{
  if(!ready)return
- if($('#edit').open)return
+ if(pageBusy||$('#edit').open)return
  const next=routeSurface()
  if(next&&next!==surface)openSurface(next)
  else if(!next&&surface&&location.hash===''){
@@ -2505,7 +2570,7 @@ function pfData(data,sample=false,selection=null){
  for(const [i,p] of (data.projects||seeds).entries()){
   if(selection&&!selection.projects.has(i))continue
   index.set(i,cards.length)
-  cards.push({name:p.name,cover:mediaName(p,i),goal:!selection||selection.goals?p.goal:'',count:0})
+  cards.push({name:p.name,cover:mediaName(p,i),goal:!selection||(selection.goals instanceof Set?selection.goals.has(i):selection.goals)?p.goal:'',count:0})
  }
  const list=(data.papers||[]).filter(p=>!p.draft&&(!selection||selection.stories.has(p.id)))
  list.sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated)
@@ -2513,20 +2578,21 @@ function pfData(data,sample=false,selection=null){
   if(row.pid>=0&&!index.has(row.pid))continue
   const group=index.get(row.pid)??-1
   if(group>=0)cards[group].count++
-  entries.push({group,name:row.name,body:row.body,date:row.date,link:(!selection||selection.links)&&safeURL(row.link)?row.link:''})
+  entries.push({group,name:row.name,body:row.body,date:row.date,link:(!selection||(selection.links instanceof Set?selection.links.has(row.id):selection.links))&&safeURL(row.link)?row.link:''})
  }
- return {cards,entries,...homeProfile(data,sample)}
+ return {cards,entries,...(selection?.profile===false?{title:'我的作品集',bio:''}:homeProfile(data,sample))}
 }
 function pfNav(sample,file){
  const logo='<span class="pfLogo"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="#16584F" d="M5 11c0-2.5 2-4.5 4.5-4.5h28A4.5 4.5 0 0 1 42 11v25.5L23 42 5 36Z"/><path fill="#F4B241" d="M9 6.5 29 2a3 3 0 0 1 3.6 3v30L9 39Z"/><path fill="#FBF5DF" d="m22 15 17-4 4 1.6v25L24 44 6 36V10Z"/><path fill="#DF5129" d="M2.5 11a3 3 0 0 1 4-2.85L21 13.5c1 .4 1.5 1.3 1.5 2.4V45L5 38.6a3.7 3.7 0 0 1-2.5-3.5Z"/><path fill="#F46B34" d="m25.5 16 16-5.9a3 3 0 0 1 4 2.8v22.2c0 1.6-1 3-2.5 3.5L25.5 45Z"/><path d="m30 31 4-6 3 2 5-8" stroke="#FFF7E8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>LifeFolio</span>'
  if(file)return logo+'<small>个人作品集</small>'
+ if(pagePreview&&!sample)return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools"><button class="pfBtn pfLight" onclick="pageCancel()">退出公开预览</button></div>`
  const back='<button class="pfBtn pfDark" onclick="leaveSurface()">返回档案 '+icon('next',14)+'</button>'
  if(sample)return `<button onclick="${isPersonal?'leaveSurface()':'goPortal()'}">${logo}</button><div class="pfTools"><button class="pfBtn pfLight" onclick="${isPersonal?'leaveSurface()':'goPortal()'}">${isPersonal?'我的档案':'产品首页'}</button>${isPersonal?'':`<button class="pfBtn pfDark" onclick="begin()">${hasWorkspace?'我的档案':'开始使用'} ${icon('diagonal',15)}</button>`}</div>`
- return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools">${printSelection?'<button class="pfBtn pfLight" onclick="choosePieces()">重新选择</button><button class="pfBtn pfAccent" onclick="downloadPortfolio()">下载 HTML</button>':`<button class="pfBtn pfLight" onclick="editProfile()">${icon('pen',16)}编辑主页</button><button class="pfBtn pfAccent" onclick="choosePieces()">${icon('backup',16)}导出展示页</button>`}${back}</div>`
+ return `<button onclick="leaveSurface()">${logo}</button><div class="pfTools">${printSelection?'<button class="pfBtn pfLight" onclick="choosePieces()">重新选择</button><button class="pfBtn pfAccent" onclick="downloadPortfolio()">下载 HTML</button>':`<button class="pfBtn pfLight" onclick="editProfile()">${icon('pen',16)}编辑主页</button><button class="pfBtn pfAccent" onclick="choosePieces()">${icon('backup',16)}导出展示页</button>${pageButton()}`}${back}</div>`
 }
 function renderPortfolio(view,sample=false,file=false){
  const {cards,entries,title,bio}=view
- const eyebrow=file?'个人作品集':sample||demo?'示例作品集':printSelection?'导出预览 · 仅含所选内容':'我的展示主页 · 私密预览'
+ const eyebrow=file?'个人作品集':sample||demo?'示例作品集':pagePreview?'发布预览 · 仅含所选内容':printSelection?'导出预览 · 仅含所选内容':'我的展示主页 · 私密预览'
  const rules=cards.map((card,i)=>{
   const match=`.pfContent:has(#pf-${i}:checked)`
   return match+' .pfStory:not(.group'+i+'){display:none}'+(card.count?'':match+' .pfBlank{display:block}')
@@ -2534,6 +2600,7 @@ function renderPortfolio(view,sample=false,file=false){
  return `<div class="pf">
  <header><div class="pfWidth pfBar">${pfNav(sample,file)}</div></header>
  <${file?'main':'div'} class="pfWidth pfBody">
+ ${!file&&!sample?pageToolbar():''}
  <section class="pfHero"><div><div class="pfKicker">${sunMark()}${eyebrow}</div>
  <h1>${e(title)}</h1><p>${e(bio)}</p>
  <div class="pfNumbers"><span>${icon('folder',17)} ${cards.length} 个项目</span><i></i><span>${icon('file',17)} ${entries.length} 篇总结</span>${entries.length?`<i></i><span>${icon('calendar',16)} ${entries.at(-1).date.slice(0,7).replace('-','.')} 起</span>`:''}</div>
@@ -2553,7 +2620,7 @@ function renderPortfolio(view,sample=false,file=false){
  </summary><div class="pfText">${e(p.body)}${p.link?`<a rel="noopener noreferrer" target="_blank" href="${e(p.link)}">查看作品 ${icon('diagonal',15)}</a>`:''}</div></details>`).join('')}
  <p class="pfBlank">${file?'这组项目暂未收录文章。':'这里会展示已归档的阶段总结。'}</p></section>
  </div>
- </${file?'main':'div'}><footer class="pfWidth"><span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="#16584F" d="M5 11c0-2.5 2-4.5 4.5-4.5h28A4.5 4.5 0 0 1 42 11v25.5L23 42 5 36Z"/><path fill="#F4B241" d="M9 6.5 29 2a3 3 0 0 1 3.6 3v30L9 39Z"/><path fill="#FBF5DF" d="m22 15 17-4 4 1.6v25L24 44 6 36V10Z"/><path fill="#DF5129" d="M2.5 11a3 3 0 0 1 4-2.85L21 13.5c1 .4 1.5 1.3 1.5 2.4V45L5 38.6a3.7 3.7 0 0 1-2.5-3.5Z"/><path fill="#F46B34" d="m25.5 16 16-5.9a3 3 0 0 1 4 2.8v22.2c0 1.6-1 3-2.5 3.5L25.5 45Z"/><path d="m30 31 4-6 3 2 5-8" stroke="#FFF7E8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg> LifeFolio</span>${file?'':sample?'<button onclick="goPortal()">了解 LifeFolio</button>':printSelection?'<button onclick="printSelection=null;render();window.scrollTo(0,0)">退出导出预览</button>':'<button onclick="openSurface(\'showcase\')">查看示例主页</button>'}</footer>
+ </${file?'main':'div'}><footer class="pfWidth"><span><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="#16584F" d="M5 11c0-2.5 2-4.5 4.5-4.5h28A4.5 4.5 0 0 1 42 11v25.5L23 42 5 36Z"/><path fill="#F4B241" d="M9 6.5 29 2a3 3 0 0 1 3.6 3v30L9 39Z"/><path fill="#FBF5DF" d="m22 15 17-4 4 1.6v25L24 44 6 36V10Z"/><path fill="#DF5129" d="M2.5 11a3 3 0 0 1 4-2.85L21 13.5c1 .4 1.5 1.3 1.5 2.4V45L5 38.6a3.7 3.7 0 0 1-2.5-3.5Z"/><path fill="#F46B34" d="m25.5 16 16-5.9a3 3 0 0 1 4 2.8v22.2c0 1.6-1 3-2.5 3.5L25.5 45Z"/><path d="m30 31 4-6 3 2 5-8" stroke="#FFF7E8" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg> LifeFolio</span>${file?'':sample?'<button onclick="goPortal()">了解 LifeFolio</button>':pagePreview?'<button onclick="pageCancel()">退出公开预览</button>':printSelection?'<button onclick="printSelection=null;render();window.scrollTo(0,0)">退出导出预览</button>':'<button onclick="openSurface(\'showcase\')">查看示例主页</button>'}</footer>
  </div>`
 }
 function portfolio(){
@@ -2571,7 +2638,7 @@ function editProfile(){
  })
 }
 function choosePieces(){
- if(surface!=='portfolio')return
+ if(surface!=='portfolio'||pagePreview)return
  const rows=posted(),old=printSelection
  const blocks=projects().map((v,i)=>({name:v.name,id:i,rows:[]}));blocks.push({name:'独立随笔',id:-1,rows:[]})
  for(const p of rows)(p.pid<0?blocks.at(-1):blocks[p.pid]).rows.push(p)
@@ -2601,13 +2668,428 @@ function choosePieces(){
  }
 }
 function downloadPortfolio(){
- if(surface!=='portfolio'||!printSelection)return
- const view=pfData(db,false,printSelection)
+ if(surface!=='portfolio'||!printSelection||pagePreview)return
+ download('LifeFolio-portfolio.html',portfolioFile(pfData(db,false,printSelection)),'text/html')
+}
+function portfolioFile(view){
  const style=".pf{background:#fcfbf7;color:#202d28;min-height:100vh;font:400 16px/1.6 -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft Yahei\",\"Noto Sans CJK SC\",sans-serif;overflow-wrap:anywhere;color-scheme:light;--rule:#e5e4db;--muted:#686f68;--sub:#525e57}\n.pf *{box-sizing:border-box}.pf h1,.pf h2,.pf p,.pf button,.pf input{margin:0}\n.pf button,.pf label,.pf a,.pf summary{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;text-decoration:none}\n.pf button{padding:0}.pf .icon{vertical-align:middle;flex:none;color:inherit}\n.pf header{border-bottom:1px solid var(--rule)}\n.pfWidth{max-width:1100px;width:87%;margin:0 auto}\n.pfBar,.pfTools,.pfLogo,.pf .pfBtn,.pfKicker,.pfNumbers,.pfNumbers span,.pfTitle,.pf label.pfAll,.pfCardTop,.pf footer,.pf footer span,.pfText a{display:flex;align-items:center;gap:9px}\n.pfBar,.pfTitle,.pfCardTop,.pf footer{justify-content:space-between}\n.pfBar{min-height:78px}\n.pf small{font-size:14px;color:#68736a;display:block}\n.pfLogo{font-size:24px;font-weight:740;letter-spacing:-1px}.pfLogo svg{width:35px;height:35px}\n.pf .pfBtn{border-radius:9px;font-size:14px;white-space:nowrap;font-weight:550;gap:7px;padding:8px 14px;border:1px solid transparent}\n.pf .pfBtn:hover{filter:brightness(.94)}\n.pf .pfLight{background:white;border-color:#dedfd7}\n.pf .pfDark{background:#1a332e;color:white}\n.pf .pfAccent{background:#d85022;color:white}\n.pfHero{display:grid;grid-template-columns:56% 41%;align-items:center;gap:3%;padding:36px 0 44px;border-bottom:1px solid var(--rule)}\n.pfHero .journey{width:100%;display:block}\n.pfKicker{color:#bc4a22;letter-spacing:.06em;font-size:14px;font-weight:600}\n.pfHero h1{display:block;line-height:1.3;font-weight:750;font-size:clamp(32px,4vw,57px);font-family:\"Songti SC\",\"Noto Serif CJK SC\",SimSun,serif;letter-spacing:-.045em;margin:18px 0}\n.pfHero p{font-size:17px;line-height:1.9;color:#536159;max-width:30em;white-space:pre-wrap}\n.pfNumbers{margin-top:23px;gap:16px;color:#68736a;font-size:14px;flex-wrap:wrap}\n.pfNumbers span{gap:7px}.pfNumbers i{width:3px;height:3px;background:#b7b7a9;border-radius:50%}\n.pfTitle{margin:33px 0 19px;min-height:36px}\n.pfTitle h2{font-size:24px;font-weight:670;letter-spacing:-.03em;line-height:1.4}\n.pf label.pfAll{position:relative;flex-direction:row;font-size:14px;color:#5f6e65;gap:8px}\n.pf label:has(input:focus-visible){outline:3px solid #7bafb5;outline-offset:3px}\n.pf label input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}\n.pfGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}\n.pfGrid .pfCard{display:flex;flex-direction:column;align-items:flex-start;min-width:0;color:#22312b;position:relative;padding:21px 23px;border:1px solid #dedfd4;background:#fffffd;border-radius:16px;gap:6px;transition:box-shadow .2s,transform .2s}\n.pfCardTop{width:100%;margin-bottom:11px}\n.pf .pic{display:block;width:48px;height:48px;flex:none}.pf .pic svg{display:block;width:100%;height:100%}\n.pfCardTop small{font-size:13px}\n.pfCard b{font-weight:650;font-size:18px}\n.pfGoal{font-size:14px;color:#576059;line-height:1.7}\n.pfGrid .pfCard:hover{transform:translateY(-2px);box-shadow:0 7px 24px #283b2c0c}\n.pfGrid .pfCard:has(input:checked){box-shadow:inset 0 0 0 1px #df652e;border-color:#df652e;background:#fff9ef}\n.pf label.pfAll:has(input:checked),.pf label.pfAll:hover{color:#c35122}\n.pfLater{margin-top:43px;margin-bottom:6px}\n.pfStory{position:relative}\n.pfStory summary{display:grid;align-items:center;grid-template-columns:102px 20px 1fr 24px;gap:15px;padding:20px 0;list-style:none}\n.pfStory summary::-webkit-details-marker{display:none}\n.pfStory time{font-size:14px;font-variant-numeric:tabular-nums;color:#727c74}\n.pfBy{display:grid;min-width:0;gap:3px}.pfBy small{font-size:13px;color:#627168}\n.pfBy b{font-size:18px;font-weight:590;line-height:1.55}\n.pfStory .icon{color:#64746f}\n.pfStory[open] summary .icon{transform:rotate(180deg)}\n.pfStory[open] .pfBy b,.pfStory summary:hover b{color:#bb471c}\n.pfStory:before{content:\"\";position:absolute;top:0;bottom:0;left:126px;border-left:1px solid #dfdfd6;pointer-events:none}\n.pfTrack{width:11px;height:11px;display:block;z-index:1;position:relative;left:4px;border-radius:50%;background:#e46737;box-shadow:0 0 0 4px #fcfbf7}\n.pfStory:nth-child(3n+2) .pfTrack{background:#429f88}\n.pfStory:nth-child(3n+3) .pfTrack{background:#9a81cf}\n.pfText{padding:0 20px 26px 152px;max-width:950px;white-space:pre-wrap;line-height:1.98;color:#344940}\n.pfText a{margin-top:14px;color:#bc461e;font-size:14px}\n.pfFlow .pfBlank{margin-top:20px;color:#737d74;font-size:15px}\n.pfFlow:has(details) .pfBlank{display:none}\n.pf footer{border-top:1px solid var(--rule);padding:22px 0 30px;margin-top:56px;font-size:14px;color:#657068}\n.pf footer span{color:#293b32;font-size:17px;letter-spacing:-.5px;font-weight:670}.pf footer svg{width:24px;height:24px}\n@media(min-width:1020px){.pfGrid.pfCount4{grid-template-columns:repeat(4,minmax(0,1fr))}}\n@media(min-width:721px) and (max-width:1019px){.pfGrid.pfCount4{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:900px){\n .pfWidth{width:91%}.pfBar{min-height:70px}\n .pfHero p{font-size:15px}.pfHero{padding:30px 0}\n .pfNumbers{gap:10px;font-size:13px}\n .pfGrid{gap:12px}.pfGrid .pfCard{padding:17px}.pfCard b{font-size:16px}\n .pfCardTop{margin-bottom:7px}\n}\n@media(max-width:720px){\n .pfWidth{width:89%}.pf .pfBtn{font-size:13px;padding:7px 10px;gap:5px}\n .pfLogo{font-size:20px;gap:6px}.pfLogo svg{width:27px;height:27px}\n .pfBar{padding:14px 0;gap:12px;flex-wrap:wrap;min-height:62px}\n .pfHero{display:flex;flex-direction:column;text-align:center;align-items:center;gap:15px;padding:30px 0 19px}\n .pfHero h1{margin:12px 0}.pfHero p{font-size:15px}\n .pfKicker,.pfNumbers{justify-content:center}.pfKicker{font-size:13px}.pfNumbers{font-size:12px;margin-top:15px;gap:9px}\n .pfHero .journey{width:80%;max-width:305px}\n .pfGrid{grid-template-columns:1fr;gap:10px}.pfGrid .pfCard{display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:3px 12px;padding:14px}\n .pfCardTop{display:contents}.pfCardTop .pic{grid-area:1/1/3/2;width:44px;height:44px}.pfCardTop small{grid-area:1/3;font-size:12px}\n .pfCard b{grid-area:1/2}.pfGoal{grid-area:2/2/3/4;font-size:13px}\n .pfTitle{margin:22px 0 12px}.pfTitle h2{font-size:21px}.pfTitle small{font-size:12px}\n .pfStory summary{grid-template-columns:16px 1fr 18px;gap:3px 10px;padding:15px 0}\n .pfStory:before{left:6px}.pfTrack{grid-area:1/1;left:2px;width:9px;height:9px}\n .pfStory time{grid-area:1/2;font-size:12px}\n .pfBy{grid-area:2/2;gap:2px}.pfBy b{font-size:16px}.pfBy small{font-size:12px}\n .pfStory summary>.icon{grid-area:2/3}\n .pfText{font-size:15px;padding:0 5px 15px 26px}\n .pfTools{gap:6px}.pfTools:has(>:nth-child(3)){width:100%;justify-content:space-between}\n .pf footer{margin-top:32px}\n}\n@media(max-width:395px){.pf .pfBtn{font-size:12px;padding:7px 8px}.pfTools svg{display:none}.pfTools{gap:5px}.pfNumbers svg{display:none}.pfHero h1{font-size:28px}.pfLogo{font-size:18px}}\n@media print{.pf .pfTools,.pf footer button{display:none}.pfCard,.pfStory{break-inside:avoid}}\n"
- const page=`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
  <title>${e(view.title)} · LifeFolio</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzE2NTg0RiIgZD0iTTUgMTFjMC0yLjUgMi00LjUgNC41LTQuNWgyOEE0LjUgNC41IDAgMCAxIDQyIDExdjI1LjVMMjMgNDIgNSAzNloiLz48cGF0aCBmaWxsPSIjRjRCMjQxIiBkPSJNOSA2LjUgMjkgMmEzIDMgMCAwIDEgMy42IDN2MzBMOSAzOVoiLz48cGF0aCBmaWxsPSIjRkJGNURGIiBkPSJtMjIgMTUgMTctNCA0IDEuNnYyNUwyNCA0NCA2IDM2VjEwWiIvPjxwYXRoIGZpbGw9IiNERjUxMjkiIGQ9Ik0yLjUgMTFhMyAzIDAgMCAxIDQtMi44NUwyMSAxMy41YzEgLjQgMS41IDEuMyAxLjUgMi40VjQ1TDUgMzguNmEzLjcgMy43IDAgMCAxLTIuNS0zLjVaIi8+PHBhdGggZmlsbD0iI0Y0NkIzNCIgZD0ibTI1LjUgMTYgMTYtNS45YTMgMyAwIDAgMSA0IDIuOHYyMi4yYzAgMS42LTEgMy0yLjUgMy41TDI1LjUgNDVaIi8+PHBhdGggZD0ibTMwIDMxIDQtNiAzIDIgNS04IiBzdHJva2U9IiNGRkY3RTgiIHN0cm9rZS13aWR0aD0iMi43IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4="><style>body{margin:0}${style}</style></head><body>${renderPortfolio(view,false,true)}</body></html>`
- download('LifeFolio-portfolio.html',page,'text/html')
+}
+
+// GitHub Pages has its own public target and a separate, tab-only credential.
+const pageMarker='<!-- Generated by LifeFolio Pages v1 -->'
+const pageGone='<!doctype html>\n'+pageMarker+'\n<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>展示已暂停</title></head><body><main><h1>展示已暂停</h1></main></body></html>'
+const pageApi=ctx=>'/repos/'+ghName(ctx.repo)
+const pageUrl=repo=>{
+ const [owner,slug]=repo.split('/')
+ return 'https://'+owner.toLowerCase()+'.github.io/'+slug+'/'
+}
+function pageRepo(value){
+ const repo=ghName(value)
+ const [owner,slug]=repo.split('/')
+ if(repo===ghLink?.repo||repo==='foxerw/lifefolio'||slug===owner+'.github.io'||slug.endsWith('.git'))throw Error('请使用单独的公开项目仓库，不能使用私有数据仓库、源码仓库或账号主页仓库。')
+ return repo
+}
+function pageConfig(site,ctx){
+ if(!site||site.build_type!=='legacy'||site.source?.branch!==ctx.branch||site.source?.path!=='/'||site.public===false||site.cname)throw Error('现有 Pages 配置不兼容。请使用独立仓库、默认分支根目录和 GitHub 默认域名。不会调整已有站点。')
+ if(site.html_url&&site.html_url.replace(/\/$/,'').toLowerCase()!==pageUrl(ctx.repo).slice(0,-1).toLowerCase())throw Error('Pages 地址与目标仓库不一致，已停止发布。')
+}
+async function pageInspect(ctx){
+ const target=pageRepo(ctx.repo)
+ if(ghSession&&ctx.token===ghSession.token)throw Error('请为公开仓库单独创建发布令牌。')
+ const user=await ghRequest(ctx,'/user')
+ const repo=await ghRequest(ctx,pageApi(ctx))
+ if(repo.private!==false||repo.visibility!=='public'||repo.archived||repo.fork||repo.disabled)throw Error('只支持个人账号下独立、可写的 Public 仓库。私有仓库会保持私有。')
+ if(!Number.isSafeInteger(repo.id)||repo.owner?.type!=='User'||!Number.isSafeInteger(user.id)||user.id!==repo.owner.id||repo.full_name?.toLowerCase()!==target||!repo.default_branch||repo.permissions?.push===false)throw Error('请选择当前账号自己的可写仓库，并用 README 初始化。')
+ if(repo.id===ghLink?.id||ctx.id&&repo.id!==ctx.id||ctx.branch&&ctx.branch!==repo.default_branch)throw Error('仓库身份或默认分支有变化，请先核对发布设置。')
+ ctx.repo=repo.full_name;ctx.id=repo.id;ctx.branch=repo.default_branch
+ const api=pageApi(ctx),ref='?ref='+encodeURIComponent(ctx.branch)
+ const files=await ghRequest(ctx,api+'/contents'+ref)
+ // Do not activate a site that could expose unrelated root files.
+ if(!Array.isArray(files)||files.length>12||files.some(f=>f.type!=='file'||f.submodule_git_url||f.path!=='index.html'&&!/^(README(\.md|\.txt)?|LICENSE(\.md|\.txt)?|\.gitignore|\.nojekyll)$/i.test(f.path)))throw Error('目标仓库有其他文件。请新建专用公开仓库，只用 README 初始化。')
+ const index=files.find(f=>f.path==='index.html')
+ let html=''
+ if(index){
+  if(!ghSha(index.sha)||index.size>20*1024*1024)throw Error('已有首页无法核对，已停止。')
+  const entry=await ghRequest(ctx,api+'/contents/index.html'+ref)
+  if(entry.sha!==index.sha||entry.type!=='file'||entry.path!=='index.html'||entry.submodule_git_url)throw Error('远程文件已变化，未覆盖首页。')
+  const content=entry.encoding==='base64'&&entry.content?entry.content:await ghBlob(ctx,index.sha)
+  html=vaultText(vaultDecode(content))
+  if(!html.startsWith('<!doctype html>\n'+pageMarker+'\n'))throw Error('目标已有其他首页，LifeFolio 不会覆盖它。请选择专用仓库。')
+ }
+ const site=await ghRequest(ctx,api+'/pages',null,true)
+ if(site)pageConfig(site,ctx)
+ else if(repo.has_pages)throw Error('无法读取已启用的 Pages。请核对令牌的 Pages 读取权限。')
+ return {sha:index?.sha||'',html,enabled:!!site}
+}
+function pagePinned(ctx,remote){
+ const previous=db.publication
+ if(previous&&(previous.id!==ctx.id||previous.branch!==ctx.branch||previous.repo.toLowerCase()!==ctx.repo.toLowerCase()||previous.sha!==remote.sha)){
+  throw Error('公开仓库或首页版本已变化。请先同步私人档案以获取最新发布记录。确认需要重新绑定时，可以在发布管理中断开后重新连接。')
+ }
+}
+async function pageCommit(ctx,expected,html,withdraw,guard){
+ const api=pageApi(ctx)
+ const verify=async()=>{
+  const remote=await pageInspect(ctx)
+  pagePinned(ctx,remote)
+  if(remote.sha!==expected.sha||expected.enabled&&!remote.enabled)throw Error('预览后远程版本或配置发生变化。请重新检查仓库。')
+  return remote
+ }
+ let remote=await verify()
+ await guard()
+ if(!remote.enabled){
+  if(!ctx.enable||withdraw||db.publication)throw Error('请先在 GitHub 仓库的 Settings → Pages 中启用默认分支的根目录。')
+  try{
+   const site=await ghRequest(ctx,api+'/pages',{build_type:'legacy',source:{branch:ctx.branch,path:'/'}},false,'POST')
+   if(site?.source)pageConfig(site,ctx)
+  }catch{
+   throw Error('未能确认 Pages 已开启。请在 GitHub 的 Settings → Pages 手动开启后重试。尚未写入展示内容。')
+  }
+  remote=await verify()
+  if(!remote.enabled)throw Error('GitHub 仍在配置 Pages，请稍后重新检查。尚未写入展示内容。')
+  await guard()
+ }
+ if(remote.html===html)return {sha:remote.sha,commit:db.publication?.commit||'',unchanged:true}
+ const bytes=vaultBytes(html)
+ if(bytes.length>20*1024*1024)throw Error('公开页面超过 20 MiB，请减少选中的文章。')
+ const result=await ghRequest(ctx,api+'/contents/index.html',{
+  branch:ctx.branch,message:withdraw?'Pause LifeFolio portfolio':'Publish selected LifeFolio portfolio',
+  content:vaultBase64(bytes),...(remote.sha?{sha:remote.sha}:{})
+ })
+ if(!ghSha(result.content?.sha)||!ghSha(result.commit?.sha))throw Error('未能确认提交结果，请到公开仓库核对 index.html。')
+ return {sha:result.content.sha,commit:result.commit.sha,unchanged:false}
+}
+async function pageBuild(ctx,record){
+ if(!record||ctx.id!==record.id)throw Error('请先核对发布仓库。')
+ const api=pageApi(ctx)
+ const site=await ghRequest(ctx,api+'/pages')
+ pageConfig(site,ctx)
+ const latest=await ghRequest(ctx,api+'/pages/builds/latest',null,true)
+ if(!record.commit||latest?.commit!==record.commit)return 'waiting'
+ if(latest.status==='errored'||latest.status==='failed')return 'failed'
+ return latest.status==='built'?'built':'waiting'
+}
+
+// Only explicit button clicks can call the public writer. Never run it from save(), ghSchedule() or restore().
+let pageSession=null,pagePreview=null,pageBusy=false,pageStatus=null,pagePollTimer
+function validatePublication(data){
+ const bad=()=>{throw Error('发布记录无效')}
+ const ids=new Set()
+ for(const p of data.projects||[]){
+  if(p.folioId===undefined)continue
+  if(typeof p.folioId!=='string'||!/^[a-f0-9]{32}$/.test(p.folioId)||ids.has(p.folioId))bad()
+  ids.add(p.folioId)
+ }
+ const rec=data.publication
+ if(rec===undefined)return
+ if(!rec||!Number.isSafeInteger(rec.id)||typeof rec.repo!=='string'||ghName(rec.repo)!==rec.repo.toLowerCase()||typeof rec.branch!=='string'||!ghSha(rec.sha)||rec.commit!==''&&!ghSha(rec.commit)||typeof rec.paused!=='boolean'||!Number.isFinite(rec.at))bad()
+ const scope=rec.scope
+ if(!scope||typeof scope.profile!=='boolean')bad()
+ for(const k of ['projects','stories','goals','links']){
+  if(!Array.isArray(scope[k])||scope[k].some(t=>typeof t!=='string'||!/^[-a-zA-Z0-9]{6,64}$/.test(t)))bad()
+ }
+}
+function pageAllowed(){
+ return ready&&showPortal&&surface==='portfolio'&&!demo&&!ghRunning
+}
+function pageReset(){
+ pageSession=null;pagePreview=null;pageStatus=null
+ clearTimeout(pagePollTimer)
+}
+function pageLock(){
+ pageSession=null
+ clearTimeout(pagePollTimer)
+}
+function pageRestoreScope(){
+ const scope=db.publication?.scope
+ const picked={projects:new Set(),stories:new Set(),goals:new Set(),links:new Set(),profile:!!scope?.profile}
+ if(!scope)return picked
+ const projectIds=new Set(scope.projects),goals=new Set(scope.goals)
+ projects().forEach((project,i)=>{
+  if(!project.folioId||!projectIds.has(project.folioId))return
+  picked.projects.add(i)
+  if(goals.has(project.folioId))picked.goals.add(i)
+ })
+ const ids=new Set(scope.stories),links=new Set(scope.links)
+ for(const article of posted()){
+  if(!ids.has(article.id)||article.pid>=0&&!picked.projects.has(article.pid))continue
+  picked.stories.add(article.id)
+  if(links.has(article.id)&&safeURL(article.link))picked.links.add(article.id)
+ }
+ return picked
+}
+function pageScope(picked){
+ const list=projects().map(p=>({...p}))
+ const scope={profile:picked.profile,projects:[],stories:[],goals:[],links:[]}
+ for(const i of picked.projects){
+  const project=list[i]
+  if(!project)throw Error('所选项目已变化，请重新选择。')
+  project.folioId||=Array.from(vaultRandom(16),x=>x.toString(16).padStart(2,'0')).join('')
+  scope.projects.push(project.folioId)
+  if(picked.goals.has(i))scope.goals.push(project.folioId)
+ }
+ for(const row of posted()){
+  if(!picked.stories.has(row.id))continue
+  if(row.pid>=0&&!picked.projects.has(row.pid))throw Error('所选文章已移动，请重新预览。')
+  scope.stories.push(row.id)
+  if(picked.links.has(row.id)&&safeURL(row.link))scope.links.push(row.id)
+ }
+ if(scope.stories.length!==picked.stories.size)throw Error('所选文章已经变化，请重新预览。')
+ return {list,scope}
+}
+function pageHTML(picked){
+ const view=pfData(db,false,picked)
+ if(!view.entries.length&&!view.cards.length)throw Error('请至少选择一个项目或一篇已归档的文章。')
+ return portfolioFile(view).replace('<!doctype html>','<!doctype html>\n'+pageMarker+'\n')
+}
+function pagePreviewStart(picked){
+ if(!pageAllowed()||pageBusy)return
+ const html=pageHTML(picked)
+ printSelection=picked
+ pagePreview={picked,html,generation:ghChange}
+ render();window.scrollTo(0,0)
+}
+function pageCancel(){
+ if(pageBusy)return
+ printSelection=null;pagePreview=null
+ render();window.scrollTo(0,0)
+}
+async function pageGuard(plan){
+ const ensure=()=>{
+  if(!pageAllowed()||ghChange!==plan.generation||dirty||busy||blocked||db.publication!==plan.previous)throw Error('本机档案有新变化。请等待保存完成并重新预览。')
+ }
+ ensure();await checkCurrentVersion();ensure()
+ if(!plan.withdraw&&(plan.preview!==pagePreview||pageHTML(plan.preview.picked)!==plan.html))throw Error('已预览的内容发生了变化，请重新选择。')
+}
+async function pageTask(task){
+ if(!pageAllowed()||pageBusy)return
+ pageBusy=true
+ clearTimeout(pagePollTimer)
+ try{await task()}catch(err){
+  pageLock()
+  if(pageAllowed())render()
+  const reason=err.name==='Error'?err.message:'无法确认 GitHub 的返回结果，请检查仓库状态。'
+  pageFailure(reason)
+ }finally{pageBusy=false}
+}
+async function pageConnect(repo,token,enable){
+ return pageTask(async()=>{
+  const previous=db.publication
+  const ctx={repo:pageRepo(repo),token:token.trim(),id:previous?.id,branch:previous?.branch,enable:!!enable}
+  if(!ghToken(ctx.token))throw Error('请使用公开仓库专用的细粒度令牌。')
+  pageWait('正在只读检查仓库与 Pages 配置…')
+  const remote=await pageInspect(ctx)
+  pagePinned(ctx,remote)
+  if(!remote.enabled&&(!ctx.enable||previous))throw Error('Pages 尚未开启。请在 GitHub 仓库的 Settings → Pages 选择默认分支和根目录，或在首次连接时允许应用开启。')
+  if(!pageAllowed())throw Error('请回到自己的展示主页重试。')
+  pageSession={ctx,expected:{sha:remote.sha,enabled:remote.enabled}}
+  dismiss();render();window.scrollTo(0,0)
+  announce('已核对公开仓库，尚未提交任何内容。')
+  if(previous)pageCheck(false)
+ })
+}
+async function pagePublish(withdraw=false){
+ if(!pageAllowed()||pageBusy||!pageSession||!withdraw&&!pagePreview)return
+ if(withdraw&&(!db.publication||db.publication.paused))return
+ const {ctx,expected}=pageSession
+ const plan={generation:withdraw?ghChange:pagePreview.generation,previous:db.publication,preview:pagePreview,withdraw,html:withdraw?pageGone:pagePreview.html}
+ return pageTask(async()=>{
+  pageWait(withdraw?'正在提交暂停展示的页面…':'正在核对版本并提交本次预览…')
+  const guard=()=>pageGuard(plan)
+  await guard()
+  const picked=withdraw?null:pageScope(plan.preview.picked)
+  const result=await pageCommit(ctx,expected,plan.html,withdraw,guard)
+  try{await guard()}catch{throw Error('GitHub 已接受页面，但本机档案有变化。请核对公开仓库后再重新绑定。')}
+  if(!withdraw)db.projects=picked.list
+  const record={id:ctx.id,repo:ctx.repo,branch:ctx.branch,sha:result.sha,commit:result.commit,paused:withdraw,at:Date.now(),scope:withdraw?{profile:false,projects:[],stories:[],goals:[],links:[]}:picked.scope}
+  pageSession.expected={sha:record.sha,enabled:true}
+  db.publication=record;pagePreview=null;printSelection=null
+  pageStatus={sha:record.sha,state:'waiting'}
+  save();clearTimeout(timer);await flush()
+  if(blocked||dirty||busy)throw Error('公开仓库已收到提交，但发布记录未能在本机保存。请先导出备份，再检查本地存储。')
+  dismiss();render();window.scrollTo(0,0)
+  announce(result.unchanged?'公开内容一致，无需重复提交。':'已提交，等待 GitHub Pages 构建。')
+  pageCheck(false,0)
+ })
+}
+async function pageCheck(manual=true,attempt=0){
+ const session=pageSession,record=db.publication
+ if(!session||!record||!pageAllowed())return
+ clearTimeout(pagePollTimer)
+ let state
+ try{state=await pageBuild(session.ctx,record)}catch{state='unknown'}
+ if(pageSession!==session||db.publication!==record||!pageAllowed()||pagePreview)return
+ pageStatus={sha:record.sha,state}
+ const panel=$('#publishedState')
+ if(panel)panel.innerHTML=pageShelf()
+ if(manual)announce(pageStateText(record))
+ if(state==='waiting'&&attempt<4)pagePollTimer=setTimeout(()=>pageCheck(false,attempt+1),[5000,10000,15000,30000][attempt])
+}
+function pageStateText(rec){
+ const state=pageStatus?.sha===rec.sha?pageStatus.state:'unknown'
+ if(state==='built')return rec.paused?'已暂停展示':'已上线'
+ if(state==='waiting')return rec.paused?'暂停页面构建中':'等待构建'
+ if(state==='failed')return '构建失败'
+ return rec.paused?'已提交暂停页面':'已提交 · 待核验'
+}
+function pageDisconnect(){
+ if(!pageAllowed()||pageBusy||!confirm('断开发布并清除已选范围？线上页面和 Git 历史仍会保留，其他设备同步私人档案后也会解除绑定。'))return
+ delete db.publication
+ pageReset();printSelection=null
+ save();dismiss();render()
+}
+
+function pageButton(){
+ if(demo)return ''
+ return `<button class="pfBtn pgStart" onclick="pagePick()">${icon('github',16)}${db.publication?(db.publication.paused?'重新发布':'同步更新'):'发布到 GitHub'}</button>`
+}
+function pageShelf(){
+ const rec=db.publication
+ if(!rec||demo)return ''
+ const href=pageUrl(rec.repo)
+ return `<div class="pgShelf"><div class="pgShelfName">${icon('github',19)}<b>GitHub Pages</b><span class="pgState">${pageStateText(rec)}</span></div>
+ <a href="${e(href)}" target="_blank" rel="noopener noreferrer">${e(href.slice(8))} ${icon('diagonal',14)}</a>
+ <div class="pgShelfActions">${rec.paused?'':'<button onclick="pageCopy()">复制链接</button>'}${pageSession?'<button onclick="pageCheck()">刷新状态</button>':''}<button onclick="pageManage()">发布管理 ${icon('settings',15)}</button></div></div>`
+}
+async function pageCopy(){
+ const rec=db.publication
+ if(!rec||rec.paused||!pageAllowed())return
+ const url=pageUrl(rec.repo)
+ try{await navigator.clipboard.writeText(url);announce('已复制 GitHub Pages 网址。')}catch{prompt('复制公开主页网址',url)}
+}
+function pageToolbar(){
+ if(demo||surface!=='portfolio'||printSelection&&!pagePreview)return ''
+ if(!pagePreview)return `<div id="publishedState">${pageShelf()}</div>`
+ const {picked}=pagePreview,session=pageSession
+ const target=session?.ctx.repo||db.publication?.repo
+ const replace=!!session?.expected.sha&&!db.publication
+ const action=session?db.publication&&!db.publication.paused?'同步更新':'确认发布':'连接发布仓库'
+ return `<div class="pgReview">
+ <div class="pgReviewMain"><div><b>${icon('globe',19)}公开预览</b><span>${picked.projects.size} 个项目 · ${picked.stories.size} 篇全文${picked.profile?' · 标题与简介':''}${picked.goals.size?' · '+picked.goals.size+' 个目标':''}${picked.links.size?' · '+picked.links.size+' 个链接':''}</span></div>
+ <div class="pgControls"><button class="pfBtn pfLight" onclick="pagePick()">调整范围</button><button class="pfBtn pgSubmit" onclick="${session?'pagePublish()':'pageSetup()'}">${icon('github',16)}${action}</button></div></div>
+ <p>${target?`发布到 <strong>${e(target)}</strong>。 `:''}${session&&!session.expected.enabled?'本次会开启 Pages。':''}${replace?'此仓库已有 LifeFolio 主页，发布将替换其当前版本。':''}任何人都能访问这份作品集。正文、链接和 Git 提交者信息会留在公开历史中。</p>
+ ${session?`<button class="pgText" onclick="pageSetup()">检查或更换令牌</button>`:''}
+ </div>`
+}
+function pagePick(){
+ if(!pageAllowed()||pageBusy)return
+ const old=pagePreview?.picked||pageRestoreScope()
+ const groups=projects().map((p,i)=>({i,p,rows:[]}))
+ groups.push({i:-1,p:null,rows:[]})
+ const indices=new Map()
+ for(const row of posted())(row.pid<0?groups.at(-1):groups[row.pid]).rows.push(row)
+ const checked=b=>b?'checked':''
+ const choices=groups.map(({i,p,rows})=>{
+  if(!p&&!rows.length)return ''
+  const chosen=old.projects.has(i)
+  return `<section>
+   ${p?`<div class="pgPickRow"><label><input type="checkbox" data-project="${i}" ${checked(chosen)}>${coverHTML(mediaName(p,i))}<span>${e(p.name)}</span></label>
+    ${p.goal?`<label class="pgMore"><input type="checkbox" data-goal="${i}" ${checked(chosen&&old.goals.has(i))} ${chosen?'':'disabled'}>含目标</label>`:''}</div>`:'<b>独立随笔</b>'}
+   ${rows.map(row=>{
+    indices.set(row.id,i)
+    return `<div class="pgPickRow pgPaper"><label><input type="checkbox" data-story="${row.id}" ${checked(old.stories.has(row.id))}><span>${e(row.name)}<small>${row.date}</small></span></label>
+    ${safeURL(row.link)?`<label class="pgMore"><input type="checkbox" data-link="${row.id}" ${checked(old.links.has(row.id))} ${old.stories.has(row.id)?'':'disabled'}>含链接</label>`:''}</div>`
+   }).join('')}
+  </section>`
+ }).join('')
+ if(!choices)return ghSheet('用 GitHub Pages 展示作品',`<p class="pgExplain">先回到档案创建项目或归档一篇总结，再来这里选择公开范围。</p>${pageGuide()}<div class="actions"><span></span><button type="button" class="primary" onclick="dismiss();leaveSurface()">回到档案</button></div>`)
+ pop('选择公开范围',`<p class="pgExplain">选中项目只公开名称和图标。文章需逐篇选择，会公开标题、日期和全文。新内容默认私密。</p>
+ <div class="pgFind"><input type="search" id="pgSearch" placeholder="搜索项目、文章标题或日期" aria-label="搜索项目、文章标题或日期" autocomplete="off"><span id="pgCount" role="status"></span></div>
+ <div class="pfPicker pgPicker"><section><label><input type="checkbox" id="pgBio" ${checked(old.profile)}>使用我的主页标题和简介</label></section>${choices}<small hidden id="pgNoMatch">没有匹配项。清空搜索后可查看全部内容。</small></div>
+ <small>没有勾选的资料、草稿、日记、计划与下一步不会出现在公开网页中。私有同步不会触发发布。</small>
+ <span id="pfIssue" role="alert"></span>
+ <div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">取消</button><button type="submit" class="primary">预览公开页面</button></div>`)
+ const form=$('#modal'),search=$('#pgSearch'),picker=$('.pgPicker')
+ const refreshCount=()=>{
+  $('#pgCount').textContent=picker.querySelectorAll('[data-project]:checked').length+' 个项目 · '+picker.querySelectorAll('[data-story]:checked').length+' 篇'
+ }
+ refreshCount()
+ search.oninput=()=>{
+  const q=search.value.trim().toLowerCase()
+  let found=false
+  for(const group of picker.querySelectorAll('section')){
+   if(group.querySelector('#pgBio'))continue
+   const match=group.firstElementChild.textContent.toLowerCase().includes(q)
+   let show=match
+   for(const row of group.querySelectorAll('.pgPaper')){
+    row.hidden=!match&&!row.textContent.toLowerCase().includes(q)
+    if(!row.hidden)show=true
+   }
+   group.hidden=!show
+   if(show)found=true
+  }
+  $('#pgNoMatch').hidden=found
+  picker.scrollTop=0
+ }
+ form.onchange=ev=>{
+  const target=ev.target,group=target.closest('section')
+  if(!group)return
+  const project=group.querySelector('[data-project]')
+  if(project){
+   if(target.hasAttribute('data-story')&&target.checked)project.checked=true
+   if(!project.checked)group.querySelectorAll('[data-story]').forEach(x=>x.checked=false)
+  }
+  for(const line of group.querySelectorAll('.pgPickRow')){
+   const extra=line.querySelector('.pgMore input')
+   if(!extra)continue
+   extra.disabled=!line.querySelector('input').checked
+   if(extra.disabled)extra.checked=false
+  }
+  refreshCount()
+ }
+ form.onsubmit=event=>{
+  event.preventDefault()
+  const set=(key,cast=String)=>new Set(Array.from(form.querySelectorAll('[data-'+key+']:checked:not(:disabled)'),x=>cast(x.dataset[key])))
+  const picked={projects:set('project',Number),stories:set('story'),links:set('link'),goals:set('goal',Number),profile:$('#pgBio').checked}
+  for(const id of picked.stories)if(indices.get(id)>=0)picked.projects.add(indices.get(id))
+  if(!picked.projects.size&&!picked.stories.size){$('#pfIssue').textContent='至少选择一项。要移除整个公开页面，请在发布管理中暂停展示。';return}
+  dismiss();pagePreviewStart(picked)
+ }
+}
+function pageGuide(){
+ return `<ol class="ghGuide">
+ <li><b>创建专用公开仓库</b><span><a href="https://github.com/new?name=lifefolio-pages" target="_blank" rel="noopener noreferrer">新建 lifefolio-pages</a>，选择 Public 并勾选 Add README。只存放公开主页，保留原来的私有仓库。</span></li>
+ <li><b>开启 GitHub Pages</b><span>在仓库 Settings → Pages 选 Deploy from a branch，再选默认分支和 / (root)，保存。也可以勾选下方的首次自动配置。</span></li>
+ <li><b>单独授权这个仓库</b><span><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建细粒度令牌</a>，只选这个公开仓库。Contents 设为 Read and write，Pages 设为 Read-only。只有首次自动配置时才需额外的写权限。</span></li></ol>`
+}
+function pageSetup(){
+ if(!pageAllowed()||pageBusy)return
+ const current=db.publication,repo=current?.repo||pageSession?.ctx.repo||''
+ ghSheet('连接发布仓库',`
+ <details class="ghInfo" ${current||repo?'':'open'}><summary>首次设置与授权 ${icon('down',16)}</summary>${pageGuide()}</details>
+ <label>专用公开仓库<input name="repo" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="180" ${current?'readonly':''} value="${e(repo)}" placeholder="用户名/lifefolio-pages"></label>
+ <label>发布令牌<input type="password" name="token" required autocomplete="off" maxlength="300" placeholder="github_pat_…" spellcheck="false"></label>
+ ${current?'':`<div class="ghChecks"><label><input type="checkbox" name="enable">首次发布时自动开启 Pages</label><small>此选项要求专用仓库的 Pages 和 Administration 均有读写权限。如果已手动开启，请保持取消勾选。</small></div>`}
+ <small>令牌只保留在当前页面的内存中，刷新后需重新输入。检查时不会上传作品。</small>
+ <div class="actions"><span></span><button class="sub" type="button" onclick="dismiss()">取消</button><button class="primary" type="submit">检查仓库</button></div>`,form=>{
+  const f=form.elements
+  pageConnect(f.repo.value,f.token.value,f.enable?.checked)
+ })
+}
+function pageWait(message){
+ ghSheet('GitHub Pages',`<div class="ghWait" role="status"><i></i>${message}</div>`,null,true)
+}
+function pageFailure(reason){
+ ghSheet('发布未完成',`<div class="ghWarning" role="alert">${e(reason)}</div><small>如果写入时网络中断，提交可能已经成功。请先到 GitHub 核对文件，不会自动重试。</small><div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">关闭</button><button type="button" class="primary" onclick="pageSetup()">重新检查</button></div>`)
+}
+function pageManage(){
+ const rec=db.publication
+ if(!rec||!pageAllowed()||pageBusy)return
+ ghSheet('发布管理',`
+ <div class="ghPreview"><b>${e(rec.repo)}</b><small>${pageStateText(rec)} · ${new Date(rec.at).toLocaleString('zh-CN',{hour12:false})}</small>
+ <a class="link" target="_blank" rel="noopener noreferrer" href="${e(pageUrl(rec.repo))}">访问公开主页 ${icon('diagonal',14)}</a>
+ <a class="link" target="_blank" rel="noopener noreferrer" href="https://github.com/${e(rec.repo)}/settings/pages">查看 GitHub Pages 设置 ${icon('diagonal',14)}</a></div>
+ <p class="pgExplain">要取消部分内容，在「同步更新」中取消勾选后重新发布。暂停展示会用一张空白提示页替换公开首页，之前的提交、缓存和他人副本仍可能存在。</p>
+ <div class="line">${pageSession?'<button type="button" class="sub" onclick="pageLock();dismiss();render()">清除本页令牌</button>':'<button type="button" class="primary" onclick="pageSetup()">连接发布仓库</button>'}
+ <button type="button" class="link" onclick="pageDisconnect()">断开发布</button></div>
+ <div class="actions">${pageSession&&!rec.paused?'<button type="button" class="delete" onclick="pagePause()">暂停展示</button>':''}<span></span><button type="button" class="sub" onclick="dismiss()">完成</button></div>`)
+}
+function pagePause(){
+ if(!pageSession||!db.publication||db.publication.paused||!pageAllowed())return
+ if(confirm('确认用暂停提示替换当前公开主页并清空已选范围？历史提交和缓存仍可能被访问。'))pagePublish(true)
 }
 
 title.push('项目模板')
