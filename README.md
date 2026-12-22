@@ -1,80 +1,129 @@
-# LifeFolio
+<p align="center">
+  <img src="src/logo.svg" width="68" height="68" alt="">
+</p>
 
-用项目整理想做的事，沿时间线重读走过的路。旅行、运动、创作和学习都可以有各自的目标、阶段和作品。每次有了值得留下的收获，再写一篇总结。
+<h1 align="center">LifeFolio</h1>
 
-**[产品首页](https://lifefolio.cocoacricket128.chatgpt.site/#home)**　·　**[浏览示例作品集](https://lifefolio.cocoacricket128.chatgpt.site/#showcase)**　·　[下载源码与离线版](https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip)　·　[GitHub 私有同步指南](GITHUB-SYNC.md)　·　[发布 GitHub Pages](GITHUB-PAGES.md)　·　[总结模板](REVIEW.md)　·　[示例计划](PLAN.md)
+<p align="center"><strong>Make your life a portfolio.</strong> · 让人生成为你的作品集。</p>
 
-![LifeFolio 公开首页](docs/home.png)
+<p align="center">
+  <a href="https://lifefolio.cocoacricket128.chatgpt.site/#home"><strong>打开项目主页</strong></a> ·
+  <a href="https://lifefolio.cocoacricket128.chatgpt.site/#showcase">浏览示例作品集</a> ·
+  <a href="https://github.com/foXerw/lifefolio/archive/refs/heads/main.zip">下载离线版与源码</a>
+</p>
 
-## 第一次使用
+An open-source, local-first personal growth platform. Organize life into projects, document milestones, visualize your journey, and publish a curated portfolio with GitHub Pages.
 
-1. 在浏览器打开 [公开版](https://lifefolio.cocoacricket128.chatgpt.site)，无需账号。点「体验示例」可以试着编辑摄影、骑行和指弹项目。示例中的修改会在退出或刷新后消失。
-2. 点「创建我的档案」，从空白开始或选一个模板。八个模板涵盖旅行、运动、创作、阅读、摄影、独立开发、音乐与职业成长。只填一个名称就可以建项目。目标、图标、阶段和计划随时可改。
-3. 在项目里点某个阶段的「写总结」，填标题和正文。可补记日期，附上作品链接和下一步。全局「写总结」也支持不归入项目的独立随笔。
-4. 草稿自动保留在当前浏览器。「归档总结」后，文章会进入人生时间线。可按年份、项目、类型筛选，或用 Ctrl K / ⌘ K 搜索。结项后仍能继续阅读、补记或重新开启项目。
+**LifeFolio 是一款开源、本地优先的个人成长档案与作品集工具。** 你可以把想做的事建成项目，在有收获时写一篇阶段总结，沿着人生时间线回顾这些年的变化，再挑出愿意分享的作品，发布到自己的 GitHub Pages。
 
-![示例空间的项目档案](docs/projects.png)
+![LifeFolio 项目档案，展示街头摄影、周末骑行和指弹练习三个示例项目](docs/projects.png)
 
-## 展示自己的项目
+## 从一件想做的事开始
 
-打开侧栏「展示主页」，手机上点底栏「主页」。可以编辑标题和简介，选择项目筛选时间线，展开一篇总结阅读全文。主页资料跟随备份和已配置的 GitHub 同步保存。
+比如，你想学会弹一首曲子。第一次顺利换和弦时，写下哪个指法帮了你。几周后，把最难的八小节录下来。等到终于能从头弹到尾，再把完整演奏和第一段录音放在一起听。
 
-- [作品展示示例](https://lifefolio.cocoacricket128.chatgpt.site/#showcase) 使用虚构的项目和文章。自己的展示主页是私密预览，复制地址不会传送个人档案。
-- 点「发布到 GitHub」，选中项目和具体文章，预览后发布到自己的独立公开仓库。新内容默认私密。点「同步更新」可以沿用上次的范围，也能调整勾选或暂停展示。发布令牌与私有同步分开。请先阅读[首次授权、发布与撤下说明](GITHUB-PAGES.md)。
-- 点「导出展示页」，勾选准备分享的项目与文章。项目目标和成果链接需分别勾选。检查标题、简介和所选正文后，可下载一份无需脚本和网络的独立 HTML。文件不含未选文章、草稿、日记、阶段计划或同步设置。
-- 导出的内容是可直接阅读的快照。可发送给朋友或自行放到静态站点，之后的修改需要重新导出。文件未加密，分享前请检查内容。
+这些片段就能组成一个项目。你可以隔几周写一次，也可以在完成作品后回头补记，无需每天打卡。
 
-![示例展示主页](docs/showcase.png)
+1. **创建项目。** 打开[项目主页](https://lifefolio.cocoacricket128.chatgpt.site/#home)，点「创建我的档案」。只填名称就能开始，也可以从[八个项目模板](https://lifefolio.cocoacricket128.chatgpt.site/#templates)中选一个。想先试试，可以点「体验示例」。退出或刷新后，示例中的修改会清空。
+2. **写一篇总结。** 在项目的某个阶段点「写总结」，填写标题和正文，按需补上日期、作品链接和下一步。没写完的内容会留在草稿箱。没有所属项目的文章可以存为独立随笔。这里有一份[阶段总结模板](REVIEW.md)。
+3. **沿时间线回看。** 点「归档总结」后，在「人生时间线」按年份、项目或类型筛选，也可以用 <kbd>Ctrl</kbd> + <kbd>K</kbd> 或 <kbd>⌘</kbd> + <kbd>K</kbd> 搜索。项目结项后仍能补记和重新开启。
 
-## 项目图标
+![人生时间线，按年份回看阶段总结和里程碑](docs/timeline.png)
 
-新建或编辑项目时可选用 24 枚矢量图标。旧版封面会映射到对应的图标。源文件位于 [src/marks](src/marks)，不依赖图库和图标字体。
+「成长路线」汇集进行中的项目。一个阶段可以有多篇文章，修改阶段名称也会保留旧文章中的原名。需要清单、周期回顾或[十年计划示例](PLAN.md)时，在「设置」中启用日常工具即可。
 
-![项目图标](docs/icons.png)
+<details>
+<summary>查看产品首页和 24 枚项目图标</summary>
 
-## 按自己的节奏回顾
+![LifeFolio 产品首页](docs/home.png)
 
-「成长路线」汇集进行中的项目。一个阶段可以有多篇文章。阶段名修改后，已归档文章会保留原来的名称。可以按项目导出 Markdown 合集，也可以在设置里导出全部已归档文章。
+新建和编辑项目时都可以更换图标。[SVG 源文件](src/marks)随项目分发，无需加载外部图库。
 
-需要清单、周期回顾或长期计划时，在「设置」中启用日常工具。成长路线底部会显示一份可参考的十年计划。已有日常记录的旧版用户仍能找到原来的工具。
+![24 枚项目图标](docs/icons.png)
 
-![按时间排列的阶段总结](docs/timeline.png)
+</details>
 
-## 在手机和电脑之间同步
+## 选择哪些作品公开
 
-默认只使用本地存储。若希望跨设备使用，在「设置 → 连接 GitHub」中选择自己的专用私有仓库。浏览器会先加密整个档案，再直接上传到 GitHub。可手动同步，或在页面解锁时启用自动同步。请为每台设备分别创建一枚仅限该仓库的细粒度令牌，并在两端使用相同的同步口令。
+打开侧栏「展示主页」，手机上点底栏「主页」。可以编辑标题和简介，按项目筛选文章，展开时间线阅读原文。这里默认是自己的私密预览，复制预览网址不会分享档案。
 
-[连接步骤、权限和历史版本恢复](GITHUB-SYNC.md)
+![示例作品集，展示项目和成果时间线](docs/showcase.png)
 
-![设置中的 GitHub 同步入口](docs/sync.png)
+- **想要一个固定网址**，点「发布到 GitHub」。选择项目只会带上名称和图标，文章需要逐篇勾选。标题与简介、项目目标、成果链接都可以单独决定是否公开。检查预览后，发布到自己的专用公开仓库。详见 [GitHub Pages 发布指南](GITHUB-PAGES.md)。
+- **更新或撤下内容**，点「同步更新」核对上次的选择。新项目和新文章默认私密。取消勾选后重新发布即可撤下部分内容，也可以在「发布管理」暂停展示。公开仓库的历史提交和他人保存的副本仍可能保留旧内容。
+- **想直接发给朋友**，点「导出展示页」。确认标题、简介和所选正文后，下载一份无需联网或运行脚本的 HTML 文件。文件未加密，任何拿到它的人都能阅读。修改内容后需重新导出。
 
-## 数据与迁移
+<details>
+<summary>查看 GitHub Pages 发布预览</summary>
 
-- **备份与同步可以同时使用。** 在「设置 → 完整备份」下载 JSON。新设备可直接「导入备份」，也能从 GitHub 取回。导入会替换当前档案并断开该设备的原有配对。JSON 副本未加密，Markdown 只用于阅读。
-- **请保管好独立的同步口令。** 忘记口令无法从 GitHub 还原密文。另存一份离线网页和受保护的完整备份，即使无法使用网站或 GitHub，也能恢复记录。
-- 应用优先使用 IndexedDB，不可用时尝试 localStorage。同一浏览器用户资料下的使用者可以读取本地档案。无痕窗口、清除数据、浏览器回收存储或设备丢失都可能导致本地数据丢失。
-- 在线版、离线文件和其他设备各自保留本地记录。同步需要逐台连接。切换设备前请确认原设备已同步。发现两端同时改了相同的记录时，先下载副本再选择保留的版本。
+![发布前核对目标仓库、所选项目和文章数量](docs/pages.png)
 
-## 离线使用与部署
+</details>
 
-在公开首页底部点「下载离线版」，或下载源码并解压。用现代浏览器打开独立 HTML 文件即可。使用静态托管服务时只需部署 `index.html`。矢量图标、插画、字体和脚本都已内嵌，本地使用无需数据库、API 密钥或外部 CDN。使用 GitHub 私有同步或发布 Pages 时，分别授权各自的仓库。
+## 保存、同步与备份
 
-## 开发
+LifeFolio 无需注册。默认情况下，记录保存在当前浏览器。**私有同步和公开发布分别授权，日常保存与私有同步都不会触发发布。**
 
-使用 Node.js 20 或更新版本。构建和单元测试不需要安装依赖。
+| 用途 | 保存位置 | 包含的内容 |
+| --- | --- | --- |
+| 日常记录 | 当前浏览器，优先使用 IndexedDB | 完整档案，包括草稿和私人记录 |
+| [跨设备同步](GITHUB-SYNC.md) | 自己的 GitHub 私有仓库 | 浏览器加密后的完整档案，包括上次发布范围 |
+| [公开作品集](GITHUB-PAGES.md) | 独立的 GitHub 公开仓库 | 根据预览生成的静态网页，不含草稿、日记、阶段计划或下一步 |
+| 完整备份 | 自己保管的 JSON 文件 | 可重新导入的未加密档案 |
+| Markdown 合集 | 自己保管的文档 | 单个项目或全部已归档总结，供阅读和整理 |
+
+### 在手机和电脑之间同步
+
+在「设置 → 连接 GitHub」选择专用私有仓库。每台设备分别创建一枚只授权给该仓库的细粒度令牌，使用相同的同步口令。可以手动同步，也可以在页面解锁时启用自动同步。换设备前，请确认原设备已完成同步。
+
+[查看首次连接、令牌权限与历史版本恢复步骤](GITHUB-SYNC.md)
+
+<details>
+<summary>查看同步设置</summary>
+
+![GitHub 私有同步入口](docs/sync.png)
+
+</details>
+
+### 长期保留档案
+
+- 在「设置 → 完整备份」定期下载 JSON，妥善保管。清除浏览器数据、使用无痕窗口或丢失设备都可能导致本地记录丢失。同一浏览器用户资料下的其他使用者也可以读取本机记录。
+- 在线版、离线文件和其他设备各自保留本地数据。导入备份会替换当前档案并断开本机原有的同步配对。导入或处理同步冲突前，请先保存现有副本。
+- 请单独保管同步口令。忘记口令后，GitHub 无法帮你解密档案。作品链接只保存网址，原始录音、照片等文件需要另行备份。
+
+## 离线使用与自行部署
+
+在[项目主页](https://lifefolio.cocoacricket128.chatgpt.site/#home)底部点「下载离线版」，或下载源码并解压，用现代浏览器打开 `index.html`。图标、插画、字体和脚本均已内嵌。离线记录无需数据库、API 密钥或外部 CDN。
+
+部署到静态托管服务时，只需上传构建好的 `index.html`。请将私人备份留在安全的位置。连接 GitHub 同步或发布作品时需要联网。
+
+## 开发与测试
+
+使用 Node.js 20 或更新版本。构建和单元测试无需安装依赖。
 
 ```sh
 node build.mjs
 node test.cjs
 ```
 
-- `src/portal.js` 定义首页、示例空间与模板，`src/studio.js` 负责项目工作区。
-- `src/folio.js` 处理草稿、文章和导出，`src/sync.js` 管理本地持久化。
-- `src/plan.json` 是可选计划。为保证旧档案中项目编号正确，`src/seeds.json` 保留旧版默认项目。
-- 请修改 `src/` 并重新构建。直接编辑生成的 `index.html` 会在构建时被覆盖。
+请修改 `src/` 后重新构建，直接修改生成的 `index.html` 会在下次构建时被覆盖。
 
-展示主页和导出逻辑在 `src/portfolio.js` 中。有 Playwright 和 Chromium 时可运行 `node test-portfolio.cjs`，设置环境变量 `CHROMIUM` 可以指定本机 Chromium 路径。
+| 模块 | 源文件 |
+| --- | --- |
+| 产品首页、模板和项目工作区 | [portal.js](src/portal.js)、[studio.js](src/studio.js) |
+| 草稿、归档与本地存储 | [folio.js](src/folio.js)、[sync.js](src/sync.js) |
+| 加密档案与私有同步 | [vault.js](src/vault.js)、[github.js](src/github.js)、[gitSync.js](src/gitSync.js) |
+| 作品集与 GitHub Pages | [portfolio.js](src/portfolio.js)、[pagesApi.js](src/pagesApi.js)、[pagesLaunch.js](src/pagesLaunch.js)、[pagesPanel.js](src/pagesPanel.js) |
+| 可选计划与旧版默认项目 | [plan.json](src/plan.json)、[seeds.json](src/seeds.json) |
 
-GitHub Pages 的目标校验、发布流程和界面分别在 `src/pagesApi.js`、`src/pagesLaunch.js` 和 `src/pagesPanel.js` 中。`node test-pages.cjs` 使用 Playwright 和模拟的 GitHub API 测试跨设备恢复、字段筛选、版本冲突和暂停展示。测试不会向实际仓库写入内容。
+安装 Playwright 和 Chromium 后，可以运行以下浏览器测试。环境变量 `CHROMIUM` 可指定本机浏览器路径。GitHub 相关测试使用模拟接口，不会写入真实仓库。
 
-代码、项目图标与插画使用 [MIT 许可证](LICENSE)。标题部分使用 [Noto 字体子集](src/media/Noto-OFL.txt)。
+```sh
+node test-portfolio.cjs
+node test-github.cjs
+node test-pages.cjs
+```
+
+## 许可
+
+代码、项目图标与插画使用 [MIT 许可证](LICENSE)。标题使用 [Noto 字体子集](src/media/Noto-OFL.txt)。
