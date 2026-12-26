@@ -103,8 +103,9 @@ async function pageTask(task){
 async function pageConnect(repo,token,enable){
  return pageTask(async()=>{
   const previous=db.publication
-  const ctx={repo:pageRepo(repo),token:token.trim(),id:previous?.id,branch:previous?.branch,enable:!!enable}
-  if(!ghToken(ctx.token))throw Error('请使用公开仓库专用的细粒度令牌。')
+  const shared=window.SuiteAuth?.valid(token)
+  const ctx={repo:pageRepo(repo),token:shared?token:token.trim(),id:previous?.id,branch:previous?.branch,enable:!!enable}
+  if(!shared&&!ghToken(ctx.token))throw Error('请使用公开仓库专用的细粒度令牌。')
   pageWait('正在只读检查仓库与 Pages 配置…')
   const remote=await pageInspect(ctx)
   pagePinned(ctx,remote)

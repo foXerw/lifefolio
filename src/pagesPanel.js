@@ -122,8 +122,10 @@ function pageSetup(){
  <small>令牌只保留在当前页面的内存中，刷新后需重新输入。检查时不会上传作品。</small>
  <div class="actions"><span></span><button class="sub" type="button" onclick="dismiss()">取消</button><button class="primary" type="submit">检查仓库</button></div>`,form=>{
   const f=form.elements
-  pageConnect(f.repo.value,f.token.value,f.enable?.checked)
+  const shared=window.SuiteAuth?.selected(form)
+  pageConnect(f.repo.value,shared||f.token.value,!shared&&f.enable?.checked)
  })
+ window.SuiteAuth?.mount($('#modal'),$('#modal').elements.token,'pages')
 }
 function pageWait(message){
  ghSheet('GitHub Pages',`<div class="ghWait" role="status"><i></i>${message}</div>`,null,true)

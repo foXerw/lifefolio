@@ -2144,12 +2144,14 @@ function ghName(text){
  return name.toLowerCase()
 }
 async function ghRequest(ctx,path,body=null,missing=false,method=body?'PUT':'GET'){
- if(!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
+ const shared=window.SuiteAuth?.valid(ctx.token)
+ if(!shared&&!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000)
  try{
   const options={method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
   if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
-  const response=await fetch('https://api.github.com'+path,options)
+  const response=shared?await ctx.token.request(path,method,body,controller.signal):await fetch('https://api.github.com'+path,options)
+  if(shared&&[401,403].includes(response.status))throw Error('请在共享账号中心重新登录并核对 LifeFolio 仓库权限。')
   if(missing&&response.status===404)return null
   if(!response.ok){
    const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限，发布主页时还需检查 Pages 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
@@ -2245,18 +2247,20 @@ async function ghConnect({repo,token,password,remember,auto}){
  if(!ghIdle())throw Error('请先等待当前记录保存完成。')
  try{localStorage.setItem(ghSlot+'.probe','1');localStorage.removeItem(ghSlot+'.probe')}catch{throw Error('请在浏览器中允许此站点使用本地存储。')}
  const old=ghLink||{}
- const ctx={repo:ghName(repo),token:token.trim(),id:old.id,branch:old.branch,auto:!hosted&&!!auto}
+ const shared=window.SuiteAuth?.valid(token)
+ const ctx={repo:ghName(repo),token:shared?token:token.trim(),id:old.id,branch:old.branch,auto:!hosted&&!!auto}
  if(!ctx.token&&old.box){
   const key=await vaultKey(password,vaultSalt(old.box))
   ctx.token=await vaultOpen(key,old.box,'token/'+ctx.repo)
  }
- if(!ghToken(ctx.token)||ctx.token===password)throw Error('请填写细粒度令牌，并使用独立的同步口令。')
+ if(!shared&&(!ghToken(ctx.token)||ctx.token===password))throw Error('请填写细粒度令牌，并使用独立的同步口令。')
  await ghVerify(ctx)
  const remote=await ghRead(ctx)
  if(!remote&&ghLink)throw Error('原有远程文件未找到。请核对分支、权限或 Git 历史，应用不会自动重建。')
  ctx.salt=remote?vaultSalt(remote.box):vaultRandom(16)
  ctx.key=await vaultKey(password,ctx.salt)
- if(remember){
+ if(shared&&old.box)ctx.box=old.box
+ if(remember&&!shared){
   const salt=vaultRandom(16)
   ctx.box=await vaultSeal(await vaultKey(password,salt),salt,vaultBytes(ctx.token),'token/'+ctx.repo)
  }
@@ -2463,8 +2467,9 @@ function ghSetup(manage=false){
  <small>令牌仅发送至 api.github.com。${hosted?'取回的记录也会写入你的私人站点。':'本地档案仍保存在浏览器。'} 请只在可信页面输入。</small>
  <div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">取消</button><button class="primary" type="submit">${ghLink?'解锁并同步':'检查仓库'}</button></div>`,form=>{
   const f=form.elements
-  ghRun(null,false,{repo:f.repo.value,token:f.token.value,password:f.passphrase.value,auto:f.auto?.checked,remember:f.remember.checked})
+  ghRun(null,false,{repo:f.repo.value,token:window.SuiteAuth?.selected(form)||f.token.value,password:f.passphrase.value,auto:f.auto?.checked,remember:f.remember.checked})
  })
+ window.SuiteAuth?.mount($('#modal'),$('#modal').elements.token,'archive')
 }
 function ghWait(){
  ghSheet('GitHub 同步','<div role="status" class="ghWait"><i></i>正在核对档案与仓库版本…</div>',null,true)
@@ -2878,8 +2883,9 @@ async function pageTask(task){
 async function pageConnect(repo,token,enable){
  return pageTask(async()=>{
   const previous=db.publication
-  const ctx={repo:pageRepo(repo),token:token.trim(),id:previous?.id,branch:previous?.branch,enable:!!enable}
-  if(!ghToken(ctx.token))throw Error('请使用公开仓库专用的细粒度令牌。')
+  const shared=window.SuiteAuth?.valid(token)
+  const ctx={repo:pageRepo(repo),token:shared?token:token.trim(),id:previous?.id,branch:previous?.branch,enable:!!enable}
+  if(!shared&&!ghToken(ctx.token))throw Error('请使用公开仓库专用的细粒度令牌。')
   pageWait('正在只读检查仓库与 Pages 配置…')
   const remote=await pageInspect(ctx)
   pagePinned(ctx,remote)
@@ -3066,8 +3072,10 @@ function pageSetup(){
  <small>令牌只保留在当前页面的内存中，刷新后需重新输入。检查时不会上传作品。</small>
  <div class="actions"><span></span><button class="sub" type="button" onclick="dismiss()">取消</button><button class="primary" type="submit">检查仓库</button></div>`,form=>{
   const f=form.elements
-  pageConnect(f.repo.value,f.token.value,f.enable?.checked)
+  const shared=window.SuiteAuth?.selected(form)
+  pageConnect(f.repo.value,shared||f.token.value,!shared&&f.enable?.checked)
  })
+ window.SuiteAuth?.mount($('#modal'),$('#modal').elements.token,'pages')
 }
 function pageWait(message){
  ghSheet('GitHub Pages',`<div class="ghWait" role="status"><i></i>${message}</div>`,null,true)

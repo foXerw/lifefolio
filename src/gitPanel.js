@@ -73,8 +73,9 @@ function ghSetup(manage=false){
  <small>令牌仅发送至 api.github.com。${hosted?'取回的记录也会写入你的私人站点。':'本地档案仍保存在浏览器。'} 请只在可信页面输入。</small>
  <div class="actions"><span></span><button type="button" class="sub" onclick="dismiss()">取消</button><button class="primary" type="submit">${ghLink?'解锁并同步':'检查仓库'}</button></div>`,form=>{
   const f=form.elements
-  ghRun(null,false,{repo:f.repo.value,token:f.token.value,password:f.passphrase.value,auto:f.auto?.checked,remember:f.remember.checked})
+  ghRun(null,false,{repo:f.repo.value,token:window.SuiteAuth?.selected(form)||f.token.value,password:f.passphrase.value,auto:f.auto?.checked,remember:f.remember.checked})
  })
+ window.SuiteAuth?.mount($('#modal'),$('#modal').elements.token,'archive')
 }
 function ghWait(){
  ghSheet('GitHub 同步','<div role="status" class="ghWait"><i></i>正在核对档案与仓库版本…</div>',null,true)

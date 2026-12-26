@@ -40,18 +40,20 @@ async function ghConnect({repo,token,password,remember,auto}){
  if(!ghIdle())throw Error('请先等待当前记录保存完成。')
  try{localStorage.setItem(ghSlot+'.probe','1');localStorage.removeItem(ghSlot+'.probe')}catch{throw Error('请在浏览器中允许此站点使用本地存储。')}
  const old=ghLink||{}
- const ctx={repo:ghName(repo),token:token.trim(),id:old.id,branch:old.branch,auto:!hosted&&!!auto}
+ const shared=window.SuiteAuth?.valid(token)
+ const ctx={repo:ghName(repo),token:shared?token:token.trim(),id:old.id,branch:old.branch,auto:!hosted&&!!auto}
  if(!ctx.token&&old.box){
   const key=await vaultKey(password,vaultSalt(old.box))
   ctx.token=await vaultOpen(key,old.box,'token/'+ctx.repo)
  }
- if(!ghToken(ctx.token)||ctx.token===password)throw Error('请填写细粒度令牌，并使用独立的同步口令。')
+ if(!shared&&(!ghToken(ctx.token)||ctx.token===password))throw Error('请填写细粒度令牌，并使用独立的同步口令。')
  await ghVerify(ctx)
  const remote=await ghRead(ctx)
  if(!remote&&ghLink)throw Error('原有远程文件未找到。请核对分支、权限或 Git 历史，应用不会自动重建。')
  ctx.salt=remote?vaultSalt(remote.box):vaultRandom(16)
  ctx.key=await vaultKey(password,ctx.salt)
- if(remember){
+ if(shared&&old.box)ctx.box=old.box
+ if(remember&&!shared){
   const salt=vaultRandom(16)
   ctx.box=await vaultSeal(await vaultKey(password,salt),salt,vaultBytes(ctx.token),'token/'+ctx.repo)
  }

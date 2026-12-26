@@ -18,6 +18,12 @@ An open-source, local-first personal growth platform. Organize life into project
 
 ![LifeFolio 项目档案，展示街头摄影、周末骑行和指弹练习三个示例项目](docs/projects.png)
 
+## 可选的 GitHub App 共享登录
+
+按[自托管教程](https://github.com/foXerw/imgbed/blob/main/auth/README.md)部署后，LifeFolio、OnePost 和 ImgBed 可在同一浏览器共享一次 GitHub 登录。打开 GitHub 连接窗口，点击「GitHub 登录与授权」，在账号中心保存权限，再回到应用选择「使用此账号」。私有档案和公开主页分别授权。共享模式下请先在 GitHub 开启 Pages。本地加密口令仍需单独输入。
+
+共享服务在服务器内存中保管短期凭证并转发仓库请求，请只使用可信的部署。原有在线版和离线文件继续使用细粒度令牌，无需部署此服务。[English setup guide](https://github.com/foXerw/imgbed/blob/main/auth/README.en.md)
+
 ## 从一件想做的事开始
 
 比如，你想学会弹一首曲子。第一次顺利换和弦时，写下哪个指法帮了你。几周后，把最难的八小节录下来。等到终于能从头弹到尾，再把完整演奏和第一段录音放在一起听。

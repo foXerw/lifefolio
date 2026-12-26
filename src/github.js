@@ -7,12 +7,14 @@ function ghName(text){
  return name.toLowerCase()
 }
 async function ghRequest(ctx,path,body=null,missing=false,method=body?'PUT':'GET'){
- if(!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
+ const shared=window.SuiteAuth?.valid(ctx.token)
+ if(!shared&&!ghToken(ctx.token))throw Error('请使用以 github_pat_ 开头的细粒度令牌。')
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000)
  try{
   const options={method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ctx.token,'X-GitHub-Api-Version':'2022-11-28'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal}
   if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
-  const response=await fetch('https://api.github.com'+path,options)
+  const response=shared?await ctx.token.request(path,method,body,controller.signal):await fetch('https://api.github.com'+path,options)
+  if(shared&&[401,403].includes(response.status))throw Error('请在共享账号中心重新登录并核对 LifeFolio 仓库权限。')
   if(missing&&response.status===404)return null
   if(!response.ok){
    const messages={401:'令牌无效或已过期，请更换令牌。',403:'没有读写权限，仓库受保护，或达到了请求限额。请检查 Contents 权限，发布主页时还需检查 Pages 权限。',404:'找不到仓库、分支或历史文件。请检查仓库名称和令牌的授权范围。',409:'同步期间仓库有更新。已停止写入，请重新同步。',422:'GitHub 拒绝写入。请检查分支保护、文件版本和大小，再重新同步。',429:'达到 GitHub 请求限额，请稍后再试。'}
